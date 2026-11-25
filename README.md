@@ -11,7 +11,7 @@ prototypes.
   relationship.
 - [Three.js prototype](threejs/) contains the procedural rig and hat studies.
   The cap-22 snapshot is archived as an unapproved iteration.
-- The Meshy CLI experiment will live in `meshy/`.
+- [Meshy CLI experiment](meshy/README.md) records the input views and reproduction commands.
 
 To preview the Three.js snapshot, run `python3 -m http.server 8000` from
 this directory and open `http://localhost:8000/threejs/cap-22-unapproved.html`.
