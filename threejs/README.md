@@ -11,8 +11,8 @@ Open `http://localhost:8000/threejs/` for the playable cap-23 iteration, or
 comparison. Three.js 0.170.0 and its SVG loader load from jsDelivr, so the viewer
 requires internet access for those modules.
 
-`index.html` is the editable viewer. It retains the reviewed head and shared
-rig, rigid clothing pieces, wave timeline, orbit controls and bones toggle.
+`index.html` is the editable viewer. It uses head proposal 24 on the existing shared
+rig, with rigid clothing pieces, wave timeline, orbit controls and bones toggle.
 The Headwear selector swaps Hat off, Coral cap draft, and Navy fit-test hat.
 The original outfit uses the cream coat, coral sleeves, and navy shoes.
 Both hats are rigid geometry presets equipped at the same permanent head slot;
@@ -61,5 +61,32 @@ headwear preference remain available in the interactive viewer.
 
 The coral cap is the current draft. Front is a proposal because the original
 artwork has no straight-on cap view; the artwork's side-like angle is not a
-true profile. The reviewed head is unchanged. Paul owns visual approval of
+true profile. The earlier head remains available in commit `fe21949`. Paul owns visual approval of
 the original-cap likeness; the navy hat is only an attachment and fit test.
+
+## Head proposal 24
+
+Open `http://localhost:8000/threejs/head-comparison.html` to compare the baseline,
+a crown-only compression, and the shorter, shallower proposal. These are saved
+captures; `index.html` contains one live head implementation. The baseline
+geometry is preserved by commit `fe21949`, not a second runtime head path.
+
+The initial front, hero three-quarter, true profile and back captures hold the
+camera, projection, pixel crop, cap geometry and cap attachment fixed. Width is
+unchanged; height is 89% and depth is 78% of the baseline. The front chin anchor,
+neck pivot and level eye placement are retained. The full affine compression
+keeps the large paper panels planar. Measurements and capture settings are in
+`renders/head-24-verification.json`.
+
+After those captures, the coral preset was lowered 0.08 scene units and the
+navy fit-test preset 0.10 at their existing head attachment. Neither hat's
+geometry changed. The comparison page shows this attachment step separately.
+Both hats were then checked through the same wave on the new head.
+
+The shorter, shallower proposal reads less boxy in the side and three-quarter
+views while retaining full cheeks and a short flat chin. The depth is a
+proposal: the original's off-axis side illustration does not establish it.
+The fixed cap overhang is more apparent on the shallower head. Its broad rear
+shell and blunt temple return still differ from the original's snug wrap and
+dominant off-center fold. This head change does not resolve or approve that
+cap likeness. Crown, depth and cap appearance remain for Paul to judge.

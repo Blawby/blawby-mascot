@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Head shape comparison</title><link rel="stylesheet" href="viewer.css"></head>
+<body class="comparison">
+<nav class="page-links"><a href="index.html">Interactive mascot</a><a href="headwear.html">Shared-wave proof</a><a href="../references/head-shape-direction.md">Artwork guidance</a><a href="renders/head-24-verification.json">Measured comparison</a></nav>
+<h1>Head shape · fixed camera and scale</h1>
+<p>These saved captures keep the cap geometry and attachment fixed. The crown and depth are proposals because the original artwork conceals them.</p>
+<div class="viz-controls">
+<label>View <select id="head-view"><option value="quarter">Hero three-quarter</option><option value="front">Front</option><option value="profile">True profile</option><option value="back">Back</option></select></label>
+<label>Headwear <select id="head-mode"><option value="none">Hat off</option><option value="coral">Coral cap held fixed</option></select></label>
+<label>Proposal <select id="head-proposal"><option value="after">Lower crown + shallower depth</option><option value="crown">Lower crown · depth unchanged</option></select></label>
+</div>
+<div class="comparison-pair">
+<figure><img id="head-before" alt="Baseline head, fixed-camera capture"><figcaption>Baseline · fe21949</figcaption></figure>
+<figure><img id="head-after" alt="Proposed head at the identical camera and scale"><figcaption id="head-after-label">Lower crown and shallower depth</figcaption></figure>
+</div>
+<p>Width retained · eyes level · chin and neck anchor retained · one broad face and tapered cheeks.</p>
+<section id="head-fit" hidden>
+<h2>Attachment fit after the comparison</h2>
+<p>The coral headwear preset is lowered 0.08 scene units; the navy fit-test preset is lowered 0.10. Hat geometry stays unchanged.</p>
+<div class="comparison-pair"><figure><img id="head-unfitted" alt="Shorter, shallower head with the original cap attachment"><figcaption>Head change only · cap attachment held fixed</figcaption></figure><figure><img id="head-fitted" alt="The same proposed head after lowering the cap attachment"><figcaption>Attachment re-seated · same head and hat geometry</figcaption></figure></div>
+</section>
+<p>The cap's broad rear shell and blunt temple return remain likeness questions for Paul. The original has no bare-crown or straight-on cap view.</p>
+<style>#head-fit[hidden]{display:none}</style>
+<script>
+const view=document.getElementById('head-view'),mode=document.getElementById('head-mode'),proposal=document.getElementById('head-proposal');
+function update(){const suffix=mode.value+'-'+view.value+'.png';document.getElementById('head-before').src='renders/head-24-before-'+suffix;document.getElementById('head-after').src='renders/head-24-'+proposal.value+'-'+suffix;document.getElementById('head-after-label').textContent=proposal.value==='after'?'11% lower height · 22% shallower depth':'11% lower height · original depth';document.getElementById('head-fit').hidden=mode.value!=='coral'||proposal.value!=='after';document.getElementById('head-unfitted').src='renders/head-24-after-coral-'+view.value+'.png';document.getElementById('head-fitted').src='renders/head-24-fitted-coral-'+view.value+'.png';}
+view.onchange=mode.onchange=proposal.onchange=update;update();
+</script>
+</body></html>

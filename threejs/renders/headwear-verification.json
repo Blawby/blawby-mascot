@@ -1,4 +1,5 @@
 {
+  "head_proposal": 24,
   "none": {
     "same_head": true,
     "same_skeleton": true,
@@ -21,7 +22,7 @@
     "skeleton_count": 1,
     "head_intersections": 0,
     "hand_intersections": 0,
-    "attachment_drift": 1.1102230246251565e-15,
+    "attachment_drift": 8.881784197001252e-16,
     "pose_delta": 0,
     "sampled_frames": 129,
     "played_to": 6.4
@@ -35,69 +36,63 @@
     "skeleton_count": 1,
     "head_intersections": 0,
     "hand_intersections": 0,
-    "attachment_drift": 6.661338147750939e-16,
+    "attachment_drift": 4.440892098500626e-16,
     "pose_delta": 0,
     "sampled_frames": 129,
     "played_to": 6.4
   },
   "bones_toggle": true,
-  "swap_at_raised_pose": {
-    "before": 2.75,
-    "after": 2.75,
-    "matrix_delta": 0
-  },
   "gl_error": 0,
   "errors": [],
-  "live_swaps": [
+  "swap_during_playback": [
     {
       "headwear": "coral",
-      "before": 1.5043999999940425,
-      "after": 1.5043999999940425,
+      "before": 1.5058000000059608,
+      "after": 1.5090000000059607,
       "same_head": true,
       "same_skeleton": true,
       "camera_delta": 0
     },
     {
       "headwear": "fit",
-      "before": 3.208099999994047,
-      "after": 3.208099999994047,
+      "before": 3.202200000005964,
+      "after": 3.202200000005964,
       "same_head": true,
       "same_skeleton": true,
       "camera_delta": 0
     },
     {
       "headwear": "coral",
-      "before": 5.001099999994057,
-      "after": 5.008999999994057,
+      "before": 5.005900000005964,
+      "after": 5.012400000005964,
       "same_head": true,
       "same_skeleton": true,
       "camera_delta": 0
     }
   ],
-  "live_wave_end": 6.4,
+  "preservation": {
+    "baseline_head_commit": "fe21949",
+    "head_proposal": 24,
+    "wave_source_unchanged": true,
+    "rejected_snapshot_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050"
+  },
   "browser_evidence": {
+    "same_crop_dimensions": true,
     "media": [
       {
         "duration": 6.433,
+        "seekable_to": 6.433,
         "error": null
       },
       {
-        "duration": 6.439,
+        "duration": 6.432,
+        "seekable_to": 6.432,
         "error": null
       },
       {
-        "duration": 6.433,
+        "duration": 6.437,
+        "seekable_to": 6.437,
         "error": null
-      }
-    ],
-    "paired_playback": [
-      {
-        "time": 0.255634,
-        "playing": true
-      },
-      {
-        "time": 0.254225,
-        "playing": true
       }
     ],
     "restored": {
@@ -109,33 +104,6 @@
       "width": 360,
       "scroll_width": 360
     },
-    "errors": [],
-    "seek": [
-      {
-        "time": 2.75,
-        "ready": 4,
-        "duration": 6.433,
-        "seekable_to": 6.433,
-        "error": null
-      },
-      {
-        "time": 2.75,
-        "ready": 4,
-        "duration": 6.439,
-        "seekable_to": 6.439,
-        "error": null
-      },
-      {
-        "time": 0.1,
-        "ready": 4,
-        "duration": 6.433,
-        "seekable_to": 6.433,
-        "error": null
-      }
-    ]
-  },
-  "preservation": {
-    "reviewed_head_source_unchanged": true,
-    "rejected_snapshot_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050"
+    "errors": []
   }
 }

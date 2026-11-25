@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
-<nav class="page-links"><a href="headwear.html">Both hats · same wave</a><a href="comparison.html">Compare with the original</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
+<nav class="page-links"><a href="head-comparison.html">Head shape comparison</a><a href="headwear.html">Both hats · same wave</a><a href="comparison.html">Compare with the original</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">One rig · interchangeable hats</span></div>
+  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Shorter paper head · proposal 24</span></div>
   <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
@@ -116,7 +116,7 @@ for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.1
 // Broad face and rear panels share a gently rounded twelve-corner perimeter.
 // The original artwork governs the visible cheek folds; the uncovered crown
 // is a proposal because the original cap conceals it.
-const headWidth=1.4,headHeight=headWidth*(.27+(1.04-.27)*.88),headBase=neck.getWorldPosition(V()).y;
+const headWidth=1.4,headHeight=headWidth*(.27+(1.04-.27)*.88)*.89,headBase=neck.getWorldPosition(V()).y;
 const headSections=[
   [[-.17,.015,.4138],[.17,.015,.4138],[.38,.24,.3958],[.44,.49,.377912],[.435,.75,.359608],[.29,.945,.30],[.10,1.015,.24],[-.10,1.015,.24],[-.29,.945,.30],[-.435,.75,.359608],[-.44,.49,.377912],[-.38,.24,.3958]],
   [[-.20,0,.24],[.20,0,.24],[.49,.18,.18],[.49,.49,.18],[.49,.76,.18],[.30,.97,.22],[.10,1.04,.20],[-.10,1.04,.20],[-.30,.97,.22],[-.49,.76,.18],[-.49,.49,.18],[-.49,.18,.18]],
@@ -124,7 +124,8 @@ const headSections=[
   [[-.18,.08,-.30],[.18,.08,-.30],[.425,.24,-.3958],[.44,.49,-.377912],[.435,.75,-.359608],[.29,.945,-.30],[.10,1.015,-.24],[-.10,1.015,-.24],[-.29,.945,-.30],[-.435,.75,-.359608],[-.44,.49,-.377912],[-.425,.24,-.3958]]
 ];
 const sectionSize=headSections[0].length;
-const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+(y<=.27?y:.27+(y-.27)*.88)*headWidth,z*headWidth]),headFaces=[];
+// Compress about the chin; the affine change preserves the broad paper planes.
+const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+(.015+((y<=.27?y:.27+(y-.27)*.88)-.015)*.89)*headWidth,z*headWidth*.78]),headFaces=[];
 for(let r=0;r<headSections.length-1;r++)for(let i=0;i<sectionSize;i++){
   const j=(i+1)%sectionSize,a=r*sectionSize+i,b=r*sectionSize+j;
   if(i>6)headFaces.push([a,a+sectionSize,b],[b,a+sectionSize,b+sectionSize]);
@@ -193,6 +194,8 @@ for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
 for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
 solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
 const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
+// Re-seat the existing hats after the fixed-attachment head comparison.
+headwear.coral.position.y-=.08;headwear.fit.position.y-=.10;
 
 for(const [i,x,y]of [[0,-headWidth*.14,headBase+headWidth*.2392],[1,headWidth*.14,headBase+headWidth*.2392]]){const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];if(!hit)throw new Error('Eye attachment missed the face');const tilt=Q().setFromUnitVectors(V(0,0,1),hit.face.normal.clone().transformDirection(headMesh.matrixWorld)),points=[],radius=headWidth*.033;for(const z of [-.002,.008])for(let j=0;j<10;j++)points.push(V(radius*Math.cos(j*Math.PI/5),radius*Math.sin(j*Math.PI/5),z).applyQuaternion(tilt).add(hit.point).toArray());const faces=[];for(let j=1;j<9;j++)faces.push([0,j+1,j],[10,10+j,11+j]);for(let j=0;j<10;j++){const n=(j+1)%10;faces.push([j,n,10+n],[j,10+n,10+j]);}solid('eye_'+i,points,faces,neck,2);}
 for(const [side,a,l]of [[1,right,rleg],[-1,left,lleg]]){
