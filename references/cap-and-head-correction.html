@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blawby coral cap and head correction</title>
+<style>
+body { margin: 2rem auto; padding: 0 1rem; max-width: 58rem; color: #20243b; font: 1rem/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.65rem; }
+h2 { margin: 2rem 0 .5rem; font-size: 1.25rem; }
+p { max-width: 54rem; }
+figure { margin: 0; text-align: center; }
+figcaption { margin: .3rem 0; font-weight: 600; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pair img, .pair svg { display: block; width: 100%; height: clamp(155px, 32vw, 315px); object-fit: contain; }
+.outline, .brim, .crease, .rise { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.outline { stroke: #161f4b; }
+.brim { stroke: #005450; }
+.crease { stroke: #843449; stroke-dasharray: 4 3; }
+.rise { stroke: #161f4b; stroke-dasharray: 3 3; }
+@media (max-width: 460px) { .pair { grid-template-columns: 1fr; } .pair img, .pair svg { height: 230px; } }
+</style>
+</head>
+<body>
+<h1>Coral cap and lower head correction</h1>
+<p>Use the <a href="original-turnaround.png">exact original turnaround</a> as the silhouette target. Left views show crops from that PNG with hand-traced landmarks. Right views are the rejected head-24 and coral-cap pair from the <a href="../threejs/comparison.html">rig comparison</a>. Navy traces the visible ivory outline, green marks the wearing edge and temple return, and dashed red follows a paper crease.</p>
+
+<section>
+<h2>Three-quarter</h2>
+<div class="pair">
+<figure>
+<svg role="img" aria-label="Original three-quarter artwork with the cap edge, temple fold, cheek fold and lower head traced" viewBox="0 0 412 326">
+<image href="original-turnaround.png" x="-194" y="-81" width="1774" height="887"/>
+<path class="outline" d="M 2,269 Q 72,300 161,321 Q 222,309 282,290 L 312,210"/>
+<path class="brim" d="M 2,269 L 77,216 Q 248,169 408,81 M 277,145 L 312,210 L 354,111"/>
+<path class="crease" d="M 154,4 L 77,216 L 161,321"/>
+</svg>
+<figcaption>Original artwork</figcaption>
+</figure>
+<figure>
+<img src="../threejs/renders/cap-23-quarter.png" alt="Rejected head and cap seen from three-quarter">
+<figcaption>Rejected head and cap</figcaption>
+</figure>
+</div>
+<p>Use the original's sharp diagonal from the low temple to the tip. Below the far side of the brim, end the return in a short downward point near the face. The rejected return spreads into a wide flap. Where the original brim crosses the near temple, start one long cheek fold and carry it down to the short chin. The rejected head breaks that transition into several facets and leaves a deeper wedge beneath the eyes. Keep the cheek full above the taper and bring the lower edge closer to the eyes in this view.</p>
+</section>
+
+<section>
+<h2>Illustrated near-side</h2>
+<div class="pair">
+<figure>
+<svg role="img" aria-label="Original near-side artwork with a pointed temple return and tapered jaw traced" viewBox="0 0 394 316">
+<image href="original-turnaround.png" x="-711" y="-81" width="1774" height="887"/>
+<path class="outline" d="M 2,271 Q 104,307 191,309 Q 224,300 254,286 L 279,208"/>
+<path class="brim" d="M 2,271 L 83,216 Q 249,157 389,77 M 258,144 L 279,208 L 316,116"/>
+<path class="crease" d="M 126,2 L 83,216 L 191,309"/>
+</svg>
+<figcaption>Original artwork · one eye visible</figcaption>
+</figure>
+<figure>
+<img src="../threejs/renders/cap-23-art_side.png" alt="Rejected head and cap at its supplied near-side camera">
+<figcaption>Rejected head and cap · two eyes visible</figcaption>
+</figure>
+</div>
+<p>Match the original camera more closely before comparing face depth or tip projection. The original shows one eye and the rejected frame shows two. Use the sharper triangle at the front and the long cheek taper into a short chin as shape cues. Check true profile separately for clearances.</p>
+</section>
+
+<section>
+<h2>Rear</h2>
+<div class="pair">
+<figure>
+<svg role="img" aria-label="Original rear artwork with the cap wearing edge and broad exposed ivory head traced" viewBox="0 0 376 313">
+<image href="original-turnaround.png" x="-1188" y="-82" width="1774" height="887"/>
+<path class="outline" d="M 56,226 L 101,274 L 155,308 L 260,308 L 371,259"/>
+<path class="brim" d="M 56,226 Q 195,227 323,229 L 371,259"/>
+<path class="crease" d="M 81,131 L 322,210 L 371,259"/>
+<path class="rise" d="M 207,232 L 207,303"/>
+</svg>
+<figcaption>Original artwork</figcaption>
+</figure>
+<figure>
+<img src="../threejs/renders/cap-23-back.png" alt="Rejected rear view with only a thin strip of ivory visible below the cap">
+<figcaption>Rejected head and cap</figcaption>
+</figure>
+</div>
+<p>Lift and tuck the center of the rear hem to expose a broad ivory panel with tapered corners. At the center of these crops, the original exposes roughly a quarter of the combined height and the rejected pair exposes about an eighth. Use that as a visual check at matched scale. Keep the long diagonal fold on the cap surface and let the wearing edge run nearly level across most of the back before its short side turn. The rejected low diagonal edge covers too much of the head.</p>
+</section>
+
+<h2>Next rig pass</h2>
+<p>Compare the head and cap as one silhouette. Start with the rear hem and its exposed ivory panel, then align the three-quarter brim and tighten the pointed return. Adjust the cheek-to-chin sweep under that fit. Keep the two eyes small and level in the neutral rig. Any apparent eye angle in the original depends on pose and camera. Check the complete wave with the shield after the silhouette reads.</p>
+<p>The exact shape of the covered crown, the straight-on front, and the true side are proposals. This comparison does not establish a bare-head width-to-height target.</p>
+</body>
+</html>
