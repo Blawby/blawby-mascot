@@ -1,0 +1,158 @@
+{
+  "framing": [
+    {
+      "viewport": 1056,
+      "view": "art_hero",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.8327928618514925,
+      "max_y": 0.6284240904702927
+    },
+    {
+      "viewport": 1056,
+      "view": "art_side",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.8457453736945867,
+      "max_y": 0.6166318317765667
+    },
+    {
+      "viewport": 1056,
+      "view": "front",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.7212471295287509,
+      "max_y": 0.5911282769555619
+    },
+    {
+      "viewport": 1056,
+      "view": "back",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.6118464022202201,
+      "max_y": 0.5634912547648513
+    },
+    {
+      "viewport": 1056,
+      "view": "profile",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.8499545121700727,
+      "max_y": 0.5804227632845741
+    },
+    {
+      "viewport": 1056,
+      "view": "top",
+      "width": 1024,
+      "scroll": 1024,
+      "max_x": 0.6243221194184658,
+      "max_y": 0.7330217187029323
+    },
+    {
+      "viewport": 736,
+      "view": "art_hero",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.8327928618514925,
+      "max_y": 0.4289243792098822
+    },
+    {
+      "viewport": 736,
+      "view": "art_side",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.8457453736945867,
+      "max_y": 0.42087569470464065
+    },
+    {
+      "viewport": 736,
+      "view": "front",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.7212471295287509,
+      "max_y": 0.4034685064934786
+    },
+    {
+      "viewport": 736,
+      "view": "back",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.6118464022202201,
+      "max_y": 0.3846051421410889
+    },
+    {
+      "viewport": 736,
+      "view": "profile",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.8499545121700727,
+      "max_y": 0.39616156859105844
+    },
+    {
+      "viewport": 736,
+      "view": "top",
+      "width": 704,
+      "scroll": 704,
+      "max_x": 0.6243221194184658,
+      "max_y": 0.5003164111781918
+    },
+    {
+      "viewport": 320,
+      "view": "art_hero",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.8327928618514927,
+      "max_y": 0.4616993317740925
+    },
+    {
+      "viewport": 320,
+      "view": "art_side",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.8457453736945869,
+      "max_y": 0.4530356315093142
+    },
+    {
+      "viewport": 320,
+      "view": "front",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.7212471295287511,
+      "max_y": 0.43429832592653517
+    },
+    {
+      "viewport": 320,
+      "view": "back",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.6118464022202202,
+      "max_y": 0.41399357492927846
+    },
+    {
+      "viewport": 320,
+      "view": "profile",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.849954512170073,
+      "max_y": 0.4264330505764217
+    },
+    {
+      "viewport": 320,
+      "view": "top",
+      "width": 288,
+      "scroll": 288,
+      "max_x": 0.624322119418466,
+      "max_y": 0.5385465688429706
+    }
+  ],
+  "wave_reached_end": true,
+  "bones_toggle_visible": true,
+  "swapped_at": 2.75,
+  "full": {
+    "reference": 412,
+    "time": 2.75,
+    "gl": 0,
+    "error": ""
+  },
+  "browser_errors": []
+}

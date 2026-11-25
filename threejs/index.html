@@ -10,7 +10,7 @@
 <body>
 <nav class="page-links"><a href="comparison.html">Compare with the original</a><a href="headwear.html">Both hats · same wave</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art candidate · 35</span></div>
+  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art candidate · 40</span></div>
   <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
@@ -57,9 +57,10 @@ stage.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-la
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.1,40);
 scene.add(new THREE.HemisphereLight(0xfff7e9,0xe0d3bd,2.5));
 const sun=new THREE.DirectionalLight(0xfffaf0,1.6);sun.position.set(-3,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-2;sun.shadow.normalBias=.008;sun.shadow.bias=-.00005;sun.shadow.radius=4;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xfff1dc,1.8);fill.position.set(0,1,7);scene.add(fill);
 const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(3,3,-3);scene.add(rim);
 // Character colors are taken from the owner's ivory/coral/navy reference.
-const ivory=0xf3dfbd, coral=0xfa6053, navy=0x1f2547;
+const ivory=0xffefd6, coral=0xfa4840, navy=0x163956;
 const bones=[],slots={};
 function bone(name,parent,position){const b=new THREE.Bone();b.name=name;b.position.copy(position);if(parent)parent.add(b);bones.push(b);return b;}
 const clerk=new THREE.Group();scene.add(clerk);
@@ -117,14 +118,15 @@ for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.1
 // The covered crown remains a proposal; the head and cap are separate solids.
 const headWidth=1.4,headHeight=headWidth*.82,headBase=neck.getWorldPosition(V()).y;
 const headSections=[
-  [[-.17,.02,.3372],[.17,.02,.3372],[.280208,.25,.305],[.40,.50,.27],[.39,.70,.242],[.27,.79,.2294],[.10,.81,.2266],[-.10,.81,.2266],[-.27,.79,.2294],[-.39,.70,.242],[-.60,.50,.27],[-.376042,.25,.305]],
-  [[-.21,.04,-.27],[.21,.04,-.27],[.3467,.20,-.27],[.47,.43,-.27],[.44,.65,-.27],[.28,.76,-.23],[.10,.78,-.20],[-.10,.78,-.20],[-.28,.76,-.23],[-.44,.65,-.27],[-.47,.43,-.27],[-.3467,.20,-.27]]
+  [[-.32,.02,.032],[.24,.02,.032],[.316667,.25,.146042],[.40,.50,.27],[.39,.70,.369167],[.27,.79,.2294],[.10,.81,.2266],[-.10,.81,.2266],[-.27,.79,.2294],[-.39,.52,.279917],[-.68,.50,.27],[-.4925,.25,.146042]],
+  [[-.21,.04,-.27],[.21,.04,-.27],[.45,.20,-.27],[.47,.43,-.27],[.44,.65,-.27],[.28,.76,-.23],[.10,.78,-.20],[-.10,.78,-.20],[-.28,.76,-.23],[-.44,.65,-.27],[-.47,.43,-.27],[-.58,.20,-.27]]
 ];
 const sectionSize=headSections[0].length;
 const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+y*headWidth,z*headWidth]),headFaces=[];
 for(let r=0;r<headSections.length-1;r++)for(let i=0;i<sectionSize;i++){
   const j=(i+1)%sectionSize,a=r*sectionSize+i,b=r*sectionSize+j;
-  if(i>6)headFaces.push([a,a+sectionSize,b],[b,a+sectionSize,b+sectionSize]);
+  if(i===10)headFaces.push([a,a+sectionSize,b+sectionSize],[a,b+sectionSize,b]);
+  else if(i>6)headFaces.push([a,a+sectionSize,b],[b,a+sectionSize,b+sectionSize]);
   else headFaces.push([a,b+sectionSize,b],[a,a+sectionSize,b+sectionSize]);
 }
 // Broad panels are planar; crown corner folds and their diagonals mirror.
@@ -142,16 +144,16 @@ const hatTop=3.23;
 // The pointed temple return is separate from the supporting side roof.
 // The close rear wearing edge leaves the broad ivory jaw exposed.
 const hatPoints=[
-  [-.206,hatTop,.25],[-.74,2.88,.05],[-.88,2.42,.43],[.674,2.72,1.10],[.39,2.20,.425],
+  [-.206,hatTop,.25],[-.74,2.88,.05],[-.99,2.42,.43],[.674,2.72,1.10],[.39,2.20,.29],
   [.20,3.02,-.43],[-.74,2.86,-.43],[-.82,2.04,-.43],[.83,2.88,-.48],[.69,2.16,-.43]
 ];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatPivot.position.set(hatPoints[0][0],hatTop-headBase,hatPoints[0][2]);hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const brimFold=V(...hatPoints[2]).lerp(V(...hatPoints[3]),.66);
 const frontFoldNormal=V(...hatPoints[2]).sub(V(...hatPoints[0])).cross(V(...hatPoints[3]).sub(V(...hatPoints[0]))).normalize();
-brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray(),[.70,2.80,.45],[-.49,2.16,-.43],[.50,2.57,.375]);
+brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray(),[.70,2.80,.45],[-.49,2.16,-.43],[.50,2.57,.47]);
 hatPoints.push(V(...hatPoints[2]).lerp(V(...hatPoints[3]),.84).toArray());
 const hatFaces=[[0,2,10],[0,10,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,10,11],[0,11,8],[0,8,5],[13,4,14],[10,13,14],[10,14,3],[11,9,8]];
-const hatRim=[2,10,11,9,12,7],innerRim=[[-.85,2.45,.40],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.73,2.83,.42],[.72,2.19,-.40],[-.46,2.19,-.40],[-.79,2.07,-.40]],rimStart=hatPoints.length;
+const hatRim=[2,10,11,9,12,7],innerRim=[[-.96,2.45,.40],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.73,2.83,.42],[.72,2.19,-.40],[-.46,2.19,-.40],[-.79,2.07,-.40]],rimStart=hatPoints.length;
 hatPoints.push(...innerRim);
 for(let i=0;i<hatRim.length;i++){const j=(i+1)%hatRim.length,a=hatRim[i],b=hatRim[j];hatFaces.push([a,rimStart+i,b],[b,rimStart+i,rimStart+j]);}
 const hatMesh=solid('hat',hatPoints,hatFaces,hatPivot,1);clerk.updateMatrixWorld(true);
@@ -227,7 +229,7 @@ function flutter(t,delay=0){const u=(t-delay-1.65)/1.8;if(u<=0||u>=1)return 0;re
 function settling(t,start,amplitude=1){const u=Math.max(0,t-start);return amplitude*Math.exp(-3.7*u)*Math.sin(u*9)*(1-range(t,5.8,6.4));}
 const labels=[[.25,'A little hello'],[.85,'Prepare'],[1.65,'Rise into the wave'],[3.95,'Hello there'],[4.9,'Follow through'],[6.25,'Softly settle'],[6.5,'Hello again']];
 const duration=6.4;
-let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=0,distance=4.7,lastPhase='';
+let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=-.22,distance=4.7,lastPhase='';
 const pitchLimit=Math.PI/2-.01;
 const views={art_hero:[-.65,.08,-.22],art_side:[-.95,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
 function fittedDistance(){return focus.value==='head'?4.7:6.7;}
@@ -254,7 +256,7 @@ const phase=labels.find(([end])=>t<end)[1];if(phase!==lastPhase){root.querySelec
 slider.value=t;root.querySelector('[data-time]').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s';
 }
 function draw(){pose(time);cameraUpdate();renderer.render(scene,camera);}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);floor.visible=contact.visible=focus.value==='character';camera.aspect=w/h;camera.fov=focus.value==='head'?(w<450?36:25):(w<450?43:35);camera.updateProjectionMatrix();draw();}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);floor.visible=contact.visible=focus.value==='character';camera.aspect=w/h;camera.fov=focus.value==='head'?THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(25)/2)*Math.max(1,1.45/camera.aspect))):(w<450?43:35);camera.updateProjectionMatrix();draw();}
 function bonesView(){skeleton.visible=overlay.visible=bonesToggle.checked;const active=new Set();clerk.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])active.add(m);});for(const m of active){m.transparent=bonesToggle.checked;m.opacity=bonesToggle.checked?.25:1;m.depthWrite=!bonesToggle.checked;m.needsUpdate=true;}draw();}
 function themeColor(name){const probe=document.createElement('span');probe.style.color='var('+name+')';root.append(probe);const result=getComputedStyle(probe).color;probe.remove();return result;}
 function theme(){const c=themeColor('--viz-series-1');jointMat.color.set(c);skeleton.material.vertexColors=false;skeleton.material.color.set(c);draw();}

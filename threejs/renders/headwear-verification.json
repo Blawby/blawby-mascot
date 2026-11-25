@@ -1,5 +1,5 @@
 {
-  "candidate": 35,
+  "candidate": 40,
   "samples_per_mode": 129,
   "modes": {
     "none": {
@@ -33,60 +33,32 @@
   "head_positions": 24,
   "head_normals": 24,
   "browser_errors": [],
-  "comparison": "Original artwork left; candidate 35 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "comparison": "Original artwork left; candidate 40 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
   "media": [
     {
       "source": "renders/wave-coral.webm",
-      "duration": 6.406,
-      "time": 3.005369,
+      "duration": 6.399,
+      "time": 3.0064,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-fit.webm",
-      "duration": 6.403,
-      "time": 3.004485,
+      "duration": 6.416,
+      "time": 3.005724,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-swap.webm",
-      "duration": 6.402,
-      "time": 3.003918,
+      "duration": 6.407,
+      "time": 3.005047,
       "ready": 4,
       "error": null
     }
   ],
-  "midwave_swap": {
-    "initial_time": 2.75,
-    "results": [
-      {
-        "mode": "none",
-        "time": 2.75,
-        "same_head": true,
-        "same_skeleton": true,
-        "camera_delta": 0
-      },
-      {
-        "mode": "coral",
-        "time": 2.75,
-        "same_head": true,
-        "same_skeleton": true,
-        "camera_delta": 0
-      },
-      {
-        "mode": "fit",
-        "time": 2.75,
-        "same_head": true,
-        "same_skeleton": true,
-        "camera_delta": 0
-      }
-    ]
-  },
-  "bones_toggle": {
-    "checked": true,
-    "skeleton_helper_visible": true
-  },
+  "bones_toggle_visible": true,
+  "inline_review": "inline-current-40-verification.json",
   "archive_cap22_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050",
   "artwork_cameras": {
     "hero": [
@@ -103,8 +75,31 @@
       3.141592653589793,
       0,
       0
-    ],
-    "limitation": "Two near-side eyes unresolved. Face fold trials 33/34 rejected for portrait regression and cap collisions."
+    ]
   },
-  "geometry": "Head/cap unchanged from pass 32. Symmetric eye positions .165 head-width units; radius .0396, at unchanged neutral height."
+  "geometry": "Face recedes toward chin, connected cheek aligned with low brim, covered crown and temple fitted to corrected face, broad rear corner and continuous cheek panel. 20-bone rig and wave retained.",
+  "limitation": "Near-side has two eyes. Likeness, paper texture and crest remain different; not final visual approval.",
+  "midwave_swap": [
+    {
+      "mode": "none",
+      "time": 2.75,
+      "same_head": true,
+      "same_skeleton": true,
+      "camera_delta": 0
+    },
+    {
+      "mode": "fit",
+      "time": 2.75,
+      "same_head": true,
+      "same_skeleton": true,
+      "camera_delta": 0
+    },
+    {
+      "mode": "coral",
+      "time": 2.75,
+      "same_head": true,
+      "same_skeleton": true,
+      "camera_delta": 0
+    }
+  ]
 }
