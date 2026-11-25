@@ -25,7 +25,7 @@ intersections. The rejected `cap-22-unapproved.html` remains archived.
 See the [artwork handoff](../references/README.md) for the original angles
 and current cap proposals.
 
-## Head proposal 24
+## Rejected head proposal 24
 
 Open `http://localhost:8000/threejs/head-comparison.html` to compare the baseline,
 a crown-only compression, and the shorter, shallower proposal. These are saved
@@ -44,10 +44,7 @@ navy fit-test preset 0.10 at their existing head attachment. Neither hat's
 geometry changed. The comparison page shows this attachment step separately.
 Both hats were then checked through the same wave on the new head.
 
-The shorter, shallower proposal reads less boxy in the side and three-quarter
-views while retaining full cheeks and a short flat chin. The depth is a
-proposal: the original's off-axis side illustration does not establish it.
-The fixed cap overhang is more apparent on the shallower head. Its broad rear
-shell and blunt temple return still differ from the original's snug wrap and
-dominant off-center fold. This head change does not resolve or approve that
-cap likeness. Crown, depth and cap appearance remain for Paul to judge.
+Paul rejected this head proposal for likeness. Use the
+[original-art comparison](http://localhost:8000/threejs/comparison.html) to
+review the visible cheek, jaw, and cap together. The fixed-camera rig
+comparison documents the trial and its fit checks.

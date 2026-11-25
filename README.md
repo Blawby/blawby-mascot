@@ -33,12 +33,11 @@ temple fold, and the snug rear wrap. Run the same short wave with both hats and
 check that each holds its shape and clears the head and hand. The second hat
 tests fit and reuse. Paul reviews the original cap likeness.
 
-The [head shape comparison](http://localhost:8000/threejs/head-comparison.html)
-shows the baseline and the shorter, shallower proposal from the same cameras.
-The [artwork handoff](references/head-shape-direction.md) identifies what the
-original supports and where it hides the crown. The current coral cap is a
-motion-test draft. Its broad back shell and blunt temple return still miss the
-original folded-paper silhouette.
+Start likeness reviews with the [original artwork beside the rejected head
+proposal](http://localhost:8000/threejs/comparison.html). The
+[fixed-camera rig comparison](http://localhost:8000/threejs/head-comparison.html)
+records the head trial. The [artwork handoff](references/head-shape-direction.md)
+identifies the visible outline and the areas the cap conceals.
 
 To preview either prototype, run `python3 -m http.server 8000` from this
 directory. Open [the Three.js viewer](http://localhost:8000/threejs/), its
