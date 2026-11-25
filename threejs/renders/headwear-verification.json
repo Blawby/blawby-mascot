@@ -1,109 +1,109 @@
 {
-  "head_proposal": 24,
-  "none": {
-    "same_head": true,
-    "same_skeleton": true,
-    "same_bones": true,
-    "head_count": 1,
-    "bone_count": 20,
-    "skeleton_count": 1,
-    "head_intersections": 0,
-    "hand_intersections": 0,
-    "attachment_drift": 0,
-    "pose_delta": 0,
-    "sampled_frames": 129
+  "candidate": 25,
+  "samples_per_mode": 129,
+  "modes": {
+    "none": {
+      "head_intersections": 0,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 0,
+      "same_head": true,
+      "same_skeleton": true
+    },
+    "coral": {
+      "head_intersections": 0,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 8.881784197001252e-16,
+      "same_head": true,
+      "same_skeleton": true
+    },
+    "fit": {
+      "head_intersections": 0,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 4.440892098500626e-16,
+      "same_head": true,
+      "same_skeleton": true
+    }
   },
-  "coral": {
-    "same_head": true,
-    "same_skeleton": true,
-    "same_bones": true,
-    "head_count": 1,
-    "bone_count": 20,
-    "skeleton_count": 1,
-    "head_intersections": 0,
-    "hand_intersections": 0,
-    "attachment_drift": 8.881784197001252e-16,
-    "pose_delta": 0,
-    "sampled_frames": 129,
-    "played_to": 6.4
-  },
-  "fit": {
-    "same_head": true,
-    "same_skeleton": true,
-    "same_bones": true,
-    "head_count": 1,
-    "bone_count": 20,
-    "skeleton_count": 1,
-    "head_intersections": 0,
-    "hand_intersections": 0,
-    "attachment_drift": 4.440892098500626e-16,
-    "pose_delta": 0,
-    "sampled_frames": 129,
-    "played_to": 6.4
-  },
-  "bones_toggle": true,
-  "gl_error": 0,
   "errors": [],
-  "swap_during_playback": [
+  "bone_count": 20,
+  "gl_error": 0,
+  "head_positions": 24,
+  "head_normals": 24,
+  "browser_errors": [],
+  "comparison": "Original artwork left; candidate 25 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "media": [
     {
-      "headwear": "coral",
-      "before": 1.5058000000059608,
-      "after": 1.5090000000059607,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
+      "source": "renders/wave-coral.webm",
+      "duration": 6.404,
+      "time": 3.004001,
+      "ready": 4,
+      "error": null
     },
     {
-      "headwear": "fit",
-      "before": 3.202200000005964,
-      "after": 3.202200000005964,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
+      "source": "renders/wave-fit.webm",
+      "duration": 6.408,
+      "time": 3.004492,
+      "ready": 4,
+      "error": null
     },
     {
-      "headwear": "coral",
-      "before": 5.005900000005964,
-      "after": 5.012400000005964,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
+      "source": "renders/wave-swap.webm",
+      "duration": 6.403,
+      "time": 3.003621,
+      "ready": 4,
+      "error": null
     }
   ],
-  "preservation": {
-    "baseline_head_commit": "fe21949",
-    "head_proposal": 24,
-    "wave_source_unchanged": true,
-    "rejected_snapshot_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050"
-  },
-  "browser_evidence": {
-    "same_crop_dimensions": true,
-    "media": [
+  "midwave_swap": {
+    "initial_time": 2.75,
+    "results": [
       {
-        "duration": 6.433,
-        "seekable_to": 6.433,
-        "error": null
+        "mode": "none",
+        "time": 2.75,
+        "same_head": true,
+        "same_skeleton": true,
+        "camera_delta": 0
       },
       {
-        "duration": 6.432,
-        "seekable_to": 6.432,
-        "error": null
+        "mode": "coral",
+        "time": 2.75,
+        "same_head": true,
+        "same_skeleton": true,
+        "camera_delta": 0
       },
       {
-        "duration": 6.437,
-        "seekable_to": 6.437,
-        "error": null
+        "mode": "fit",
+        "time": 2.75,
+        "same_head": true,
+        "same_skeleton": true,
+        "camera_delta": 0
       }
+    ]
+  },
+  "bones_toggle": {
+    "checked": true,
+    "skeleton_helper_visible": true
+  },
+  "archive_cap22_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050",
+  "artwork_cameras": {
+    "hero": [
+      -0.65,
+      0.08,
+      -0.22
     ],
-    "restored": {
-      "headwear": "fit",
-      "bones": true,
-      "time": 2.75
-    },
-    "mobile": {
-      "width": 360,
-      "scroll_width": 360
-    },
-    "errors": []
+    "near_side": [
+      -1.12,
+      0.06,
+      -0.12
+    ],
+    "rear": [
+      3.141592653589793,
+      0,
+      0
+    ],
+    "limitation": "Near-side shows two eyes; a one-eye camera trial at yaw -1.53 lost the broad illustrated face and was not used."
   }
 }

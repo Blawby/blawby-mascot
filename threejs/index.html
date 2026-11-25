@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
-<nav class="page-links"><a href="head-comparison.html">Head shape comparison</a><a href="headwear.html">Both hats · same wave</a><a href="comparison.html">Compare with the original</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
+<nav class="page-links"><a href="comparison.html">Compare with the original</a><a href="headwear.html">Both hats · same wave</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Shorter paper head · proposal 24</span></div>
+  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art candidate · 25</span></div>
   <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
@@ -20,7 +20,7 @@
     <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Original coat</option><option value="plain">Plain body</option></select></div>
     <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap draft</option><option value="fit">Navy fit-test hat</option></select></div>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-badge><span class="form-check-label">Chest badge</span></label>
-    <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter" selected>Three-quarter</option><option value="front">Front</option><option value="other_quarter">Other three-quarter</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Back</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
+    <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter" selected>Three-quarter</option><option value="front">Front</option><option value="other_quarter">Other three-quarter</option><option value="art_hero">Artwork hero angle</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Back</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
   </div>
   <div class="rig-timeline"><label class="viz-row" for="paper-helper-time"><span data-phase aria-live="polite">Ready</span><span class="text-small text-muted tabular-nums" data-time>0.0 / 6.4 s</span></label><input id="paper-helper-time" class="form-range" aria-label="Wave time" type="range" min="0" max="6.4" step="0.01" value="0"></div>
   <div class="text-small text-muted">Drag to rotate · Scroll to zoom</div>
@@ -113,26 +113,22 @@ badgeMount.add(badge);outfits.coat.upper_body.add(badgeMount);
 rings('torso',[coatRing(1.68,.15,.14,-.14),coatRing(1.23,.21,.20,-.20),coatRing(.73,.31,.27,-.27)],outfits.plain.upper_body);
 rings('pelvis_shell',[coatRing(.75,.26,.22,-.22),coatRing(.66,.26,.22,-.22)],outfits.plain.hem);
 for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.13,6,1,false);geometry.rotateZ(Math.PI/2);geometry.translate(side*.215,1.65,0);geometry.applyMatrix4(outfits.plain.upper_body.matrixWorld.clone().invert());const socket=new THREE.Mesh(geometry,materials[0]);socket.name=(side>0?'right':'left')+'_shoulder_socket';socket.castShadow=socket.receiveShadow=true;outfits.plain.upper_body.add(socket);outfits.coat.upper_body.add(socket.clone());}
-// Broad face and rear panels share a gently rounded twelve-corner perimeter.
-// The original artwork governs the visible cheek folds; the uncovered crown
-// is a proposal because the original cap conceals it.
-const headWidth=1.4,headHeight=headWidth*(.27+(1.04-.27)*.88)*.89,headBase=neck.getWorldPosition(V()).y;
+// The visible face follows the original's long cheek-to-chin fold.
+// The covered crown remains a proposal; the head and cap are separate solids.
+const headWidth=1.4,headHeight=headWidth*.82,headBase=neck.getWorldPosition(V()).y;
 const headSections=[
-  [[-.17,.015,.4138],[.17,.015,.4138],[.38,.24,.3958],[.44,.49,.377912],[.435,.75,.359608],[.29,.945,.30],[.10,1.015,.24],[-.10,1.015,.24],[-.29,.945,.30],[-.435,.75,.359608],[-.44,.49,.377912],[-.38,.24,.3958]],
-  [[-.20,0,.24],[.20,0,.24],[.49,.18,.18],[.49,.49,.18],[.49,.76,.18],[.30,.97,.22],[.10,1.04,.20],[-.10,1.04,.20],[-.30,.97,.22],[-.49,.76,.18],[-.49,.49,.18],[-.49,.18,.18]],
-  [[-.20,.065,-.22],[.20,.065,-.22],[.49,.20,-.18],[.49,.49,-.18],[.49,.76,-.18],[.30,.97,-.22],[.10,1.04,-.20],[-.10,1.04,-.20],[-.30,.97,-.22],[-.49,.76,-.18],[-.49,.49,-.18],[-.49,.20,-.18]],
-  [[-.18,.08,-.30],[.18,.08,-.30],[.425,.24,-.3958],[.44,.49,-.377912],[.435,.75,-.359608],[.29,.945,-.30],[.10,1.015,-.24],[-.10,1.015,-.24],[-.29,.945,-.30],[-.435,.75,-.359608],[-.44,.49,-.377912],[-.425,.24,-.3958]]
+  [[-.17,.02,.3372],[.17,.02,.3372],[.280208,.25,.305],[.40,.50,.27],[.39,.70,.242],[.27,.79,.2294],[.10,.81,.2266],[-.10,.81,.2266],[-.27,.79,.2294],[-.39,.70,.242],[-.40,.50,.27],[-.280208,.25,.305]],
+  [[-.32,.04,-.23],[.32,.04,-.23],[.43,.20,-.27],[.47,.43,-.27],[.44,.65,-.27],[.28,.76,-.23],[.10,.78,-.20],[-.10,.78,-.20],[-.28,.76,-.23],[-.44,.65,-.27],[-.47,.43,-.27],[-.43,.20,-.27]]
 ];
 const sectionSize=headSections[0].length;
-// Compress about the chin; the affine change preserves the broad paper planes.
-const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+(.015+((y<=.27?y:.27+(y-.27)*.88)-.015)*.89)*headWidth,z*headWidth*.78]),headFaces=[];
+const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+y*headWidth,z*headWidth]),headFaces=[];
 for(let r=0;r<headSections.length-1;r++)for(let i=0;i<sectionSize;i++){
   const j=(i+1)%sectionSize,a=r*sectionSize+i,b=r*sectionSize+j;
   if(i>6)headFaces.push([a,a+sectionSize,b],[b,a+sectionSize,b+sectionSize]);
   else headFaces.push([a,b+sectionSize,b],[a,a+sectionSize,b+sectionSize]);
 }
 // Broad panels are planar; crown corner folds and their diagonals mirror.
-for(const [offset,contours]of [[0,[[0,1,2,3,4,9,10,11]]],[36,[[2,3,4,9,10,11],[0,1,2,11]]]]){
+for(const [offset,contours]of [[0,[[0,1,2,3,4,9,10,11]]],[sectionSize,[[2,3,4,9,10,11],[0,1,2,11]]]]){
   const faces=[];
   for(const contour of contours)for(let i=1;i<contour.length-1;i++)faces.push([contour[0],contour[i],contour[i+1]]);
   faces.push([4,5,6],[9,7,8],[4,6,7],[4,7,9]);
@@ -142,26 +138,18 @@ const headMesh=solid('head',headPoints,headFaces,neck);clerk.updateMatrixWorld(t
 const neckPeg=new THREE.Mesh(new THREE.BoxGeometry(.16,.11,.14),materials[0]);neckPeg.name='neck_peg';neckPeg.position.y=-.01;neckPeg.castShadow=neckPeg.receiveShadow=true;neck.add(neckPeg);
 // Front and rear folded-paper profiles share a sloping crown ridge.
 // The original turnaround governs the single peak and diagonal brim.
-const hatTop=3.35;
-// Front peak, temple seam, low brim, outboard tip and return; then the rear profile.
+const hatTop=3.23;
+// One off-center peak, a sweeping front brim, short temple tuck and close rear rim.
 const hatPoints=[
-  [-0.315633,hatTop,0.312747],
-  [-0.843173,3.0,0.074836],
-  [-0.954712,2.42,0.552077],
-  [0.643165,3.02,1.125216],
-  [0.561338,2.62,0.872263],
-  [-0.012555,3.1,-0.624248],
-  [-0.532879,3.0,-0.849996],
-  [-0.567931,2.05,-0.869374],
-  [1.098196,2.99,-0.608969],
-  [0.975748,2.2,-0.500743]
+  [-.247,hatTop,.50],[-.74,2.88,.05],[-.84,2.36,.40],[.94,2.64,.75],[.65,2.26,.68],
+  [-.247,3.23,-.37],[-.74,2.86,-.43],[-.68,2.12,-.43],[.83,2.88,-.48],[.69,2.20,-.43]
 ];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatPivot.position.set(hatPoints[0][0],hatTop-headBase,hatPoints[0][2]);hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const brimFold=V(...hatPoints[2]).lerp(V(...hatPoints[3]),.66);
 const frontFoldNormal=V(...hatPoints[2]).sub(V(...hatPoints[0])).cross(V(...hatPoints[3]).sub(V(...hatPoints[0]))).normalize();
 brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray());
 const hatFaces=[[0,2,10],[0,10,3],[0,1,2],[5,8,7],[5,7,6],[7,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,3,8],[0,8,5],[3,4,9],[3,9,8]];
-const hatRim=[2,10,3,4,9,7],innerRim=[[-0.915748,2.45,0.520743],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[0.628942,3.02,1.059659],[0.572167,2.65,0.826085],[0.969259,2.23,-0.479097],[-0.546286,2.08,-0.832885]],rimStart=hatPoints.length;
+const hatRim=[2,10,3,4,9,7],innerRim=[[-.81,2.39,.37],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.91,2.66,.71],[.67,2.29,.65],[.72,2.23,-.40],[-.65,2.15,-.40]],rimStart=hatPoints.length;
 hatPoints.push(...innerRim);
 for(let i=0;i<hatRim.length;i++){const j=(i+1)%hatRim.length,a=hatRim[i],b=hatRim[j];hatFaces.push([a,rimStart+i,b],[b,rimStart+i,rimStart+j]);}
 const hatMesh=solid('hat',hatPoints,hatFaces,hatPivot,1);clerk.updateMatrixWorld(true);
@@ -194,10 +182,10 @@ for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
 for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
 solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
 const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
-// Re-seat the existing hats after the fixed-attachment head comparison.
-headwear.coral.position.y-=.08;headwear.fit.position.y-=.10;
+// The fit-test hat retains its attachment on the same head joint.
+headwear.fit.position.y-=.10;
 
-for(const [i,x,y]of [[0,-headWidth*.14,headBase+headWidth*.2392],[1,headWidth*.14,headBase+headWidth*.2392]]){const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];if(!hit)throw new Error('Eye attachment missed the face');const tilt=Q().setFromUnitVectors(V(0,0,1),hit.face.normal.clone().transformDirection(headMesh.matrixWorld)),points=[],radius=headWidth*.033;for(const z of [-.002,.008])for(let j=0;j<10;j++)points.push(V(radius*Math.cos(j*Math.PI/5),radius*Math.sin(j*Math.PI/5),z).applyQuaternion(tilt).add(hit.point).toArray());const faces=[];for(let j=1;j<9;j++)faces.push([0,j+1,j],[10,10+j,11+j]);for(let j=0;j<10;j++){const n=(j+1)%10;faces.push([j,n,10+n],[j,10+n,10+j]);}solid('eye_'+i,points,faces,neck,2);}
+for(const [i,x,y]of [[0,-headWidth*.14,headBase+headWidth*.20],[1,headWidth*.14,headBase+headWidth*.20]]){const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];if(!hit)throw new Error('Eye attachment missed the face');const tilt=Q().setFromUnitVectors(V(0,0,1),hit.face.normal.clone().transformDirection(headMesh.matrixWorld)),points=[],radius=headWidth*.033;for(const z of [-.002,.008])for(let j=0;j<10;j++)points.push(V(radius*Math.cos(j*Math.PI/5),radius*Math.sin(j*Math.PI/5),z).applyQuaternion(tilt).add(hit.point).toArray());const faces=[];for(let j=1;j<9;j++)faces.push([0,j+1,j],[10,10+j,11+j]);for(let j=0;j<10;j++){const n=(j+1)%10;faces.push([j,n,10+n],[j,10+n,10+j]);}solid('eye_'+i,points,faces,neck,2);}
 for(const [side,a,l]of [[1,right,rleg],[-1,left,lleg]]){
 const prefix=side>0?'right':'left',x=side*.28;
 for(const [mode,garments]of Object.entries(outfits)){
@@ -237,11 +225,11 @@ function flutter(t,delay=0){const u=(t-delay-1.65)/1.8;if(u<=0||u>=1)return 0;re
 function settling(t,start,amplitude=1){const u=Math.max(0,t-start);return amplitude*Math.exp(-3.7*u)*Math.sin(u*9)*(1-range(t,5.8,6.4));}
 const labels=[[.25,'A little hello'],[.85,'Prepare'],[1.65,'Rise into the wave'],[3.95,'Hello there'],[4.9,'Follow through'],[6.25,'Softly settle'],[6.5,'Hello again']];
 const duration=6.4;
-let time=0,running=false,last=0,yaw=-.65,pitch=.08,distance=4.7,lastPhase='';
+let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=0,distance=4.7,lastPhase='';
 const pitchLimit=Math.PI/2-.01;
-const views={art_side:[-1.12,.06],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
+const views={art_hero:[-.65,.08,-.22],art_side:[-1.12,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
 function fittedDistance(){return focus.value==='head'?4.7:6.7;}
-function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);}
+function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);camera.rotateZ(roll);}
 function plantFeet(){clerk.updateMatrixWorld(true);solve(rleg,V(.15,.22,0),V(.15,.46,1));solve(lleg,V(-.15,.22,0),V(-.15,.46,1));orientWorld(rleg.w,Q());orientWorld(lleg.w,Q());}
 function pose(t){
 const anticipation=range(t,.18,.64)*(1-range(t,.70,1.12)),delayedAnticipation=range(t,.30,.76)*(1-range(t,.84,1.28));
@@ -268,13 +256,13 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 function bonesView(){skeleton.visible=overlay.visible=bonesToggle.checked;const active=new Set();clerk.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])active.add(m);});for(const m of active){m.transparent=bonesToggle.checked;m.opacity=bonesToggle.checked?.25:1;m.depthWrite=!bonesToggle.checked;m.needsUpdate=true;}draw();}
 function themeColor(name){const probe=document.createElement('span');probe.style.color='var('+name+')';root.append(probe);const result=getComputedStyle(probe).color;probe.remove();return result;}
 function theme(){const c=themeColor('--viz-series-1');jointMat.color.set(c);skeleton.material.vertexColors=false;skeleton.material.color.set(c);draw();}
-function save(){try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,yaw,pitch,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
-function restore(s){const m=s?.modelContent||{},p=m.study==='origami helper wave'?(s.privateContent||{}):{};bonesToggle.checked=!!m.show_bones;badgeToggle.checked=!!m.badge;hatSelect.value=['none','coral','fit'].includes(m.headwear)?m.headwear:'coral';speed.value=m.speed===.5?'0.5':'1';focus.value=m.focus==='character'?'character':'head';outfit.value=m.outfit==='plain'?'plain':'coat';distance=fittedDistance();if(Number.isFinite(p.time))time=THREE.MathUtils.clamp(p.time,0,duration);if(Number.isFinite(p.yaw))yaw=p.yaw;if(Number.isFinite(p.pitch))pitch=THREE.MathUtils.clamp(p.pitch,-pitchLimit,pitchLimit);if(Number.isFinite(p.distance)&&m.focus&&typeof m.headwear==='string')distance=THREE.MathUtils.clamp(p.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);view.value=Object.entries(views).find(([,angles])=>Math.abs(yaw-angles[0])<.001&&Math.abs(pitch-angles[1])<.001)?.[0]||'orbit';dress(outfit.value);wear(hatSelect.value);resize();}
+function save(){try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,yaw,pitch,roll,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
+function restore(s){const m=s?.modelContent||{},p=m.study==='origami helper wave'?(s.privateContent||{}):{};bonesToggle.checked=!!m.show_bones;badgeToggle.checked=!!m.badge;hatSelect.value=['none','coral','fit'].includes(m.headwear)?m.headwear:'coral';speed.value=m.speed===.5?'0.5':'1';focus.value=m.focus==='character'?'character':'head';outfit.value=m.outfit==='plain'?'plain':'coat';distance=fittedDistance();if(Number.isFinite(p.time))time=THREE.MathUtils.clamp(p.time,0,duration);if(Number.isFinite(p.yaw))yaw=p.yaw;if(Number.isFinite(p.roll))roll=p.roll;if(Number.isFinite(p.pitch))pitch=THREE.MathUtils.clamp(p.pitch,-pitchLimit,pitchLimit);if(Number.isFinite(p.distance)&&m.focus&&typeof m.headwear==='string')distance=THREE.MathUtils.clamp(p.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);view.value=Object.entries(views).find(([,angles])=>Math.abs(yaw-angles[0])<.001&&Math.abs(pitch-angles[1])<.001&&Math.abs(roll-(angles[2]||0))<.001)?.[0]||'orbit';dress(outfit.value);wear(hatSelect.value);resize();}
 play.disabled=false;root.querySelector('[data-loading]').hidden=true;
 play.onclick=()=>{if(time>=duration)time=0;running=!running;play.textContent=running?'Pause':'Play wave';last=performance.now();draw();save();};
 slider.oninput=()=>{running=false;play.textContent='Play wave';time=Number(slider.value);draw();};slider.onchange=save;
 bonesToggle.onchange=()=>{bonesView();save();};speed.onchange=save;
-view.onchange=()=>{[yaw,pitch]=views[view.value];draw();save();};
+view.onchange=()=>{[yaw,pitch,roll=0]=views[view.value];draw();save();};
 focus.onchange=()=>{distance=fittedDistance();resize();save();};
 outfit.onchange=()=>{dress(outfit.value);distance=fittedDistance();resize();save();};
 hatSelect.onchange=()=>{wear(hatSelect.value);resize();save();};
