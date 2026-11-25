@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blawby head outline comparison</title>
+<style>
+body { margin: 2rem auto; padding: 0 1rem; max-width: 58rem; color: #20243b; font: 1rem/1.5 system-ui, sans-serif; }
+h1 { margin-bottom: .25rem; font-size: 1.6rem; }
+p { max-width: 46rem; }
+.views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
+figure { margin: 0; }
+figcaption { margin-top: .5rem; font-weight: 600; }
+svg { display: block; width: 100%; height: auto; }
+.trace { fill: none; stroke: #181f48; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.fold { fill: none; stroke: #9a2248; stroke-width: 2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.eye { fill: #e9a100; stroke: #25223c; stroke-width: 1; }
+</style>
+</head>
+<body>
+<h1>Head shape under the cap</h1>
+<p>The solid line follows the visible lower outline. The dashed line follows the cheek fold. Gold dots mark the eye centers. The original is tilted and the cap covers the crown.</p>
+<div class="views">
+<figure>
+<svg role="img" aria-label="Original three-quarter art showing a long diagonal cheek fold and low-set eyes" viewBox="0 0 412 326">
+<image href="../threejs/renders/original-quarter.webp" width="412" height="326"/>
+<path class="trace" d="M 2,269 Q 69,298 161,321 Q 222,310 282,290 L 312,210"/>
+<path class="fold" d="M 77,216 L 161,321"/>
+<circle class="eye" cx="193" cy="275" r="3"/>
+<circle class="eye" cx="262" cy="258" r="3"/>
+</svg>
+<figcaption>Original artwork · tilted three-quarter</figcaption>
+</figure>
+<figure>
+<svg role="img" aria-label="Reviewed rig in neutral three-quarter showing the lower outline and cheek fold" viewBox="0 0 362 329">
+<image href="bare-head/quarter.png" width="362" height="329"/>
+<path class="trace" d="M 13,221 L 21,244 L 86,274 L 217,322 L 302,307 L 346,228"/>
+<path class="fold" d="M 156,253 L 217,322"/>
+<circle class="eye" cx="222" cy="246" r="3"/>
+<circle class="eye" cx="292" cy="237" r="3"/>
+</svg>
+<figcaption>Reviewed rig · neutral three-quarter</figcaption>
+</figure>
+</div>
+<p><a href="head-shape-direction.md">Read the proposed shape changes</a></p>
+</body>
+</html>

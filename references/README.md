@@ -3,7 +3,7 @@
 The [original turnaround](original-turnaround.png) governs the visible face,
 cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](reviewed-head-comparison.png)
 documents the neutral rig head used for fitting. Start with that head for both
-hats so they share the same head joint and wave.
+hats so they share the same head joint and wave. The [wide, shallow head direction](head-shape-direction.md) compares the visible outline with the reviewed rig and proposes the next fit.
 
 | View | Hat off · reviewed rig | Hat on · original artwork | Hat on · current rig proposal |
 | --- | --- | --- | --- |
