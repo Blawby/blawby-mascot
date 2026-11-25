@@ -1,0 +1,304 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+  "source_sha256": "11d1b331669601f8a47f1d9368c5dac2b5a5cde46ccb2c58c56fe88dec4af32d",
+  "views": [
+    {
+      "view": "face_front",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    },
+    {
+      "view": "front",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    },
+    {
+      "view": "art_hero",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    },
+    {
+      "view": "art_side",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    },
+    {
+      "view": "other_quarter",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    },
+    {
+      "view": "profile",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        }
+      ]
+    },
+    {
+      "view": "other_profile",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        }
+      ]
+    },
+    {
+      "view": "rear_quarter",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        }
+      ]
+    },
+    {
+      "view": "back",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        }
+      ]
+    },
+    {
+      "view": "top",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": true
+        }
+      ]
+    },
+    {
+      "view": "under",
+      "eyes": [
+        {
+          "name": "eye_0",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        },
+        {
+          "name": "eye_1",
+          "mesh_visible": true,
+          "occluded_by_head": false
+        }
+      ]
+    }
+  ],
+  "hat_off_near_side": [
+    {
+      "name": "eye_0",
+      "mesh_visible": true,
+      "occluded_by_head": true
+    },
+    {
+      "name": "eye_1",
+      "mesh_visible": true,
+      "occluded_by_head": false
+    }
+  ],
+  "pixel_components": {
+    "original-quarter.webp": {
+      "crop": {
+        "width": 412,
+        "height": 326
+      },
+      "eyes": [
+        {
+          "x": 183,
+          "y": 263,
+          "width": 21,
+          "height": 23,
+          "area": 384
+        },
+        {
+          "x": 252,
+          "y": 247,
+          "width": 20,
+          "height": 22,
+          "area": 341
+        }
+      ]
+    },
+    "original-art_side.webp": {
+      "crop": {
+        "width": 394,
+        "height": 316
+      },
+      "eyes": [
+        {
+          "x": 225,
+          "y": 243,
+          "width": 19,
+          "height": 23,
+          "area": 347
+        }
+      ]
+    },
+    "eye-40-same-camera.png": {
+      "crop": {
+        "width": 443,
+        "height": 370
+      },
+      "eyes": [
+        {
+          "x": 206,
+          "y": 281,
+          "width": 12,
+          "height": 22,
+          "area": 131
+        },
+        {
+          "x": 238,
+          "y": 263,
+          "width": 10,
+          "height": 20,
+          "area": 99
+        }
+      ]
+    },
+    "cap-43-quarter.png": {
+      "crop": {
+        "width": 491,
+        "height": 366
+      },
+      "eyes": [
+        {
+          "x": 200,
+          "y": 287,
+          "width": 24,
+          "height": 22,
+          "area": 379
+        },
+        {
+          "x": 275,
+          "y": 269,
+          "width": 24,
+          "height": 21,
+          "area": 374
+        }
+      ]
+    },
+    "cap-43-art_side.png": {
+      "crop": {
+        "width": 443,
+        "height": 370
+      },
+      "eyes": [
+        {
+          "x": 215,
+          "y": 283,
+          "width": 20,
+          "height": 21,
+          "area": 282
+        }
+      ]
+    },
+    "cap-43-face-front.png": {
+      "crop": {
+        "width": 503,
+        "height": 359
+      },
+      "eyes": [
+        {
+          "x": 175,
+          "y": 296,
+          "width": 24,
+          "height": 21,
+          "area": 388
+        },
+        {
+          "x": 253,
+          "y": 296,
+          "width": 24,
+          "height": 21,
+          "area": 392
+        }
+      ]
+    }
+  },
+  "browser_errors": []
+}

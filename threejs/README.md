@@ -1,46 +1,44 @@
 # Three.js paper mascot
 
-From the repository root, run `python3 -m http.server 8000`, then open
-`http://localhost:8000/threejs/`. The viewer loads Three.js 0.170.0 and SVGLoader
-from jsDelivr and the exact shield from `references/blawby-shield.svg`.
+Run `python3 -m http.server 8000` from the repository root, then open
+`http://localhost:8000/threejs/`. The viewer uses pinned Three.js 0.170.0 and
+SVGLoader from jsDelivr and the canonical shield in `references/`.
 
-Candidate 40 corrects the visible face plane: the lower face recedes beneath
-the brim, rather than projecting forward in an upward tilt. The low brim turn
-and cheek fold are aligned together; the chin remains short. The covered crown
-and temple return are fitted to that face. The rear lower cheek is fuller and
-its broad visible side uses one continuous paper plane, removing a chopped
-internal diagonal. A soft front fill and adjusted cream/coral/navy materials
-bring the paper appearance closer to the original.
+Candidate 43 resolves the near-side eye-visibility correction with a recessed,
+angled rigid paper panel. The cheek occludes one eye naturally; both eye meshes
+remain visible in the scene. Hero and face-front retain two eyes. Shaped rigid
+navy button backs sit on the panel, with flat round fronts. The eye pair stays
+low and level in face-front. No per-view eye visibility or material switch is
+used. The face-front camera follows the panel's normal; rig-front is also
+available. Saved preset views resolve through the current camera definitions,
+so an older saved near-side angle cannot replace the revised one.
 
-The rigid head and separate, interchangeable caps remain on the same 20-bone
-rig. Coral cap, navy fit-test hat and hat off share the same 6.4-second wave.
-Hat changes retain the head, skeleton, camera and playhead. Bones toggle and
-modular coat/plain outfit remain available. No skin deformation or cloth
-physics was added.
+The head and separate hat stay attached to the same 20-bone rig. The original
+projecting brim, short temple return and rear hem remain; the return's root is
+fitted to the new face. Coral cap, navy fit-test hat and hat off share the same
+6.4-second wave and permanent clothing slots. Mid-wave swaps preserve head,
+skeleton, camera and playhead. Bones toggle remains available. No skin
+stretching, cloth physics or animation changes were introduced.
 
-`comparison.html` places the exact original crops at left and actual current
-viewer captures at right, at equal overall head-and-cap height. It links the
-full-body comparison, previous passes and `headwear.html` recorded wave proof.
-Approximate artwork cameras stay fixed through this geometry pass. Current
-captures use `cap-40-*`; all committed earlier captures remain untouched.
+`comparison.html` shows exact original crops at left and native viewer
+captures at right. Its matched-camera pair isolates the geometry/attachment
+change: pass 40 shows two eyes at yaw -1.20, while 43 shows one. Eye checks and
+pixel components are in `renders/eye-43-verification.json`; all-angle captures,
+face-front, rig-front and bare-head inspections are linked from the comparison.
+The deeper folded face is a proposed interpretation, without an authoritative
+straight-on reference or final owner likeness approval. Cap crest, lighting and
+paper texture still differ from the art.
 
-`renders/headwear-verification.json` records 129 sampled poses per mode,
-matching bone poses, rigid head attachment, zero detected head/hand–hat
-intersections, visible bones toggle, mid-wave swaps and playable local videos.
-The cap-22 archive retains its original SHA-256.
+`headwear.html` plays both complete recorded waves and a live swap. Measured
+checks at 129 poses per mode include matching bone poses, rigid attachment,
+zero detected head/hand–hat intersections and zero head–coat/mitten intersections.
+`renders/headwear-verification.json` holds those results. The cap-22 archive and
+all previously committed captures remain unchanged. Trials 41/42 are saved
+beside the source; 41's intersecting temple attachment was superseded.
 
-Remaining likeness differences include two visible near-side eyes instead of
-one round eye, cap crest, lighting and paper texture. The covered crown and
-neutral straight-on view are proposals. Candidate 40 is not final visual
-approval. Trial 36's unfitted crown intersected the cap; 37 fitted that crown,
-38 tested the front fill, and 39 tested the broader cheek before 40 removed the
-extra diagonal and adjusted the palette. Their source-left sheets are saved.
-Earlier face-fold trials 33/34 and eye trial 35 remain documented in their saved
-comparison images, JSON and Git. No rejected head is a second live code path.
-
-The current in-chat review is generated from this canonical viewer, with exact
-original artwork beside it. `renders/inline-current-40-verification.json`
-checks the actual sandbox: complete wave, hat swaps, bones, reference images,
-and unclipped head framing at 320, 736 and 1056 px. The old embedded revision 22
-is not the current review. No server/iOS application code or release paths are
-changed by this isolated mascot work.
+The in-chat review is generated from the canonical viewer with exact original
+crops beside it. Its verification records the source hash, complete wave,
+restored preset state, swaps, bones and unclipped framing at 320, 736 and
+1056 px. The current review supersedes the old embedded revision 22. This work
+stays in the mascot artifact repository and makes no server/iOS or release
+changes. No linked issue was supplied or closed.

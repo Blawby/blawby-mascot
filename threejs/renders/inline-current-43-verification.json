@@ -1,0 +1,211 @@
+{
+  "source_sha256": "11d1b331669601f8a47f1d9368c5dac2b5a5cde46ccb2c58c56fe88dec4af32d",
+  "defaults": {
+    "view": "art_side",
+    "positions": 32,
+    "reference_width": 394,
+    "error": ""
+  },
+  "restored_old_preset": {
+    "view": "art_side",
+    "occluded": [
+      true,
+      false
+    ]
+  },
+  "framing": [
+    {
+      "viewport": 1056,
+      "view": "art_hero",
+      "max_x": 0.8327928618514925,
+      "max_y": 0.6284240904702927,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "art_side",
+      "max_x": 0.778210896590123,
+      "max_y": 0.6148800186989722,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "face_front",
+      "max_x": 0.8686838571367491,
+      "max_y": 0.6006718454825185,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "front",
+      "max_x": 0.7212471295287509,
+      "max_y": 0.5911282769555619,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "back",
+      "max_x": 0.6118464022202201,
+      "max_y": 0.6012350552240339,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "profile",
+      "max_x": 0.8499545121700727,
+      "max_y": 0.6032688841004034,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 1056,
+      "view": "top",
+      "max_x": 0.6243221194184658,
+      "max_y": 0.7330217187029323,
+      "width": 1024,
+      "scroll_width": 1024
+    },
+    {
+      "viewport": 736,
+      "view": "art_hero",
+      "max_x": 0.8327928618514925,
+      "max_y": 0.4289243792098822,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "art_side",
+      "max_x": 0.778210896590123,
+      "max_y": 0.4196800127627905,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "face_front",
+      "max_x": 0.8686838571367491,
+      "max_y": 0.4099823707261633,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "front",
+      "max_x": 0.7212471295287509,
+      "max_y": 0.4034685064934786,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "back",
+      "max_x": 0.6118464022202201,
+      "max_y": 0.4103667837243405,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "profile",
+      "max_x": 0.8499545121700727,
+      "max_y": 0.4117549526399578,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 736,
+      "view": "top",
+      "max_x": 0.6243221194184658,
+      "max_y": 0.5003164111781918,
+      "width": 704,
+      "scroll_width": 704
+    },
+    {
+      "viewport": 320,
+      "view": "art_hero",
+      "max_x": 0.8327928618514927,
+      "max_y": 0.4616993317740925,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "art_side",
+      "max_x": 0.7782108965901232,
+      "max_y": 0.4517485851665918,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "face_front",
+      "max_x": 0.8686838571367492,
+      "max_y": 0.4413099272932788,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "front",
+      "max_x": 0.7212471295287511,
+      "max_y": 0.43429832592653517,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "back",
+      "max_x": 0.6118464022202202,
+      "max_y": 0.4417237140421473,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "profile",
+      "max_x": 0.849954512170073,
+      "max_y": 0.44321795566560246,
+      "width": 288,
+      "scroll_width": 288
+    },
+    {
+      "viewport": 320,
+      "view": "top",
+      "max_x": 0.624322119418466,
+      "max_y": 0.5385465688429706,
+      "width": 288,
+      "scroll_width": 288
+    }
+  ],
+  "wave_reached_end": true,
+  "swaps": [
+    {
+      "mode": "fit",
+      "time": 2.75,
+      "bones": 20
+    },
+    {
+      "mode": "none",
+      "time": 2.75,
+      "bones": 20
+    },
+    {
+      "mode": "coral",
+      "time": 2.75,
+      "bones": 20
+    }
+  ],
+  "bones_toggle_visible": true,
+  "full_character": {
+    "reference": 394,
+    "gl": 0,
+    "error": ""
+  },
+  "browser_errors": []
+}

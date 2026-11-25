@@ -1,5 +1,5 @@
 {
-  "candidate": 40,
+  "candidate": 43,
   "samples_per_mode": 129,
   "modes": {
     "none": {
@@ -27,79 +27,44 @@
       "same_skeleton": true
     }
   },
+  "body_fit": {
+    "coat": 0,
+    "right_hand": 0,
+    "left_hand": 0
+  },
   "errors": [],
   "bone_count": 20,
   "gl_error": 0,
-  "head_positions": 24,
-  "head_normals": 24,
+  "head_positions": 32,
+  "head_normals": 32,
   "browser_errors": [],
-  "comparison": "Original artwork left; candidate 40 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "comparison": "Original artwork left; candidate 43 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
   "media": [
     {
       "source": "renders/wave-coral.webm",
-      "duration": 6.399,
-      "time": 3.0064,
+      "duration": 6.404,
+      "time": 3.005104,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-fit.webm",
-      "duration": 6.416,
-      "time": 3.005724,
+      "duration": 6.376,
+      "time": 3.004378,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-swap.webm",
-      "duration": 6.407,
-      "time": 3.005047,
+      "duration": 6.404,
+      "time": 3.003116,
       "ready": 4,
       "error": null
     }
   ],
+  "source_sha256": "11d1b331669601f8a47f1d9368c5dac2b5a5cde46ccb2c58c56fe88dec4af32d",
+  "eye_checks": "eye-43-verification.json",
+  "inline_checks": "inline-current-43-verification.json",
   "bones_toggle_visible": true,
-  "inline_review": "inline-current-40-verification.json",
-  "archive_cap22_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050",
-  "artwork_cameras": {
-    "hero": [
-      -0.65,
-      0.08,
-      -0.22
-    ],
-    "near_side": [
-      -0.95,
-      0.06,
-      -0.12
-    ],
-    "rear": [
-      3.141592653589793,
-      0,
-      0
-    ]
-  },
-  "geometry": "Face recedes toward chin, connected cheek aligned with low brim, covered crown and temple fitted to corrected face, broad rear corner and continuous cheek panel. 20-bone rig and wave retained.",
-  "limitation": "Near-side has two eyes. Likeness, paper texture and crest remain different; not final visual approval.",
-  "midwave_swap": [
-    {
-      "mode": "none",
-      "time": 2.75,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
-    },
-    {
-      "mode": "fit",
-      "time": 2.75,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
-    },
-    {
-      "mode": "coral",
-      "time": 2.75,
-      "same_head": true,
-      "same_skeleton": true,
-      "camera_delta": 0
-    }
-  ]
+  "archive_cap22_sha256": "94310b78d6232dd264d2d8c4bbb898aedab53de8c4aa7ae5c632274de29e0050"
 }
