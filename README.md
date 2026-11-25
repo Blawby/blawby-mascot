@@ -7,15 +7,17 @@ prototypes.
   reference.
 - [Reviewed bare head](references/reviewed-head-comparison.png) shows the
   geometry used to fit the cap.
-- [Cap fit study](references/cap-fit-study.png) illustrates the cap and shield
-  relationship.
-- [Three.js prototype](threejs/) contains the procedural rig and hat studies.
-  The cap-22 snapshot is archived as an unapproved iteration.
-- [Meshy CLI experiment](meshy/README.md) records the input views and reproduction commands.
+- [Three.js prototype](threejs/README.md) includes a playable rig and an
+  original-versus-render comparison. The cap-22 snapshot is archived as an
+  unapproved iteration.
+- [Meshy experiment](meshy/README.md) contains the original-art crops, CLI
+  reproduction commands, and a static GLB exported through the web app.
 
-To preview the Three.js snapshot, run `python3 -m http.server 8000` from
-this directory and open `http://localhost:8000/threejs/cap-22-unapproved.html`.
-The prototype loads its pinned Three.js module from jsDelivr.
+To preview either prototype, run `python3 -m http.server 8000` from this
+directory. Open [the Three.js viewer](http://localhost:8000/threejs/), its
+[comparison](http://localhost:8000/threejs/comparison.html), or the
+[Meshy viewer](http://localhost:8000/meshy/viewer.html). Both load pinned
+Three.js modules from jsDelivr.
 
 The [Blawby shield](references/blawby-shield.svg) was copied from the platform
 repository. Decide on the code license and artwork and trademark terms before
