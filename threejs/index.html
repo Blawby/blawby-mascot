@@ -8,17 +8,17 @@
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
-<nav class="page-links"><a href="comparison.html">Compare with the original</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
+<nav class="page-links"><a href="headwear.html">Both hats · same wave</a><a href="comparison.html">Compare with the original</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original silhouette · 23</span></div>
-  <div class="rig-stage" role="img" aria-label="Inspect the coral cap fitted to the reviewed bare head. The ivory shield follows its front paper facet. Wave, cap and bones controls remain available."><span data-loading class="text-muted">Loading paper helper…</span></div>
+  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">One rig · interchangeable hats</span></div>
+  <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-bones><span class="form-check-label">Show bones</span></label>
     <div class="rig-speed"><label class="form-label" for="paper-helper-speed">Speed</label><select id="paper-helper-speed" class="form-select" data-speed><option value="0.5">½ speed</option><option value="1" selected>Normal</option></select></div>
     <div class="rig-focus"><label class="form-label" for="paper-helper-focus">Focus</label><select id="paper-helper-focus" class="form-select" data-focus><option value="head">Head</option><option value="character">Full character</option></select></div>
-    <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Ink uniform</option><option value="plain">Plain body</option></select></div>
-    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-hat checked><span class="form-check-label">Coral cap</span></label>
+    <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Original coat</option><option value="plain">Plain body</option></select></div>
+    <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap draft</option><option value="fit">Navy fit-test hat</option></select></div>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-badge><span class="form-check-label">Chest badge</span></label>
     <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter" selected>Three-quarter</option><option value="front">Front</option><option value="other_quarter">Other three-quarter</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Back</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
   </div>
@@ -35,6 +35,7 @@
 #paper-helper-study .rig-speed{display:grid;grid-template-columns:auto 120px;align-items:center;gap:8px}
 #paper-helper-study .rig-view{display:grid;grid-template-columns:auto 195px;align-items:center;gap:8px}
 #paper-helper-study .rig-focus{display:grid;grid-template-columns:auto 145px;align-items:center;gap:8px}
+#paper-helper-study .rig-headwear{display:grid;grid-template-columns:auto 175px;align-items:center;gap:8px}
 #paper-helper-study .rig-outfit{display:grid;grid-template-columns:auto 145px;align-items:center;gap:8px}
 #paper-helper-study .rig-timeline{display:grid;gap:4px}
 #paper-helper-study .rig-timeline label{justify-content:space-between}
@@ -49,7 +50,7 @@ try {
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
 const {SVGLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js');
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), Q=()=>new THREE.Quaternion();
-const stage=root.querySelector('.rig-stage'), play=root.querySelector('[data-play]'), slider=root.querySelector('input[type=range]'), bonesToggle=root.querySelector('[data-bones]'), speed=root.querySelector('[data-speed]'), view=root.querySelector('[data-view]'),focus=root.querySelector('[data-focus]'),outfit=root.querySelector('[data-outfit]'),badgeToggle=root.querySelector('[data-badge]'),hatToggle=root.querySelector('[data-hat]');
+const stage=root.querySelector('.rig-stage'), play=root.querySelector('[data-play]'), slider=root.querySelector('input[type=range]'), bonesToggle=root.querySelector('[data-bones]'), speed=root.querySelector('[data-speed]'), view=root.querySelector('[data-view]'),focus=root.querySelector('[data-focus]'),outfit=root.querySelector('[data-outfit]'),badgeToggle=root.querySelector('[data-badge]'),hatSelect=root.querySelector('[data-headwear]');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 stage.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Origami helper with an articulated skeleton');
@@ -58,7 +59,7 @@ scene.add(new THREE.HemisphereLight(0xfff7e9,0xe0d3bd,2.5));
 const sun=new THREE.DirectionalLight(0xfffaf0,1.6);sun.position.set(-3,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-2;sun.shadow.normalBias=.008;sun.shadow.bias=-.00005;sun.shadow.radius=4;scene.add(sun);
 const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(3,3,-3);scene.add(rim);
 // Character colors are taken from the owner's ivory/coral/navy reference.
-const ivory=0xf3dfbd, coral=0xfa6053, navy=0x1f2547,ink=0x405273,fold=0x405273;
+const ivory=0xf3dfbd, coral=0xfa6053, navy=0x1f2547;
 const bones=[],slots={};
 function bone(name,parent,position){const b=new THREE.Bone();b.name=name;b.position.copy(position);if(parent)parent.add(b);bones.push(b);return b;}
 const clerk=new THREE.Group();scene.add(clerk);
@@ -76,16 +77,15 @@ function equip(name,object,refresh=true){if(!Object.hasOwn(slots,name))throw new
 const outfits={plain:{},coat:{}};
 for(const [mode,garments]of Object.entries(outfits))for(const name of ['upper_body','hem','left_upper_sleeve','left_lower_sleeve','right_upper_sleeve','right_lower_sleeve','left_footwear','right_footwear']){const g=new THREE.Group();g.name=mode+'_'+name;slots[name].add(g);garments[name]=g;}
 clerk.updateMatrixWorld(true);
-const materials=[ivory,coral,navy,ink,fold].map(color=>new THREE.MeshStandardMaterial({color,roughness:1,metalness:0,flatShading:true,side:THREE.DoubleSide}));
+const materials=[ivory,coral,navy].map(color=>new THREE.MeshStandardMaterial({color,roughness:1,metalness:0,flatShading:true,side:THREE.DoubleSide}));
 // Each component is a closed indexed solid, placed once in its joint's rest space.
 function solid(name,points,faces,parent,material=0){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));geometry.setIndex(faces.flat());geometry.computeVertexNormals();geometry.applyMatrix4(parent.matrixWorld.clone().invert());const m=new THREE.Mesh(geometry,materials[material]);m.name=name;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 function rings(name,levels,parent,material=0){const n=levels[0].length,area=levels[0].reduce((sum,p,i)=>sum+p[0]*levels[0][(i+1)%n][2]-levels[0][(i+1)%n][0]*p[2],0);if(area<0)levels=levels.map(level=>[...level].reverse());const points=levels.flat(),faces=[];for(let i=1;i<n-1;i++)faces.push([0,i+1,i],[(levels.length-1)*n,(levels.length-1)*n+i,(levels.length-1)*n+i+1]);for(let r=0;r<levels.length-1;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=r*n+i,b=r*n+j;faces.push([a,b,b+n],[a,b+n,a+n]);}return solid(name,points,faces,parent,material);}
 function hex(x,y,rx,rz){return Array.from({length:6},(_,i)=>[x+rx*Math.cos(i*Math.PI/3),y,rz*Math.sin(i*Math.PI/3)]);}
 // The slimmer body and outer coat use the same permanent attachment slots.
 const coatRing=(y,w,f,b)=>[[-w,y,f*.72],[-w*.28,y,f],[w*.28,y,f],[w,y,f*.72],[w,y,b*.74],[w*.28,y,b],[-w*.28,y,b],[-w,y,b*.74]];
-const coatMesh=rings('coat',[coatRing(1.68,.17,.17,-.17),coatRing(1.23,.27,.25,-.25),coatRing(.79,.405,.35,-.35)],outfits.coat.upper_body,3);
-rings('coat_hem',[coatRing(.81,.35,.29,-.29),coatRing(.60,.378,.325,-.325)],outfits.coat.hem,3);
-solid('uniform_lapel',[[-.01,1.676,.184],[.055,1.47,.223],[.115,1.61,.200],[.025,1.60,.229],[-.01,1.676,.176],[.055,1.47,.215],[.115,1.61,.192]],[[0,1,3],[1,2,3],[2,0,3],[4,6,5],[0,4,5],[0,5,1],[1,5,6],[1,6,2],[2,6,4],[2,4,0]],outfits.coat.upper_body,4);
+const coatMesh=rings('coat',[coatRing(1.68,.17,.17,-.17),coatRing(1.23,.27,.25,-.25),coatRing(.79,.405,.35,-.35)],outfits.coat.upper_body,0);
+rings('coat_hem',[coatRing(.81,.35,.29,-.29),coatRing(.60,.378,.325,-.325)],outfits.coat.hem,0);
 // The canonical platform SVG contains a square app background plus the shield.
 // Keep only its original mark paths; preserve the silhouette, holes and waves.
 const shieldResponse=await fetch('../references/blawby-shield.svg');
@@ -186,6 +186,14 @@ const hatBadge=new THREE.Group();hatBadge.name='hat_shield';const hatBadgeScale=
 const hatMark=badge.getObjectByName('badge_mark').clone();hatMark.position.z=0;hatBadge.add(hatMark);hatMount.add(hatBadge);hatMesh.add(hatMount);
 // The pivot is available for later locomotion; this hello keeps the seated hat rigid.
 hatPivot.rotation.set(0,0,0);
+// Both presets contain only rigid geometry, authored for the same permanent slot.
+const fitPivot=new THREE.Group();fitPivot.name='fit_hat_pivot';hatSlot.add(fitPivot);clerk.updateMatrixWorld(true);
+const fitLevels=[hex(0,2.94,.74,.59),hex(0,3.24,.58,.45),hex(0,2.94,.87,.70),hex(0,2.925,.87,.70),hex(0,2.925,.74,.59)],fitPoints=fitLevels.flat(),fitFaces=[];
+for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
+for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
+solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
+const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
+
 for(const [i,x,y]of [[0,-headWidth*.14,headBase+headWidth*.2392],[1,headWidth*.14,headBase+headWidth*.2392]]){const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];if(!hit)throw new Error('Eye attachment missed the face');const tilt=Q().setFromUnitVectors(V(0,0,1),hit.face.normal.clone().transformDirection(headMesh.matrixWorld)),points=[],radius=headWidth*.033;for(const z of [-.002,.008])for(let j=0;j<10;j++)points.push(V(radius*Math.cos(j*Math.PI/5),radius*Math.sin(j*Math.PI/5),z).applyQuaternion(tilt).add(hit.point).toArray());const faces=[];for(let j=1;j<9;j++)faces.push([0,j+1,j],[10,10+j,11+j]);for(let j=0;j<10;j++){const n=(j+1)%10;faces.push([j,n,10+n],[j,10+n,10+j]);}solid('eye_'+i,points,faces,neck,2);}
 for(const [side,a,l]of [[1,right,rleg],[-1,left,lleg]]){
 const prefix=side>0?'right':'left',x=side*.28;
@@ -206,7 +214,8 @@ const shoe=[[lx-.13,.035,.32],[lx+.13,.035,.32],[lx+.11,.22,.11],[lx-.11,.22,.11
 for(const [mode,garments]of Object.entries(outfits))solid(prefix+'_shoe',shoe,shoeFaces,garments[prefix+'_footwear'],mode==='coat'?2:0);
 }
 for(const garments of Object.values(outfits))for(const g of Object.values(garments))g.removeFromParent();
-function badgeView(){const mount=slots.upper_body.getObjectByName('chest_badge_mount');if(outfit.value==='coat'&&!mount)throw new Error('The uniform is missing its badge attachment');hatToggle.disabled=outfit.value!=='coat';hatSlot.visible=outfit.value==='coat'&&hatToggle.checked;badgeToggle.disabled=!mount||hatSlot.visible;if(mount)mount.visible=badgeToggle.checked&&!hatSlot.visible;}
+function badgeView(){const mount=slots.upper_body.getObjectByName('chest_badge_mount');if(outfit.value==='coat'&&!mount)throw new Error('The coat is missing its badge attachment');badgeToggle.disabled=!mount||hatSlot.visible;if(mount)mount.visible=badgeToggle.checked&&!hatSlot.visible;}
+function wear(name){if(name==='none'){hatSlot.clear();hatSlot.visible=false;}else{if(!Object.hasOwn(headwear,name))throw new Error('Unknown headwear: '+name);equip('headwear',headwear[name],false);hatSlot.visible=true;}badgeView();bonesView();}
 function dress(mode){if(!Object.hasOwn(outfits,mode))throw new Error('Unknown outfit: '+mode);for(const [name,g]of Object.entries(outfits[mode]))equip(name,g,false);badgeView();bonesView();}
 const skeleton=new THREE.SkeletonHelper(clerk);skeleton.material.depthTest=false;skeleton.renderOrder=20;skeleton.visible=false;scene.add(skeleton);
 const overlay=new THREE.Group();overlay.visible=false;scene.add(overlay);const jointMat=new THREE.MeshBasicMaterial({depthTest:false,depthWrite:false});
@@ -228,8 +237,8 @@ const duration=6.4;
 let time=0,running=false,last=0,yaw=-.65,pitch=.08,distance=4.7,lastPhase='';
 const pitchLimit=Math.PI/2-.01;
 const views={art_side:[-1.12,.06],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
-function fittedDistance(){return focus.value==='head'?4.7:(hatSlot.visible?6.7:6.1);}
-function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,(hatSlot.visible?hatTop-headBase:headHeight)/2,0)):V(.02,hatSlot.visible?1.74:1.54,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);}
+function fittedDistance(){return focus.value==='head'?4.7:6.7;}
+function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);}
 function plantFeet(){clerk.updateMatrixWorld(true);solve(rleg,V(.15,.22,0),V(.15,.46,1));solve(lleg,V(-.15,.22,0),V(-.15,.46,1));orientWorld(rleg.w,Q());orientWorld(lleg.w,Q());}
 function pose(t){
 const anticipation=range(t,.18,.64)*(1-range(t,.70,1.12)),delayedAnticipation=range(t,.30,.76)*(1-range(t,.84,1.28));
@@ -256,8 +265,8 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 function bonesView(){skeleton.visible=overlay.visible=bonesToggle.checked;const active=new Set();clerk.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])active.add(m);});for(const m of active){m.transparent=bonesToggle.checked;m.opacity=bonesToggle.checked?.25:1;m.depthWrite=!bonesToggle.checked;m.needsUpdate=true;}draw();}
 function themeColor(name){const probe=document.createElement('span');probe.style.color='var('+name+')';root.append(probe);const result=getComputedStyle(probe).color;probe.remove();return result;}
 function theme(){const c=themeColor('--viz-series-1');jointMat.color.set(c);skeleton.material.vertexColors=false;skeleton.material.color.set(c);draw();}
-function save(){try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',cap_revision:23,show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,hat:hatToggle.checked},privateContent:{time,yaw,pitch,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
-function restore(s){const m=s?.modelContent||{},p=m.study==='origami helper wave'?(s.privateContent||{}):{};bonesToggle.checked=!!m.show_bones;badgeToggle.checked=!!m.badge;hatToggle.checked=m.cap_revision!==23||m.hat!==false;speed.value=m.speed===.5?'0.5':'1';focus.value=m.focus==='character'?'character':'head';outfit.value=m.outfit==='plain'?'plain':'coat';distance=focus.value==='head'?4.7:(outfit.value==='coat'&&hatToggle.checked?6.7:6.1);if(Number.isFinite(p.time))time=THREE.MathUtils.clamp(p.time,0,duration);if(Number.isFinite(p.yaw))yaw=p.yaw;if(Number.isFinite(p.pitch))pitch=THREE.MathUtils.clamp(p.pitch,-pitchLimit,pitchLimit);if(Number.isFinite(p.distance)&&m.focus&&typeof m.hat==='boolean')distance=THREE.MathUtils.clamp(p.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);view.value=Object.entries(views).find(([,angles])=>Math.abs(yaw-angles[0])<.001&&Math.abs(pitch-angles[1])<.001)?.[0]||'orbit';dress(outfit.value);resize();}
+function save(){try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,yaw,pitch,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
+function restore(s){const m=s?.modelContent||{},p=m.study==='origami helper wave'?(s.privateContent||{}):{};bonesToggle.checked=!!m.show_bones;badgeToggle.checked=!!m.badge;hatSelect.value=['none','coral','fit'].includes(m.headwear)?m.headwear:'coral';speed.value=m.speed===.5?'0.5':'1';focus.value=m.focus==='character'?'character':'head';outfit.value=m.outfit==='plain'?'plain':'coat';distance=fittedDistance();if(Number.isFinite(p.time))time=THREE.MathUtils.clamp(p.time,0,duration);if(Number.isFinite(p.yaw))yaw=p.yaw;if(Number.isFinite(p.pitch))pitch=THREE.MathUtils.clamp(p.pitch,-pitchLimit,pitchLimit);if(Number.isFinite(p.distance)&&m.focus&&typeof m.headwear==='string')distance=THREE.MathUtils.clamp(p.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);view.value=Object.entries(views).find(([,angles])=>Math.abs(yaw-angles[0])<.001&&Math.abs(pitch-angles[1])<.001)?.[0]||'orbit';dress(outfit.value);wear(hatSelect.value);resize();}
 play.disabled=false;root.querySelector('[data-loading]').hidden=true;
 play.onclick=()=>{if(time>=duration)time=0;running=!running;play.textContent=running?'Pause':'Play wave';last=performance.now();draw();save();};
 slider.oninput=()=>{running=false;play.textContent='Play wave';time=Number(slider.value);draw();};slider.onchange=save;
@@ -265,7 +274,7 @@ bonesToggle.onchange=()=>{bonesView();save();};speed.onchange=save;
 view.onchange=()=>{[yaw,pitch]=views[view.value];draw();save();};
 focus.onchange=()=>{distance=fittedDistance();resize();save();};
 outfit.onchange=()=>{dress(outfit.value);distance=fittedDistance();resize();save();};
-hatToggle.onchange=()=>{badgeView();distance=fittedDistance();resize();save();};
+hatSelect.onchange=()=>{wear(hatSelect.value);resize();save();};
 badgeToggle.onchange=()=>{badgeView();draw();save();};
 let drag=null;renderer.domElement.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);};
 renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.009;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,-pitchLimit,pitchLimit);view.value='orbit';drag={x:e.clientX,y:e.clientY};draw();};

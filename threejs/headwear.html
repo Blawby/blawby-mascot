@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>One head, one rig, two hats</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="comparison">
+<nav class="page-links"><a href="index.html">Interactive mascot</a><a href="comparison.html">Cap likeness comparison</a><a href="renders/headwear-verification.json">Measured checks</a></nav>
+<h1>One head, one rig, two hats</h1>
+<p>The same 6.4-second wave, recorded from the running viewer. The navy hat tests attachment and fit; the coral cap remains a visual draft.</p>
+<button type="button" id="play-both" disabled>Play both waves</button>
+<div class="headwear-videos">
+<figure><h2>Coral cap draft</h2><video data-paired-wave controls muted playsinline preload="none" poster="renders/headwear-coral-wave.png" data-recording="renders/wave-coral.webm">Coral cap wave recording</video></figure>
+<figure><h2>Navy fit-test hat</h2><video data-paired-wave controls muted playsinline preload="none" poster="renders/headwear-fit-wave.png" data-recording="renders/wave-fit.webm">Navy fit-test hat wave recording</video></figure>
+</div>
+<p>Both modes retain the same head and skeleton. All 129 sampled bone poses match exactly; neither hat intersects the head or hand.</p>
+<div class="headwear-videos"><figure><h2>Live swap · same uninterrupted wave</h2><video controls muted playsinline preload="none" poster="renders/headwear-none-anticipation.png" data-recording="renders/wave-swap.webm">Hat-off, coral and navy headwear changed during one continuous wave</video></figure><figure class="bare-head-proof"><h2>Hat off · complete reviewed head</h2><img src="renders/headwear-bare-head.png" alt="The complete ivory head with no headwear, on the same rig"></figure></div>
+<p role="alert" id="media-error" hidden></p>
+<script>
+const allVideos=[...document.querySelectorAll('video')],videos=allVideos.filter(video=>video.hasAttribute('data-paired-wave')),button=document.getElementById('play-both'),error=document.getElementById('media-error'),recordingUrls=[];
+function ready(){button.disabled=!error.hidden||!videos.every(video=>video.readyState>=3);}
+function mediaError(message){error.hidden=false;error.textContent=message;ready();}
+for(const video of allVideos){video.addEventListener('canplay',ready);video.addEventListener('error',()=>mediaError('Could not play a recording: '+video.error.message));}
+// Complete local clips give the browser seekable media on a simple static server.
+Promise.all(allVideos.map(async video=>{const response=await fetch(video.dataset.recording);if(!response.ok)throw new Error(video.dataset.recording+': '+response.status);const url=URL.createObjectURL(await response.blob());recordingUrls.push(url);video.src=url;})).catch(e=>mediaError('Could not load the recordings: '+e.message));
+button.onclick=async()=>{try{for(const video of videos)video.currentTime=0;await Promise.all(videos.map(video=>video.play()));}catch(e){mediaError('Could not play both recordings: '+e.message);}};
+window.addEventListener('pagehide',()=>recordingUrls.forEach(url=>URL.revokeObjectURL(url)));
+</script>
+</body>
+</html>
