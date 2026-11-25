@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blawby mascot · Meshy shape study</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #27251f; background: #f6eee1; font: 15px system-ui, sans-serif; }
+  main { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
+  header { padding: 18px clamp(16px, 4vw, 52px); }
+  h1 { margin: 0; font-size: clamp(18px, 3vw, 26px); font-weight: 650; }
+  #stage { min-height: 350px; height: calc(100svh - 140px); height: max(350px, calc(100svh - 140px)); }
+  canvas { display: block; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; }
+  button { border: 1px solid #9c8e7b; border-radius: 6px; cursor: pointer; padding: 8px 13px; font: inherit; color: inherit; background: #fffbf5; }
+  button[aria-pressed="true"] { color: #fff; background: #374353; border-color: #374353; }
+  #status { position: absolute; margin: 12px; }
+</style>
+<script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<main>
+  <header><h1>Blawby mascot · Meshy shape study</h1></header>
+  <section id="stage" aria-label="Interactive 3D model">
+    <p id="status" role="status">Loading model…</p>
+  </section>
+  <nav aria-label="Model views">
+    <button type="button" data-angle="0">Front</button>
+    <button type="button" data-angle="-38">Three-quarter</button>
+    <button type="button" data-angle="-90">Side</button>
+    <button type="button" data-angle="180">Back</button>
+  </nav>
+</main>
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+  const stage = document.querySelector('#stage');
+  const status = document.querySelector('#status');
+  const buttons = [...document.querySelectorAll('[data-angle]')];
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#f6eee1');
+  const camera = new THREE.OrthographicCamera();
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  stage.append(renderer.domElement);
+
+  const orbit = new OrbitControls(camera, renderer.domElement);
+  orbit.enablePan = false;
+  scene.add(new THREE.HemisphereLight('#fff8ef', '#8f96a3', 2));
+  const light = new THREE.DirectionalLight('#fffaf4', 2.6);
+  light.position.set(-3, 4, 5);
+  scene.add(light);
+  const render = () => renderer.render(scene, camera);
+  orbit.addEventListener('change', render);
+  orbit.addEventListener('start', () => {
+    for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+  });
+
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = stage;
+    const halfHeight = Math.max(1.13, .94 * height / width);
+    const halfWidth = halfHeight * width / height;
+    Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+    render();
+  }
+
+  function setView(button) {
+    const angle = THREE.MathUtils.degToRad(Number(button.dataset.angle));
+    camera.position.set(4 * Math.sin(angle), 0, 4 * Math.cos(angle));
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    orbit.update();
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    render();
+  }
+
+  try {
+    const { scene: model } = await new GLTFLoader().loadAsync('./out/mascot-meshy-6-lite.glb');
+    const clay = new THREE.MeshStandardMaterial({ color: "#aca69e", roughness: 0.86, metalness: 0, flatShading: true });
+    model.traverse((part) => {
+      if (part.isMesh) part.material = clay;
+    });
+    const bounds = new THREE.Box3().setFromObject(model);
+    model.position.sub(bounds.getCenter(new THREE.Vector3()));
+    scene.add(model);
+    status.hidden = true;
+    for (const button of buttons) button.addEventListener('click', () => setView(button));
+    setView(buttons[0]);
+    new ResizeObserver(resize).observe(stage);
+  } catch (error) {
+    status.textContent = `Could not load the Meshy GLB. ${error.message}`;
+  }
+</script>
+</html>

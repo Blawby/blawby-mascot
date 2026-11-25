@@ -2,6 +2,18 @@
 
 On November 25, 2026, Meshy CLI 0.8.8 authenticated successfully and read a balance of 100 credits. The multi-image submission returned HTTP 402 because the account is on the Free plan. The same command can be run after the account has a plan with API generation access.
 
+## Meshy 6 Lite result
+
+The Free web workspace also gated multi-view behind a subscription. One single-image Image to 3D run used **Meshy 6 Lite**, [the original three-quarter crop](inputs/three-quarter.png), the source pose and the workspace's CC BY 4.0 option. The web workspace exported the [original GLB](out/mascot-meshy-6-lite.glb), a single untextured mesh with 65,402 faces. Model created with Meshy under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The generation and download took place on November 25, 2026.
+
+[Compare the four captures against the original artwork](out/likeness-review.jpg). The pointed diagonal brim and low dot eyes carry through. The front head is skewed, the rear cap reads as a solid faceted mass without the original snug wrap, and the side loses separation between the short temple return and the head. This mesh did not meet the likeness target for the wave. The raised hand is part of the static source pose.
+
+Run the orbit viewer by serving this repository from its root and opening [the local viewer](http://127.0.0.1:8000/meshy/viewer.html). The viewer uses neutral clay lighting and leaves the exported GLB intact.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
 ## Source art
 
 [Review the crops side by side](review.png). Each submission image is a lossless 500 × 805 crop of [the original turnaround](../references/original-turnaround.png), copied from the mascot concept chat's `exec-78f3ad44-9af9-4222-abfc-5032298836db.png`. The crops preserve the original paper texture, warm background, and ground shadow. The coordinates below use a top-left origin.
