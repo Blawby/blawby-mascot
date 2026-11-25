@@ -5,9 +5,9 @@ cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](review
 documents the neutral rig head used for fitting. Start with that head for both
 hats so they share the same head joint and wave. The [wide, shallow head direction](head-shape-direction.md) compares the visible outline with the reviewed rig and proposes the next fit.
 
-[Current head-and-cap correction](cap-and-head-correction.html) pairs the exact original silhouette with candidate 27 and includes overlays for checking the temple, jaw, and rear cap fit.
+[Original artwork beside the current rig](../threejs/comparison.html) is the active likeness review. The [candidate 27 overlays](cap-and-head-correction.html) preserve the source landmarks for the temple, jaw, and rear cap fit.
 
-| View | Hat off · reviewed rig | Hat on · original artwork | Hat on · current rig proposal |
+| View | Hat off · reviewed head-21 rig | Hat on · original artwork | Hat on · earlier cap-23 proposal |
 | --- | --- | --- | --- |
 | Front | [Bare front](bare-head/front.png) | Front angle is absent from the original | [Front proposal](../threejs/renders/cap-23-front.png) |
 | Three-quarter | [Bare three-quarter](bare-head/quarter.png) | [Original three-quarter](../threejs/renders/original-quarter.webp) | [Three-quarter proposal](../threejs/renders/cap-23-quarter.png) |
