@@ -26,10 +26,11 @@ and joints.
 | Browser rig | [threejs/](threejs/) | One head and wave with the original cap, a simple second hat, and a hat-off view. |
 | Meshy study and coordination | [meshy/](meshy/) | Side-by-side shape evidence and targeted experiments as questions arise. |
 
-Compare the coral cap against the original art from front, three-quarter, side,
-and back. Use the front view to check the head and eyes. Across the illustrated
-angles, look for the low asymmetric cap, one sweeping diagonal brim, the short
-temple fold, and the snug rear wrap. Run the same short wave with both hats and
+Start with the [traced head and cap corrections](references/cap-and-head-correction.html).
+Compare the three-quarter, illustrated near-side, and rear captures against the
+original artwork. Use a neutral front view to check head and eye symmetry. Keep
+the broad cheek-to-chin sweep, sharp diagonal brim, pointed temple fold, and
+close rear wrap with a broad ivory panel underneath. Run the same short wave with both hats and
 check that each holds its shape and clears the head and hand. The second hat
 tests fit and reuse. Paul reviews the original cap likeness.
 
