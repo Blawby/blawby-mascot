@@ -1,5 +1,5 @@
 {
-  "candidate": 30,
+  "candidate": 32,
   "samples_per_mode": 129,
   "modes": {
     "none": {
@@ -14,7 +14,7 @@
       "head_intersections": 0,
       "hand_intersections": 0,
       "max_pose_difference": 0,
-      "max_attachment_drift": 1.1102230246251565e-15,
+      "max_attachment_drift": 8.881784197001252e-16,
       "same_head": true,
       "same_skeleton": true
     },
@@ -33,26 +33,26 @@
   "head_positions": 24,
   "head_normals": 24,
   "browser_errors": [],
-  "comparison": "Original artwork left; candidate 30 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "comparison": "Original artwork left; candidate 32 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
   "media": [
     {
       "source": "renders/wave-coral.webm",
-      "duration": 6.402,
-      "time": 3.005192,
+      "duration": 6.404,
+      "time": 3.003215,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-fit.webm",
-      "duration": 6.401,
-      "time": 3.006132,
+      "duration": 6.408,
+      "time": 3.004738,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-swap.webm",
-      "duration": 6.407,
-      "time": 3.006743,
+      "duration": 6.375,
+      "time": 3.004001,
       "ready": 4,
       "error": null
     }
@@ -95,7 +95,7 @@
       -0.22
     ],
     "near_side": [
-      -1.25,
+      -0.95,
       0.06,
       -0.12
     ],
@@ -106,5 +106,5 @@
     ],
     "limitation": "Near-side opened for visible eye dot; two eyes remain, unlike illustration."
   },
-  "geometry": "Seated return root; cheek fold at low brim; shorter diagonal ridge; level rear hem with one low turn. Trials 28/29 intersecting shells superseded."
+  "geometry": "Peak-tip depth span increased with opposing horizontal shifts. Tip lifted .08; temple return root at .84 along brim, separate from projecting tip. Head and rear wearing edge unchanged from candidate 30."
 }

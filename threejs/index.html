@@ -10,7 +10,7 @@
 <body>
 <nav class="page-links"><a href="comparison.html">Compare with the original</a><a href="headwear.html">Both hats · same wave</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art candidate · 30</span></div>
+  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art candidate · 32</span></div>
   <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
@@ -142,14 +142,15 @@ const hatTop=3.23;
 // The pointed temple return is separate from the supporting side roof.
 // The close rear wearing edge leaves the broad ivory jaw exposed.
 const hatPoints=[
-  [-.32,hatTop,.40],[-.74,2.88,.05],[-.88,2.42,.43],[.94,2.64,.75],[.39,2.20,.425],
+  [-.206,hatTop,.25],[-.74,2.88,.05],[-.88,2.42,.43],[.674,2.72,1.10],[.39,2.20,.425],
   [.20,3.02,-.43],[-.74,2.86,-.43],[-.82,2.04,-.43],[.83,2.88,-.48],[.69,2.16,-.43]
 ];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatPivot.position.set(hatPoints[0][0],hatTop-headBase,hatPoints[0][2]);hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const brimFold=V(...hatPoints[2]).lerp(V(...hatPoints[3]),.66);
 const frontFoldNormal=V(...hatPoints[2]).sub(V(...hatPoints[0])).cross(V(...hatPoints[3]).sub(V(...hatPoints[0]))).normalize();
 brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray(),[.70,2.80,.45],[-.49,2.16,-.43],[.50,2.57,.375]);
-const hatFaces=[[0,2,10],[0,10,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,10,11],[0,11,8],[0,8,5],[13,4,3],[10,13,3],[11,9,8]];
+hatPoints.push(V(...hatPoints[2]).lerp(V(...hatPoints[3]),.84).toArray());
+const hatFaces=[[0,2,10],[0,10,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,10,11],[0,11,8],[0,8,5],[13,4,14],[10,13,14],[10,14,3],[11,9,8]];
 const hatRim=[2,10,11,9,12,7],innerRim=[[-.85,2.45,.40],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.73,2.83,.42],[.72,2.19,-.40],[-.46,2.19,-.40],[-.79,2.07,-.40]],rimStart=hatPoints.length;
 hatPoints.push(...innerRim);
 for(let i=0;i<hatRim.length;i++){const j=(i+1)%hatRim.length,a=hatRim[i],b=hatRim[j];hatFaces.push([a,rimStart+i,b],[b,rimStart+i,rimStart+j]);}
@@ -228,7 +229,7 @@ const labels=[[.25,'A little hello'],[.85,'Prepare'],[1.65,'Rise into the wave']
 const duration=6.4;
 let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=0,distance=4.7,lastPhase='';
 const pitchLimit=Math.PI/2-.01;
-const views={art_hero:[-.65,.08,-.22],art_side:[-1.25,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
+const views={art_hero:[-.65,.08,-.22],art_side:[-.95,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
 function fittedDistance(){return focus.value==='head'?4.7:6.7;}
 function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);camera.rotateZ(roll);}
 function plantFeet(){clerk.updateMatrixWorld(true);solve(rleg,V(.15,.22,0),V(.15,.46,1));solve(lleg,V(-.15,.22,0),V(-.15,.46,1));orientWorld(rleg.w,Q());orientWorld(lleg.w,Q());}

@@ -10,7 +10,7 @@ Open [the playable mascot](http://localhost:8000/threejs/) or the
 [original-art comparison](http://localhost:8000/threejs/comparison.html).
 The viewer uses Three.js 0.170.0 and SVGLoader from jsDelivr.
 
-`index.html` uses original-art candidate 30, the shared rig, and the original ivory
+`index.html` uses original-art candidate 32, the shared rig, and the original ivory
 coat, coral sleeves, and navy shoes. The Headwear selector offers Hat off,
 Coral cap draft, and Navy fit-test hat. Both hats use the same rigid head
 attachment and can change mid-wave while the pose, playhead, zoom, and framing
@@ -25,7 +25,7 @@ intersections. The rejected `cap-22-unapproved.html` remains archived.
 See the [artwork handoff](../references/README.md) for the original angles
 and current cap proposals.
 
-## Original-art candidate 30
+## Original-art candidate 32
 
 The visible head and coral cap were rebuilt together from the original artwork
 and `references/cap-and-head-correction.html`, as separate rigid meshes. The head
@@ -37,7 +37,7 @@ The skeleton, body and wave are unchanged.
 `comparison.html` puts exact original-art crops on the left and current runtime
 captures on the right, aligned by overall head-and-cap height. First two cameras
 include roll to approximate the illustration; neutral front/profile/back views
-remain available in the viewer. New captures use `cap-30-*`; rejected `cap-23-*`
+remain available in the viewer. New captures use `cap-32-*`; rejected `cap-23-*`
 files are untouched. Bare-head inspection captures include front, quarter,
 profile and back. The covered crown and straight-on shape remain proposals.
 
@@ -48,10 +48,14 @@ before one short low turn. Its center height remains near candidate 27's.
 The rear panel is planar through the lower jaw. All 129 sampled poses pass
 without detected head or hand intersections with either hat.
 
-The near-side camera is opened toward the face so the eye reads as a dot;
+The peak and projecting brim tip are separated farther in depth, with opposing
+horizontal shifts keeping their hero projection close to pass 30. The tip is
+raised 0.08 scene units, and the temple triangle now starts inboard of the
+outermost tip at 84% along the brim, retaining its seated cheek point. The near-side
+camera is opened toward the face (yaw -0.95) so the eye reads as a dot;
 two eyes remain visible, unlike the source. Cap side volume, rear crest,
 cheek fullness, fold lighting and paper texture still differ. This is a fitted
-candidate, not final likeness approval. Existing candidate 25/27 captures are
+candidate, not final likeness approval. Existing candidate 25/27/30 captures are
 unchanged. Trials 28/29 are saved beside the original; their intersecting shell
 geometry is superseded in the sole live implementation.
 
