@@ -1,0 +1,29 @@
+# Mascot shape and cap references
+
+The [original turnaround](original-turnaround.png) governs the visible face,
+cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](reviewed-head-comparison.png)
+documents the neutral rig head used for fitting. Start with that head for both
+hats so they share the same head joint and wave.
+
+| View | Hat off · reviewed rig | Hat on · original artwork | Hat on · current rig proposal |
+| --- | --- | --- | --- |
+| Front | [Bare front](bare-head/front.png) | Front angle is absent from the original | [Front proposal](../threejs/renders/cap-23-front.png) |
+| Three-quarter | [Bare three-quarter](bare-head/quarter.png) | [Original three-quarter](../threejs/renders/original-quarter.webp) | [Three-quarter proposal](../threejs/renders/cap-23-quarter.png) |
+| Side | [Bare true profile](bare-head/profile.png) | [Original side-like angle](../threejs/renders/original-art_side.webp), slightly off-axis | [Matched angle](../threejs/renders/cap-23-art_side.png) and [true profile](../threejs/renders/cap-23-profile.png) |
+| Back | [Bare back](bare-head/back.png) | [Original back](../threejs/renders/original-back.webp) | [Back proposal](../threejs/renders/cap-23-back.png) |
+
+The bare captures show the short, centered crown, mirrored cheek folds, level
+eyes, and short chin of the head-21 rig. The original hides the crown. Its
+uncovered shape is an interpretation for Paul to review. The originally
+illustrated three-quarter includes a slight head tilt, so use the neutral
+rig angles when judging fit.
+
+The original cap has one dominant off-center fold, a rising diagonal brim,
+a sharp projecting tip, and a low rear wrap. Use the [cap fit study](cap-fit-study.png)
+for how the returns sit over the temples and around the back. Use the
+[canonical SVG](blawby-shield.svg) for the ivory shield on the cap's large face.
+Paul still needs to judge the proposed front and overall cap likeness.
+
+For a second hat, seat it against the same bare crown using the same head
+attachment. Both hats should stay rigid and clear the head and mitten through
+the same wave. Its design remains open.
