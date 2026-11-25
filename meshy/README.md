@@ -1,6 +1,6 @@
 # Blawby paper mascot · Meshy experiment
 
-This isolated experiment is ready for Meshy authentication. On November 25, 2026, Meshy CLI 0.8.8 reported `authenticated: false` and `balance` exited with code 3 and `No credentials found. Pass --api-key, export MESHY_API_KEY, or log in.` No matching local Meshy export was found. There is no generated GLB or rig evaluation in this bundle.
+On November 25, 2026, Meshy CLI 0.8.8 authenticated successfully and read a balance of 100 credits. The multi-image submission returned HTTP 402 because the account is on the Free plan. The same command can be run after the account has a plan with API generation access.
 
 ## Source art
 
