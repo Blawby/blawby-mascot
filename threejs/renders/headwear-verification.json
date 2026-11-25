@@ -1,5 +1,5 @@
 {
-  "candidate": 27,
+  "candidate": 30,
   "samples_per_mode": 129,
   "modes": {
     "none": {
@@ -14,7 +14,7 @@
       "head_intersections": 0,
       "hand_intersections": 0,
       "max_pose_difference": 0,
-      "max_attachment_drift": 8.881784197001252e-16,
+      "max_attachment_drift": 1.1102230246251565e-15,
       "same_head": true,
       "same_skeleton": true
     },
@@ -33,26 +33,26 @@
   "head_positions": 24,
   "head_normals": 24,
   "browser_errors": [],
-  "comparison": "Original artwork left; candidate 27 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "comparison": "Original artwork left; candidate 30 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
   "media": [
     {
       "source": "renders/wave-coral.webm",
       "duration": 6.402,
-      "time": 3.005419,
+      "time": 3.005192,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-fit.webm",
-      "duration": 6.437,
-      "time": 3.003989,
+      "duration": 6.401,
+      "time": 3.006132,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-swap.webm",
-      "duration": 6.416,
-      "time": 3.004576,
+      "duration": 6.407,
+      "time": 3.006743,
       "ready": 4,
       "error": null
     }
@@ -95,7 +95,7 @@
       -0.22
     ],
     "near_side": [
-      -1.48,
+      -1.25,
       0.06,
       -0.12
     ],
@@ -104,7 +104,7 @@
       0,
       0
     ],
-    "limitation": "Near-side turned toward profile to occlude far eye; illustrated camera still not reproduced."
+    "limitation": "Near-side opened for visible eye dot; two eyes remain, unlike illustration."
   },
-  "geometry": "Narrow pointed return separate from supporting side roof; shorter rear chin and planar rear panel. Candidate 26 first-pass captures retained, intersecting shell superseded."
+  "geometry": "Seated return root; cheek fold at low brim; shorter diagonal ridge; level rear hem with one low turn. Trials 28/29 intersecting shells superseded."
 }

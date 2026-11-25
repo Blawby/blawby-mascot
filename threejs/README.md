@@ -10,7 +10,7 @@ Open [the playable mascot](http://localhost:8000/threejs/) or the
 [original-art comparison](http://localhost:8000/threejs/comparison.html).
 The viewer uses Three.js 0.170.0 and SVGLoader from jsDelivr.
 
-`index.html` uses original-art candidate 27, the shared rig, and the original ivory
+`index.html` uses original-art candidate 30, the shared rig, and the original ivory
 coat, coral sleeves, and navy shoes. The Headwear selector offers Hat off,
 Coral cap draft, and Navy fit-test hat. Both hats use the same rigid head
 attachment and can change mid-wave while the pose, playhead, zoom, and framing
@@ -25,7 +25,7 @@ intersections. The rejected `cap-22-unapproved.html` remains archived.
 See the [artwork handoff](../references/README.md) for the original angles
 and current cap proposals.
 
-## Original-art candidate 27
+## Original-art candidate 30
 
 The visible head and coral cap were rebuilt together from the original artwork
 and `references/cap-and-head-correction.html`, as separate rigid meshes. The head
@@ -37,21 +37,23 @@ The skeleton, body and wave are unchanged.
 `comparison.html` puts exact original-art crops on the left and current runtime
 captures on the right, aligned by overall head-and-cap height. First two cameras
 include roll to approximate the illustration; neutral front/profile/back views
-remain available in the viewer. New captures use `cap-27-*`; rejected `cap-23-*`
+remain available in the viewer. New captures use `cap-30-*`; rejected `cap-23-*`
 files are untouched. Bare-head inspection captures include front, quarter,
 profile and back. The covered crown and straight-on shape remain proposals.
 
-The temple return now ends in one downward triangular point close to the face,
-with a separate supporting roof outside the covered head. The rear panel is
-planar through the lower jaw, tapering into a shorter flat chin. Both hats still
-pass all 129 sampled poses without detected head or hand intersections.
+The return now sits close to the face with its own under-brim attachment. The
+cheek fold begins at the low brim turn. The crown uses a short diagonal ridge
+instead of separated front/rear peaks, and the rear wearing edge runs level
+before one short low turn. Its center height remains near candidate 27's.
+The rear panel is planar through the lower jaw. All 129 sampled poses pass
+without detected head or hand intersections with either hat.
 
-The near-side camera is turned toward profile to occlude the far eye; it still
-does not match the illustrated camera. Cap side volume, rear crown silhouette,
-cheek fullness, texture and lighting remain different. Candidate 27 needs
-Paul's visual approval. Candidate 25 captures are retained unchanged. Pass 26's
-first triangular return and its original-left sheet are retained as evidence;
-its intersecting shell was superseded. Neither historical pass is a live path.
+The near-side camera is opened toward the face so the eye reads as a dot;
+two eyes remain visible, unlike the source. Cap side volume, rear crest,
+cheek fullness, fold lighting and paper texture still differ. This is a fitted
+candidate, not final likeness approval. Existing candidate 25/27 captures are
+unchanged. Trials 28/29 are saved beside the original; their intersecting shell
+geometry is superseded in the sole live implementation.
 
 Proposal 24 and its fixed-camera study remain historical evidence in
 `head-comparison.html` and Git (`6cd3908`). They are not the current fit target.
