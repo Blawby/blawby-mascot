@@ -5,7 +5,7 @@ cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](review
 documents the neutral rig head used for fitting. Start with that head for both
 hats so they share the same head joint and wave. The [wide, shallow head direction](head-shape-direction.md) compares the visible outline with the reviewed rig and proposes the next fit.
 
-[Current head-and-cap correction](cap-and-head-correction.html) pairs the exact original silhouette with the rejected head-24 fit. Use that comparison for the next fitted pass.
+[Current head-and-cap correction](cap-and-head-correction.html) pairs the exact original silhouette with candidate 27 and includes overlays for checking the temple, jaw, and rear cap fit.
 
 | View | Hat off · reviewed rig | Hat on · original artwork | Hat on · current rig proposal |
 | --- | --- | --- | --- |

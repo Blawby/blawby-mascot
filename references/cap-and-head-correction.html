@@ -13,17 +13,20 @@ figure { margin: 0; text-align: center; }
 figcaption { margin: .3rem 0; font-weight: 600; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .pair img, .pair svg { display: block; width: 100%; height: clamp(155px, 32vw, 315px); object-fit: contain; }
-.outline, .brim, .crease, .rise { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.outline, .brim, .crease, .rise, .crown { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .outline { stroke: #161f4b; }
 .brim { stroke: #005450; }
 .crease { stroke: #843449; stroke-dasharray: 4 3; }
 .rise { stroke: #161f4b; stroke-dasharray: 3 3; }
+.crown { stroke: #843449; }
+#overlay:not(:checked) ~ section .fit-guide { display: none; }
 @media (max-width: 460px) { .pair { grid-template-columns: 1fr; } .pair img, .pair svg { height: 230px; } }
 </style>
 </head>
 <body>
 <h1>Coral cap and lower head correction</h1>
-<p>Use the <a href="original-turnaround.png">exact original turnaround</a> as the silhouette target. Left views show crops from that PNG with hand-traced landmarks. Right views are the rejected head-24 and coral-cap pair from the <a href="../threejs/comparison.html">rig comparison</a>. Navy traces the visible ivory outline, green marks the wearing edge and temple return, and dashed red follows a paper crease.</p>
+<p>Use the <a href="original-turnaround.png">exact original turnaround</a> as the silhouette target. Left views show crops from that PNG with hand-traced landmarks. Right views show candidate 27 from the <a href="../threejs/comparison.html">rig comparison</a>. Navy marks the ivory outline, green marks the wearing edge and temple return, and red marks the crown silhouette and folds.</p>
+<input id="overlay" type="checkbox" checked> <label for="overlay">Show original silhouette guides on candidate</label>
 
 <section>
 <h2>Three-quarter</h2>
@@ -31,18 +34,24 @@ figcaption { margin: .3rem 0; font-weight: 600; }
 <figure>
 <svg role="img" aria-label="Original three-quarter artwork with the cap edge, temple fold, cheek fold and lower head traced" viewBox="0 0 412 326">
 <image href="original-turnaround.png" x="-194" y="-81" width="1774" height="887"/>
+<g id="quarter-landmarks">
+<path class="crown" d="M 2,269 L 23,89 L 154,4 L 408,81"/>
 <path class="outline" d="M 2,269 Q 72,300 161,321 Q 222,309 282,290 L 312,210"/>
 <path class="brim" d="M 2,269 L 77,216 Q 248,169 408,81 M 277,145 L 312,210 L 354,111"/>
 <path class="crease" d="M 154,4 L 77,216 L 161,321"/>
+</g>
 </svg>
 <figcaption>Original artwork</figcaption>
 </figure>
 <figure>
-<img src="../threejs/renders/cap-23-quarter.png" alt="Rejected head and cap seen from three-quarter">
-<figcaption>Rejected head and cap</figcaption>
+<svg role="img" aria-label="Candidate 27 in three-quarter with an optional eye-aligned trace from the original" viewBox="0 0 467 368">
+<image href="../threejs/renders/cap-27-quarter.png" width="467" height="368"/>
+<use class="fit-guide" href="#quarter-landmarks" transform="matrix(.9723,-.1228,.1228,.9723,41.59,54.32)"/>
+</svg>
+<figcaption>Candidate 27 · guide aligned at the two eyes</figcaption>
 </figure>
 </div>
-<p>Use the original's sharp diagonal from the low temple to the tip. Below the far side of the brim, end the return in a short downward point near the face. The rejected return spreads into a wide flap. Where the original brim crosses the near temple, start one long cheek fold and carry it down to the short chin. The rejected head breaks that transition into several facets and leaves a deeper wedge beneath the eyes. Keep the cheek full above the taper and bring the lower edge closer to the eyes in this view.</p>
+<p>Candidate 27 has the pointed return. Its inner edge leaves a light gap beside the face. Bring the point in toward the cheek and seat the return under the brim. The eye-aligned guide exposes where the crest and cheek diverge. The original crest is lower in projection, and its cheek crease starts at the cap's low temple turn. Begin the candidate's cheek fold there and carry it into the short chin. Registering the eyes corrects projected scale and roll only. It leaves camera yaw and tilt uncertain.</p>
 </section>
 
 <section>
@@ -58,11 +67,11 @@ figcaption { margin: .3rem 0; font-weight: 600; }
 <figcaption>Original artwork · one eye visible</figcaption>
 </figure>
 <figure>
-<img src="../threejs/renders/cap-23-art_side.png" alt="Rejected head and cap at its supplied near-side camera">
-<figcaption>Rejected head and cap · two eyes visible</figcaption>
+<img src="../threejs/renders/cap-27-art_side.png" alt="Candidate 27 shown more side-on than the original illustration">
+<figcaption>Candidate 27 · visible eye is edge-on</figcaption>
 </figure>
 </div>
-<p>Match the original camera more closely before comparing face depth or tip projection. The original shows one eye and the rejected frame shows two. Use the sharper triangle at the front and the long cheek taper into a short chin as shape cues. Check true profile separately for clearances.</p>
+<p>Candidate 27 swings farther toward profile than the illustration. Both show one eye, but the original eye reads as a full dot while the candidate eye is edge-on. Open the near-side camera slightly toward the face before judging the brim's length or the head's depth. The guide is only shown on the original for this view.</p>
 </section>
 
 <section>
@@ -71,23 +80,29 @@ figcaption { margin: .3rem 0; font-weight: 600; }
 <figure>
 <svg role="img" aria-label="Original rear artwork with the cap wearing edge and broad exposed ivory head traced" viewBox="0 0 376 313">
 <image href="original-turnaround.png" x="-1188" y="-82" width="1774" height="887"/>
+<g id="rear-landmarks">
+<path class="crown" d="M 56,226 L 46,103 L 2,77 L 244,3 L 369,95 L 371,259"/>
 <path class="outline" d="M 56,226 L 101,274 L 155,308 L 260,308 L 371,259"/>
 <path class="brim" d="M 56,226 Q 195,227 323,229 L 371,259"/>
 <path class="crease" d="M 81,131 L 322,210 L 371,259"/>
+</g>
 <path class="rise" d="M 207,232 L 207,303"/>
 </svg>
 <figcaption>Original artwork</figcaption>
 </figure>
 <figure>
-<img src="../threejs/renders/cap-23-back.png" alt="Rejected rear view with only a thin strip of ivory visible below the cap">
-<figcaption>Rejected head and cap</figcaption>
+<svg role="img" aria-label="Candidate 27 rear view with an optional height-aligned trace from the original" viewBox="-25 0 425 358">
+<image href="../threejs/renders/cap-27-back.png" width="392" height="358"/>
+<use class="fit-guide" href="#rear-landmarks" transform="translate(-24 4) scale(1.12)"/>
+</svg>
+<figcaption>Candidate 27 · guide aligned by overall height and chin center</figcaption>
 </figure>
 </div>
-<p>Lift and tuck the center of the rear hem to expose a broad ivory panel with tapered corners. At the center of these crops, the original exposes roughly a quarter of the combined height and the rejected pair exposes about an eighth. Use that as a visual check at matched scale. Keep the long diagonal fold on the cap surface and let the wearing edge run nearly level across most of the back before its short side turn. The rejected low diagonal edge covers too much of the head.</p>
+<p>The exposed ivory height at the center is now close. Preserve it while keeping the outer cheeks fuller into the low side corners and the chin short. The original's rear cap has a near-level wearing edge across most of the head, then a low side turn. The candidate inclines the edge gradually across the back. Give that edge a distinct short turn and let the longer diagonal run across the cap surface as a fold.</p>
 </section>
 
 <h2>Next rig pass</h2>
-<p>Compare the head and cap as one silhouette. Start with the rear hem and its exposed ivory panel, then align the three-quarter brim and tighten the pointed return. Adjust the cheek-to-chin sweep under that fit. Keep the two eyes small and level in the neutral rig. Any apparent eye angle in the original depends on pose and camera. Check the complete wave with the shield after the silhouette reads.</p>
+<p>In the fitted three-quarter, close the gap at the temple return and join the cheek crease to the low brim corner. Keep the rear ivory height and refine the curve into the chin. Use a camera where the visible eye is a dot for the near-side review. Keep the two eyes small and level in the neutral rig, and check the full wave on the revised fit.</p>
 <p>The exact shape of the covered crown, the straight-on front, and the true side are proposals. This comparison does not establish a bare-head width-to-height target.</p>
 </body>
 </html>
