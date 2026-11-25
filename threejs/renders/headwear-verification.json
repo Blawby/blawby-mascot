@@ -1,5 +1,5 @@
 {
-  "candidate": 32,
+  "candidate": 35,
   "samples_per_mode": 129,
   "modes": {
     "none": {
@@ -33,26 +33,26 @@
   "head_positions": 24,
   "head_normals": 24,
   "browser_errors": [],
-  "comparison": "Original artwork left; candidate 32 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
+  "comparison": "Original artwork left; candidate 35 right. Artwork cameras are approximate. Hidden crown and straight front are proposals.",
   "media": [
     {
       "source": "renders/wave-coral.webm",
-      "duration": 6.404,
-      "time": 3.003215,
+      "duration": 6.406,
+      "time": 3.005369,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-fit.webm",
-      "duration": 6.408,
-      "time": 3.004738,
+      "duration": 6.403,
+      "time": 3.004485,
       "ready": 4,
       "error": null
     },
     {
       "source": "renders/wave-swap.webm",
-      "duration": 6.375,
-      "time": 3.004001,
+      "duration": 6.402,
+      "time": 3.003918,
       "ready": 4,
       "error": null
     }
@@ -104,7 +104,7 @@
       0,
       0
     ],
-    "limitation": "Near-side opened for visible eye dot; two eyes remain, unlike illustration."
+    "limitation": "Two near-side eyes unresolved. Face fold trials 33/34 rejected for portrait regression and cap collisions."
   },
-  "geometry": "Peak-tip depth span increased with opposing horizontal shifts. Tip lifted .08; temple return root at .84 along brim, separate from projecting tip. Head and rear wearing edge unchanged from candidate 30."
+  "geometry": "Head/cap unchanged from pass 32. Symmetric eye positions .165 head-width units; radius .0396, at unchanged neutral height."
 }

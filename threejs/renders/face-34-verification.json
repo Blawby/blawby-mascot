@@ -1,0 +1,35 @@
+{
+  "candidate": 34,
+  "samples_per_mode": 129,
+  "modes": {
+    "none": {
+      "head_intersections": 0,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 0,
+      "same_head": true,
+      "same_skeleton": true
+    },
+    "coral": {
+      "head_intersections": 516,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 8.881784197001252e-16,
+      "same_head": true,
+      "same_skeleton": true
+    },
+    "fit": {
+      "head_intersections": 0,
+      "hand_intersections": 0,
+      "max_pose_difference": 0,
+      "max_attachment_drift": 4.440892098500626e-16,
+      "same_head": true,
+      "same_skeleton": true
+    }
+  },
+  "errors": [],
+  "bone_count": 20,
+  "gl_error": 0,
+  "head_positions": 26,
+  "head_normals": 26
+}

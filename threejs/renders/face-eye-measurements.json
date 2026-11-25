@@ -1,0 +1,204 @@
+{
+  "original-quarter.webp": {
+    "crop_width": 412,
+    "crop_height": 326,
+    "eyes": [
+      {
+        "x": 183,
+        "y": 263,
+        "width": 21,
+        "height": 23,
+        "cx": 193,
+        "cy": 274,
+        "area": 384
+      },
+      {
+        "x": 252,
+        "y": 247,
+        "width": 20,
+        "height": 22,
+        "cx": 261.5,
+        "cy": 257.5,
+        "area": 341
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 21,
+        "height": 23
+      },
+      {
+        "width": 20,
+        "height": 22
+      }
+    ],
+    "center_spacing": 70.45920805686082,
+    "normalized_spacing": 70.45920805686082
+  },
+  "cap-32-quarter.png": {
+    "crop_width": 491,
+    "crop_height": 357,
+    "eyes": [
+      {
+        "x": 254,
+        "y": 277,
+        "width": 18,
+        "height": 21,
+        "cx": 262.5,
+        "cy": 287,
+        "area": 271
+      },
+      {
+        "x": 320,
+        "y": 252,
+        "width": 16,
+        "height": 19,
+        "cx": 327.5,
+        "cy": 261,
+        "area": 232
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 16.436974789915965,
+        "height": 19.176470588235293
+      },
+      {
+        "width": 14.61064425770308,
+        "height": 17.350140056022408
+      }
+    ],
+    "center_spacing": 70.00714249274856,
+    "normalized_spacing": 63.92809090374238
+  },
+  "cap-35-quarter.png": {
+    "crop_width": 491,
+    "crop_height": 357,
+    "eyes": [
+      {
+        "x": 247,
+        "y": 277,
+        "width": 20,
+        "height": 25,
+        "cx": 256.5,
+        "cy": 289,
+        "area": 396
+      },
+      {
+        "x": 324,
+        "y": 248,
+        "width": 19,
+        "height": 23,
+        "cx": 333,
+        "cy": 259,
+        "area": 334
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 18.26330532212885,
+        "height": 22.829131652661065
+      },
+      {
+        "width": 17.350140056022408,
+        "height": 21.00280112044818
+      }
+    ],
+    "center_spacing": 82.17207554881402,
+    "normalized_spacing": 75.03668523505146
+  },
+  "original-art_side.webp": {
+    "crop_width": 394,
+    "crop_height": 316,
+    "eyes": [
+      {
+        "x": 225,
+        "y": 243,
+        "width": 19,
+        "height": 23,
+        "cx": 234,
+        "cy": 254,
+        "area": 347
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 19.60126582278481,
+        "height": 23.727848101265824
+      }
+    ],
+    "center_spacing": null
+  },
+  "cap-32-art_side.png": {
+    "crop_width": 484,
+    "crop_height": 361,
+    "eyes": [
+      {
+        "x": 265,
+        "y": 281,
+        "width": 13,
+        "height": 20,
+        "cx": 271,
+        "cy": 290.5,
+        "area": 187
+      },
+      {
+        "x": 310,
+        "y": 264,
+        "width": 11,
+        "height": 19,
+        "cx": 315,
+        "cy": 273,
+        "area": 153
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 11.739612188365651,
+        "height": 18.060941828254848
+      },
+      {
+        "width": 9.933518005540167,
+        "height": 17.157894736842106
+      }
+    ],
+    "center_spacing": 47.35240226218729,
+    "normalized_spacing": 42.76144913427439
+  },
+  "cap-35-art_side.png": {
+    "crop_width": 484,
+    "crop_height": 361,
+    "eyes": [
+      {
+        "x": 259,
+        "y": 280,
+        "width": 15,
+        "height": 25,
+        "cx": 266,
+        "cy": 292,
+        "area": 279
+      },
+      {
+        "x": 312,
+        "y": 261,
+        "width": 14,
+        "height": 22,
+        "cx": 318.5,
+        "cy": 271.5,
+        "area": 218
+      }
+    ],
+    "normalized_to_326px_height": [
+      {
+        "width": 13.545706371191136,
+        "height": 22.57617728531856
+      },
+      {
+        "width": 12.642659279778393,
+        "height": 19.867036011080334
+      }
+    ],
+    "center_spacing": 56.360447123847415,
+    "normalized_spacing": 50.89613784591207
+  }
+}

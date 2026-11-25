@@ -10,7 +10,7 @@ Open [the playable mascot](http://localhost:8000/threejs/) or the
 [original-art comparison](http://localhost:8000/threejs/comparison.html).
 The viewer uses Three.js 0.170.0 and SVGLoader from jsDelivr.
 
-`index.html` uses original-art candidate 32, the shared rig, and the original ivory
+`index.html` uses original-art candidate 35, the shared rig, and the original ivory
 coat, coral sleeves, and navy shoes. The Headwear selector offers Hat off,
 Coral cap draft, and Navy fit-test hat. Both hats use the same rigid head
 attachment and can change mid-wave while the pose, playhead, zoom, and framing
@@ -25,7 +25,7 @@ intersections. The rejected `cap-22-unapproved.html` remains archived.
 See the [artwork handoff](../references/README.md) for the original angles
 and current cap proposals.
 
-## Original-art candidate 32
+## Original-art candidate 35
 
 The visible head and coral cap were rebuilt together from the original artwork
 and `references/cap-and-head-correction.html`, as separate rigid meshes. The head
@@ -37,7 +37,7 @@ The skeleton, body and wave are unchanged.
 `comparison.html` puts exact original-art crops on the left and current runtime
 captures on the right, aligned by overall head-and-cap height. First two cameras
 include roll to approximate the illustration; neutral front/profile/back views
-remain available in the viewer. New captures use `cap-32-*`; rejected `cap-23-*`
+remain available in the viewer. New captures use `cap-35-*`; rejected `cap-23-*`
 files are untouched. Bare-head inspection captures include front, quarter,
 profile and back. The covered crown and straight-on shape remain proposals.
 
@@ -61,3 +61,23 @@ geometry is superseded in the sole live implementation.
 
 Proposal 24 and its fixed-camera study remain historical evidence in
 `head-comparison.html` and Git (`6cd3908`). They are not the current fit target.
+
+## Face and eye trials
+
+Pass 35 preserves pass 32's head/cap geometry and artwork cameras. Eye centers
+move from ±0.14 to ±0.165 head-width units; radius moves from 0.033 to 0.0396.
+The low, level neutral attachment stays on the same head bone. Saved pixel
+measurements in `renders/face-eye-measurements.json` normalize by crop height:
+hero eye spacing is about 75 px against source 70 px and baseline 64 px, at a
+326 px crop height. Eye height also approaches the original. Two side eyes
+remain visible rather than the illustrated single round dot.
+
+Trial 33 split the face around a 0.18-unit projecting center fold, with eye
+spacing ±0.16. The near eye became rounder, but the far hero eye became a sliver,
+the chin projected at center, and the head crossed the cap (258 directed edge
+crossings across 129 poses). Trial 34 reduced the fold to 0.06 units and used
+pass 35's eye size/spacing: both side eyes stayed visible, with a center ridge
+and 516 cap edge crossings across 129 poses. Neither shape is retained in the
+runtime. Their source-left screenshots and trial 34's full measured checks are
+saved. These are tested tradeoffs, not proof that no plausible shape can match
+the artwork. The retained model passes both hats and all shared-wave checks.
