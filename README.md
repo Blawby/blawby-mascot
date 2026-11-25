@@ -34,10 +34,10 @@ close rear wrap with a broad ivory panel underneath. Run the same short wave wit
 check that each holds its shape and clears the head and hand. The second hat
 tests fit and reuse. Paul reviews the original cap likeness.
 
-Start likeness reviews with the [original artwork beside the rejected head
-proposal](http://localhost:8000/threejs/comparison.html). The
-[fixed-camera rig comparison](http://localhost:8000/threejs/head-comparison.html)
-records the head trial. The [artwork handoff](references/head-shape-direction.md)
+Start likeness reviews with the [original artwork beside the current draft](http://localhost:8000/threejs/comparison.html).
+The [rejected proposal comparison](threejs/renders/cap-23-comparison.png) and
+[fixed-camera head trial](http://localhost:8000/threejs/head-comparison.html)
+record earlier work. The [artwork handoff](references/head-shape-direction.md)
 identifies the visible outline and the areas the cap conceals.
 
 To preview either prototype, run `python3 -m http.server 8000` from this
