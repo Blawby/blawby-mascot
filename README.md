@@ -1,51 +1,55 @@
 # Blawby paper mascot
 
-Standalone workspace for the folded-paper mascot used in Blawby marketing
-prototypes.
+An open experiment in making an AI-generated mascot into a reusable 3D
+character. The starting point is an ivory-and-coral folded-paper clerk with
+two low navy eyes. The goal is to keep its likeness through a full turn and a
+simple wave, with headwear that can be swapped on the same rig.
 
-- [Original turnaround](references/original-turnaround.png) is the likeness
-  reference.
-- [Reviewed bare head](references/reviewed-head-comparison.png) shows the
-  geometry used to fit the cap.
-- [Three.js prototype](threejs/README.md) includes a playable rig and an
-  original-versus-render comparison. The cap-22 snapshot is archived as an
-  unapproved iteration.
-- [Meshy experiment](meshy/README.md) contains the original-art crops, CLI
-  reproduction commands, and a static GLB exported through the web app.
+**[Play with the mascot and compare model runs](https://blawby.github.io/blawby-mascot/)**
 
-## Shared mascot milestone
+![Original papercraft art beside the current Three.js model in three views](threejs/renders/rebuilt-art-comparison.jpg)
 
-Build one reusable character with a complete short ivory head, a simple body,
-and one skeleton. The original coat and cap fit over that base. The cap
-attaches rigidly to the head joint, and later outfits can use the same body
-and joints.
+## Start here
 
-| Work | Location | Handoff |
-| --- | --- | --- |
-| Artwork | [Reference index](references/README.md) | Neutral views with the cap on and off. Identify proposed angles and the inferred area under the cap. |
-| Browser rig | [threejs/](threejs/) | One head and wave with the original cap, a simple second hat, and a hat-off view. |
-| Meshy study and coordination | [meshy/](meshy/) | Side-by-side shape evidence and targeted experiments as questions arise. |
+| Resource | What it contains |
+| --- | --- |
+| [Source art](references/original-turnaround.png) and [reference pack](references/README.md) | Exact generated turnaround, individual full-body crops, close-ups, traced cap and jaw landmarks, and the original shield. |
+| [Before and after comparison](https://blawby.github.io/blawby-mascot/) | The same artwork beside two local geometry revisions. Choose an angle and load your own before and after captures directly in the browser. |
+| [Playable Three.js rig](https://blawby.github.io/blawby-mascot/threejs/) | Rotate the head and cap in 3D, play the wave, inspect the bones, and swap headwear. [Run it locally](threejs/README.md). |
+| [Meshy study](meshy/README.md) | A free-plan single-image run, its exported GLB, and the reproducible multi-view CLI workflow. |
+| [Contribute a run](CONTRIBUTING.md) | Common prompt, inputs, capture instructions, and what to include in a PR. |
 
-Start with the [traced head and cap corrections](references/cap-and-head-correction.html).
-Compare the three-quarter, illustrated near-side, and rear captures against the
-original artwork. Use a neutral front view to check head and eye symmetry. Keep
-the broad cheek-to-chin sweep, sharp diagonal brim, pointed temple fold, and
-close rear wrap with a broad ivory panel underneath. Run the same short wave with both hats and
-check that each holds its shape and clears the head and hand. The second hat
-tests fit and reuse. Paul reviews the original cap likeness.
+## What we have learned
 
-Start likeness reviews with the [original artwork beside the current model](http://localhost:8000/threejs/).
-The [rejected proposal comparison](threejs/renders/cap-23-comparison.png) and
-[fixed-camera head trial](http://localhost:8000/threejs/head-comparison.html)
-record earlier work. The [artwork handoff](references/head-shape-direction.md)
-identifies the visible outline and the areas the cap conceals.
+- **OpenAI Codex, GPT-6.2 Sol, medium** drove the existing Three.js iterations.
+  The reusable rig and wave work. The cap's wraps, cheek fold and paper finish
+  still need a better match to the artwork, especially away from three-quarter.
+- **Meshy 6 Lite** gave us a quick volume study from one original image. Its
+  exported geometry fuses the cap, head and outfit. It is useful as a shape
+  comparison. The free account did not allow the multi-view CLI run.
+- **Claude and other models** are welcome. There is no Claude result in the
+  comparison yet. The same source art, task brief and capture angles let us see
+  what each approach actually improves.
 
-To preview either prototype, run `python3 -m http.server 8000` from this
-directory. Open [the Three.js viewer](http://localhost:8000/threejs/), its
-[comparison](http://localhost:8000/threejs/comparison.html), or the
-[Meshy viewer](http://localhost:8000/meshy/viewer.html). Both load pinned
-Three.js modules from jsDelivr.
+The source turnaround has three views: tilted three-quarter, illustrated side,
+and rear. Straight-on, the far side, the uncovered crown, and the underside
+require a 3D interpretation. Judge those angles on whether the character holds
+together as a believable volume. Judge the three illustrated angles against the
+art itself.
 
-The [Blawby shield](references/blawby-shield.svg) was copied from the platform
-repository. Decide on the code license and artwork and trademark terms before
-public release.
+## Run locally
+
+From the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open [the comparison](http://localhost:8000/) or
+[the interactive rig](http://localhost:8000/threejs/). The comparison runs
+without dependencies. The rig loads pinned Three.js modules from jsDelivr.
+
+## Licenses
+
+The repository code uses [AGPL-3.0](LICENSE). The [asset notice](ASSETS.md)
+covers the generated reference art, Meshy export, and Blawby shield.

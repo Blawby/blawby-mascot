@@ -5,7 +5,13 @@ cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](review
 documents the neutral rig head used for fitting. Start with that head for both
 hats so they share the same head joint and wave. The [wide, shallow head direction](head-shape-direction.md) compares the visible outline with the reviewed rig and proposes the next fit.
 
-[Original artwork beside the current rig](../threejs/comparison.html) is the active likeness review. The [candidate 27 overlays](cap-and-head-correction.html) preserve the source landmarks for the temple, jaw, and rear cap fit.
+The [browser comparison](https://blawby.github.io/blawby-mascot/) and
+[current visual sheet](../threejs/renders/rebuilt-art-comparison.jpg) show the
+exact artwork beside the model. For model prompts, use the full-body
+[three-quarter](../meshy/inputs/three-quarter.png),
+[illustrated side](../meshy/inputs/side.png), and
+[rear](../meshy/inputs/back.png) crops. They are direct cuts from the same
+generated turnaround. See [asset provenance and licenses](../ASSETS.md). The [candidate 27 overlays](cap-and-head-correction.html) preserve the source landmarks for the temple, jaw, and rear cap fit.
 
 | View | Hat off · reviewed head-21 rig | Hat on · original artwork | Hat on · earlier cap-23 proposal |
 | --- | --- | --- | --- |

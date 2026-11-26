@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Blawby mascot · Compare model runs</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui,sans-serif; color: #2b2724; background: #f8f5ef; }
+    * { box-sizing: border-box; }
+    body { max-width: 1160px; margin: auto; padding: clamp(16px,4vw,52px); }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    a { color: #694032; text-underline-offset: 3px; }
+    h1 { font-size: clamp(30px,6vw,58px); line-height: 1.04; margin: 30px 0 12px; letter-spacing: -.045em; }
+    p { max-width: 70ch; margin: 0 0 22px; }
+    fieldset { display: flex; flex-wrap: wrap; gap: 10px 19px; border: 0; margin: 0 0 16px; padding: 0; align-items: center; }
+    select, button { font: inherit; color: inherit; background: #fffdf9; border: 1px solid #b8a398; border-radius: 6px; padding: 6px 10px; }
+    button { cursor: pointer; }
+    .comparison { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    figure { margin: 0; padding: 12px; min-width: 0; background: #fffdf9; border: 1px solid #ded3c7; border-radius: 8px; }
+    figcaption { margin-bottom: 9px; font-weight: 650; }
+    figure img { width: 100%; aspect-ratio: 1.2; object-fit: contain; display: block; background: #f2ece4; }
+    figure label { display: block; margin: 9px 0 4px; font-size: .86rem; }
+    figure input { max-width: 100%; color: inherit; }
+    small, #status { display: block; margin-top: 14px; }
+    @media (max-width: 720px) { .comparison { grid-template-columns: 1fr; } figure img { max-height: 380px; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Project">
+    <a href="threejs/">Playable mascot</a>
+    <a href="references/original-turnaround.png">Source artwork</a>
+    <a href="https://github.com/Blawby/blawby-mascot/blob/main/CONTRIBUTING.md">Contribute a run</a>
+    <a href="https://github.com/Blawby/blawby-mascot">GitHub</a>
+  </nav>
+  <main>
+    <h1>Blawby paper mascot</h1>
+    <p>Compare a model with the original AI-generated papercraft artwork. Use the included runs or load your own before and after captures for each angle.</p>
+    <fieldset aria-label="Comparison controls">
+      <label for="view">View</label>
+      <select id="view">
+        <option value="quarter">Hero three-quarter</option>
+        <option value="side">Illustrated side</option>
+        <option value="rear">Rear</option>
+      </select>
+      <button type="button" id="reset">Reset captures</button>
+    </fieldset>
+    <div class="comparison">
+      <figure>
+        <figcaption>Original artwork</figcaption>
+        <img id="original" src="threejs/renders/original-quarter.webp" alt="Original artwork, hero three-quarter">
+      </figure>
+      <figure>
+        <figcaption id="before-caption">Before · recessed head</figcaption>
+        <img id="before" src="threejs/renders/cap-43-quarter.png" alt="Before, hero three-quarter">
+        <label for="before-file">Load before image</label>
+        <input id="before-file" type="file" accept="image/*">
+      </figure>
+      <figure>
+        <figcaption id="after-caption">After · symmetric head</figcaption>
+        <img id="after" src="threejs/renders/rebuilt-art_hero-review.jpg" alt="After, hero three-quarter">
+        <label for="after-file">Load after image</label>
+        <input id="after-file" type="file" accept="image/*">
+      </figure>
+    </div>
+    <small>The included renders approximate the artwork cameras. For your own comparison, capture both models with the same camera, size, and pose. Chosen files stay in this browser tab.</small>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const views = {
+      quarter: ['Hero three-quarter', 'original-quarter.webp', 'cap-43-quarter.png', 'rebuilt-art_hero-review.jpg'],
+      side: ['Illustrated side', 'original-art_side.webp', 'cap-43-art_side.png', 'rebuilt-art_side-review.jpg'],
+      rear: ['Rear', 'original-back.webp', 'cap-43-back.png', 'rebuilt-back-review.jpg']
+    };
+    const captures = new Map();
+    const pending = new Map();
+    const view = document.querySelector('#view');
+    const status = document.querySelector('#status');
+    const roles = ['original', 'before', 'after'];
+    const captions = {before: 'Before · recessed head', after: 'After · symmetric head'};
+
+    function render() {
+      const [angle, ...defaults] = views[view.value];
+      for (const [index, role] of roles.entries()) {
+        const capture = captures.get(view.value + ':' + role);
+        const image = document.querySelector('#' + role);
+        image.alt = (role === 'original' ? 'Original artwork' : role) + ', ' + angle;
+        image.src = capture?.url ?? 'threejs/renders/' + defaults[index];
+        if (role !== 'original') {
+          document.querySelector('#' + role + '-caption').textContent = capture ? role + ' · ' + capture.name : captions[role];
+          document.querySelector('#' + role + '-file').value = '';
+        }
+      }
+    }
+
+    for (const role of ['before', 'after']) {
+      document.querySelector('#' + role + '-file').addEventListener('change', async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const angle = view.value;
+        const key = angle + ':' + role;
+        const url = URL.createObjectURL(file);
+        pending.set(key, url);
+        const image = new Image();
+        image.src = url;
+        try {
+          await image.decode();
+        } catch {
+          URL.revokeObjectURL(url);
+          if (pending.get(key) === url) {
+            pending.delete(key);
+            status.textContent = 'Choose an image the browser can open.';
+          }
+          return;
+        }
+        if (pending.get(key) !== url) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        pending.delete(key);
+        const previous = captures.get(key);
+        if (previous) URL.revokeObjectURL(previous.url);
+        captures.set(key, {url, name: file.name});
+        if (view.value === angle) render();
+        status.textContent = 'Loaded ' + role + ' capture for ' + views[angle][0] + '.';
+      });
+    }
+
+    view.addEventListener('change', () => {
+      status.textContent = '';
+      render();
+    });
+    document.querySelector('#reset').addEventListener('click', () => {
+      for (const capture of captures.values()) URL.revokeObjectURL(capture.url);
+      captures.clear();
+      pending.clear();
+      render();
+      status.textContent = 'Restored the included captures.';
+    });
+  </script>
+</body>
+</html>
