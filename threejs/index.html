@@ -8,10 +8,19 @@
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
-<nav class="page-links"><a href="comparison.html">Compare with the original</a><a href="headwear.html">Both hats · same wave</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
+<nav class="page-links"><a href="comparison.html">Earlier comparisons</a><a href="headwear.html">Both hats · same wave</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
-  <div class="viz-row rig-heading"><h2>A little paper helper</h2><span class="text-small text-muted">Original-art Original-art candidate · 43</span></div>
-  <div class="rig-stage" role="img" aria-label="One complete ivory head and one skeleton. Swap the coral cap draft, navy fit-test hat, or hat off while playing the same wave."><span data-loading class="text-muted">Loading paper helper…</span></div>
+  <div class="viz-row rig-heading"><h2>Blawby paper mascot</h2></div>
+  <div class="rig-review">
+    <figure class="rig-reference" data-reference hidden>
+      <figcaption>Original artwork</figcaption>
+      <img alt="">
+    </figure>
+    <div class="rig-model">
+      <p class="rig-model-caption">3D model</p>
+      <div class="rig-stage" role="img" aria-label="Interactive Blawby mascot"><span data-loading class="text-muted">Loading paper helper…</span></div>
+    </div>
+  </div>
   <div class="viz-controls">
     <button type="button" class="btn btn-primary" data-play disabled>Play wave</button>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-bones><span class="form-check-label">Show bones</span></label>
@@ -20,15 +29,24 @@
     <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Original coat</option><option value="plain">Plain body</option></select></div>
     <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap draft</option><option value="fit">Navy fit-test hat</option></select></div>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-badge><span class="form-check-label">Chest badge</span></label>
-    <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter" selected>Three-quarter</option><option value="face_front">Face front</option><option value="front">Rig front</option><option value="other_quarter">Other three-quarter</option><option value="art_hero">Artwork hero angle</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Back</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
+    <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter">Three-quarter</option><option value="face_front">Face front</option><option value="front">Rig front</option><option value="other_quarter">Other three-quarter</option><option value="art_hero" selected>Artwork hero angle</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Artwork rear angle</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
   </div>
   <div class="rig-timeline"><label class="viz-row" for="paper-helper-time"><span data-phase aria-live="polite">Ready</span><span class="text-small text-muted tabular-nums" data-time>0.0 / 6.4 s</span></label><input id="paper-helper-time" class="form-range" aria-label="Wave time" type="range" min="0" max="6.4" step="0.01" value="0"></div>
-  <div class="text-small text-muted">Drag to rotate · Scroll to zoom</div>
+  <div class="text-small text-muted">Drag to orbit. Scroll to zoom during inspection.</div>
   <div role="alert" class="text-destructive" data-error hidden></div>
 </div>
 <style>
 #paper-helper-study{display:grid;gap:calc(var(--font-size-base,14px)*.8)}
-#paper-helper-study .rig-heading{justify-content:space-between;padding-right:90px}
+#paper-helper-study .rig-heading{justify-content:space-between}
+#paper-helper-study .rig-review{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#paper-helper-study .rig-review:has([data-reference]:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+#paper-helper-study .rig-reference,#paper-helper-study .rig-model{min-width:0}
+#paper-helper-study .rig-reference{margin:0}
+#paper-helper-study .rig-reference[hidden],#paper-helper-study .rig-model-caption{display:none}
+#paper-helper-study .rig-reference figcaption,#paper-helper-study .rig-model-caption{text-align:center;margin:0 0 8px}
+#paper-helper-study .rig-review:has([data-reference]:not([hidden])) .rig-model-caption{display:block}
+#paper-helper-study .rig-reference img{display:block;width:100%;aspect-ratio:1.26;object-fit:contain;padding:0 5%}
+#paper-helper-study .rig-review:has([data-reference]:not([hidden])) .rig-stage{height:auto;aspect-ratio:1.26}
 #paper-helper-study .rig-stage{position:relative;width:100%;height:450px;touch-action:none}
 #paper-helper-study canvas{display:block;width:100%;height:100%}
 #paper-helper-study [data-loading]{position:absolute;inset:45% 0 auto;text-align:center}
@@ -39,7 +57,10 @@
 #paper-helper-study .rig-outfit{display:grid;grid-template-columns:auto 145px;align-items:center;gap:8px}
 #paper-helper-study .rig-timeline{display:grid;gap:4px}
 #paper-helper-study .rig-timeline label{justify-content:space-between}
-@media(max-width:480px){#paper-helper-study .rig-stage{height:350px}#paper-helper-study .rig-heading{padding-right:0;justify-content:flex-start}}
+@media(max-width:600px){
+  #paper-helper-study .rig-review:has([data-reference]:not([hidden])){grid-template-columns:minmax(0,1fr)}
+  #paper-helper-study .rig-stage{height:350px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
@@ -51,6 +72,20 @@ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three
 const {SVGLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js');
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), Q=()=>new THREE.Quaternion();
 const stage=root.querySelector('.rig-stage'), play=root.querySelector('[data-play]'), slider=root.querySelector('input[type=range]'), bonesToggle=root.querySelector('[data-bones]'), speed=root.querySelector('[data-speed]'), view=root.querySelector('[data-view]'),focus=root.querySelector('[data-focus]'),outfit=root.querySelector('[data-outfit]'),badgeToggle=root.querySelector('[data-badge]'),hatSelect=root.querySelector('[data-headwear]');
+const reference=root.querySelector('[data-reference]'),referenceImage=reference.querySelector('img');
+const artworkViews={
+  art_hero:['renders/original-quarter.webp','Original mascot from three-quarter'],
+  art_side:['renders/original-art_side.webp','Original mascot at the illustrated side angle'],
+  back:['renders/original-back.webp','Original mascot from behind']
+};
+function updateReference(){
+  const entry=focus.value==='head'&&artworkViews[view.value];
+  reference.hidden=!entry;
+  if(!entry)return;
+  const [source,description]=entry;
+  if(referenceImage.getAttribute('src')!==source)referenceImage.src=source;
+  referenceImage.alt=description;
+}
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 stage.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Origami helper with an articulated skeleton');
@@ -152,8 +187,8 @@ const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatPivot.position.set
 const brimFold=V(...hatPoints[2]).lerp(V(...hatPoints[3]),.66);
 const frontFoldNormal=V(...hatPoints[2]).sub(V(...hatPoints[0])).cross(V(...hatPoints[3]).sub(V(...hatPoints[0]))).normalize();
 brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray(),[.70,2.80,.45],[-.49,2.16,-.43],[.50,2.57,.54]);
-hatPoints.push(V(...hatPoints[2]).lerp(V(...hatPoints[3]),.84).toArray());
-const hatFaces=[[0,2,10],[0,10,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,10,11],[0,11,8],[0,8,5],[13,4,14],[10,13,14],[10,14,3],[11,9,8]];
+hatPoints.push(V(...hatPoints[2]).lerp(V(...hatPoints[3]),.84).toArray(),[.60,2.35,.44]);
+const hatFaces=[[0,2,10],[0,10,14],[0,14,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,3,11],[0,11,8],[0,8,5],[13,4,14],[10,13,14],[10,11,13],[13,11,15],[13,15,4],[4,15,14],[15,11,14],[14,11,3],[11,9,8]];
 const hatRim=[2,10,11,9,12,7],innerRim=[[-.96,2.45,.40],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.73,2.83,.42],[.72,2.19,-.40],[-.46,2.19,-.40],[-.79,2.07,-.40]],rimStart=hatPoints.length;
 hatPoints.push(...innerRim);
 for(let i=0;i<hatRim.length;i++){const j=(i+1)%hatRim.length,a=hatRim[i],b=hatRim[j];hatFaces.push([a,rimStart+i,b],[b,rimStart+i,rimStart+j]);}
@@ -185,7 +220,13 @@ const fitPivot=new THREE.Group();fitPivot.name='fit_hat_pivot';hatSlot.add(fitPi
 const fitLevels=[hex(0,2.94,.74,.59),hex(0,3.24,.58,.45),hex(0,2.94,.87,.70),hex(0,2.925,.87,.70),hex(0,2.925,.74,.59)],fitPoints=fitLevels.flat(),fitFaces=[];
 for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
 for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
-solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
+const fitMesh=solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
+clerk.updateMatrixWorld(true);
+const headFrame=[headMesh,hatMesh,fitMesh].flatMap(mesh=>{
+  const positions=mesh.geometry.getAttribute('position');
+  return Array.from({length:positions.count},(_,i)=>neck.worldToLocal(mesh.localToWorld(V().fromBufferAttribute(positions,i))));
+});
+const framingPoints=headFrame.map(()=>V()),framingBounds=new THREE.Box3(),framingCenter=V();
 const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
 // The fit-test hat retains its attachment on the same head joint.
 headwear.fit.position.y-=.10;
@@ -247,7 +288,30 @@ let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=-.22,distance=4.7,lastPh
 const pitchLimit=Math.PI/2-.01;
 const views={face_front:[-Math.atan(faceSlope),0],art_hero:[-.65,.08,-.22],art_side:[-1.20,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
 function fittedDistance(){return focus.value==='head'?4.7:6.7;}
-function cameraUpdate(){const target=focus.value==='head'?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);camera.rotateZ(roll);}
+function cameraUpdate(){
+  const headFocus=focus.value==='head';
+  const target=headFocus?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);
+  const direction=V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+  camera.position.copy(target).addScaledVector(direction,reference.hidden?distance:2.8);
+  camera.lookAt(target);
+  camera.rotateZ(roll);
+  if(!headFocus)return;
+  camera.updateMatrixWorld(true);
+  const safeHeight=.88*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
+  const safeWidth=safeHeight*camera.aspect;
+  framingBounds.makeEmpty();
+  for(let i=0;i<headFrame.length;i++){
+    const point=framingPoints[i].copy(headFrame[i]).applyMatrix4(neck.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+    framingBounds.expandByPoint(point);
+  }
+  const {x,y}=framingBounds.getCenter(framingCenter);
+  let extraDistance=0;
+  for(const point of framingPoints){
+    const requiredDepth=Math.max(Math.abs(point.x-x)/safeWidth,Math.abs(point.y-y)/safeHeight);
+    extraDistance=Math.max(extraDistance,requiredDepth+point.z);
+  }
+  camera.position.add(framingCenter.set(x,y,0).applyQuaternion(camera.quaternion)).addScaledVector(direction,extraDistance);
+}
 function plantFeet(){clerk.updateMatrixWorld(true);solve(rleg,V(.15,.22,0),V(.15,.46,1));solve(lleg,V(-.15,.22,0),V(-.15,.46,1));orientWorld(rleg.w,Q());orientWorld(lleg.w,Q());}
 function pose(t){
 const anticipation=range(t,.18,.64)*(1-range(t,.70,1.12)),delayedAnticipation=range(t,.30,.76)*(1-range(t,.84,1.28));
@@ -270,27 +334,43 @@ const phase=labels.find(([end])=>t<end)[1];if(phase!==lastPhase){root.querySelec
 slider.value=t;root.querySelector('[data-time]').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s';
 }
 function draw(){pose(time);cameraUpdate();renderer.render(scene,camera);}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);floor.visible=contact.visible=focus.value==='character';camera.aspect=w/h;camera.fov=focus.value==='head'?THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(25)/2)*Math.max(1,1.45/camera.aspect))):(w<450?43:35);camera.updateProjectionMatrix();draw();}
+function resize(){updateReference();const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);floor.visible=contact.visible=focus.value==='character';camera.aspect=w/h;camera.fov=focus.value==='head'?THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(25)/2)*Math.max(1,1.45/camera.aspect))):(w<450?43:35);camera.updateProjectionMatrix();draw();}
 function bonesView(){skeleton.visible=overlay.visible=bonesToggle.checked;const active=new Set();clerk.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])active.add(m);});for(const m of active){m.transparent=bonesToggle.checked;m.opacity=bonesToggle.checked?.25:1;m.depthWrite=!bonesToggle.checked;m.needsUpdate=true;}draw();}
 function themeColor(name){const probe=document.createElement('span');probe.style.color='var('+name+')';root.append(probe);const result=getComputedStyle(probe).color;probe.remove();return result;}
 function theme(){const c=themeColor('--viz-series-1');jointMat.color.set(c);skeleton.material.vertexColors=false;skeleton.material.color.set(c);draw();}
-function save(){try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,yaw,pitch,roll,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
-function restore(s){const m=s?.modelContent||{},p=m.study==='origami helper wave'?(s.privateContent||{}):{};bonesToggle.checked=!!m.show_bones;badgeToggle.checked=!!m.badge;hatSelect.value=['none','coral','fit'].includes(m.headwear)?m.headwear:'coral';speed.value=m.speed===.5?'0.5':'1';focus.value=m.focus==='character'?'character':'head';outfit.value=m.outfit==='plain'?'plain':'coat';distance=fittedDistance();if(Number.isFinite(p.time))time=THREE.MathUtils.clamp(p.time,0,duration);if(Number.isFinite(p.yaw))yaw=p.yaw;if(Number.isFinite(p.roll))roll=p.roll;if(Number.isFinite(p.pitch))pitch=THREE.MathUtils.clamp(p.pitch,-pitchLimit,pitchLimit);if(Number.isFinite(p.distance)&&m.focus&&typeof m.headwear==='string')distance=THREE.MathUtils.clamp(p.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);if(views[m.view])[yaw,pitch,roll=0]=views[m.view];view.value=Object.entries(views).find(([,angles])=>Math.abs(yaw-angles[0])<.001&&Math.abs(pitch-angles[1])<.001&&Math.abs(roll-(angles[2]||0))<.001)?.[0]||'orbit';dress(outfit.value);wear(hatSelect.value);resize();}
+function save(){if(location.protocol==='file:')return;try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
+function restore(saved){
+  const controls=saved?.modelContent??{},playback=controls.study==='origami helper wave'?saved.privateContent??{}:{};
+  bonesToggle.checked=!!controls.show_bones;
+  badgeToggle.checked=!!controls.badge;
+  hatSelect.value=['none','coral','fit'].includes(controls.headwear)?controls.headwear:'coral';
+  speed.value=controls.speed===.5?'0.5':'1';
+  focus.value=controls.focus==='character'?'character':'head';
+  outfit.value=controls.outfit==='plain'?'plain':'coat';
+  view.value=Object.hasOwn(views,controls.view)?controls.view:'art_hero';
+  [yaw,pitch,roll=0]=views[view.value];
+  distance=fittedDistance();
+  if(Number.isFinite(playback.time))time=THREE.MathUtils.clamp(playback.time,0,duration);
+  if(!artworkViews[view.value]&&Number.isFinite(playback.distance))distance=THREE.MathUtils.clamp(playback.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);
+  dress(outfit.value);
+  wear(hatSelect.value);
+  resize();
+}
 play.disabled=false;root.querySelector('[data-loading]').hidden=true;
 play.onclick=()=>{if(time>=duration)time=0;running=!running;play.textContent=running?'Pause':'Play wave';last=performance.now();draw();save();};
 slider.oninput=()=>{running=false;play.textContent='Play wave';time=Number(slider.value);draw();};slider.onchange=save;
 bonesToggle.onchange=()=>{bonesView();save();};speed.onchange=save;
-view.onchange=()=>{[yaw,pitch,roll=0]=views[view.value];draw();save();};
+view.onchange=()=>{[yaw,pitch,roll=0]=views[view.value];distance=fittedDistance();resize();save();};
 focus.onchange=()=>{distance=fittedDistance();resize();save();};
 outfit.onchange=()=>{dress(outfit.value);distance=fittedDistance();resize();save();};
 hatSelect.onchange=()=>{wear(hatSelect.value);resize();save();};
 badgeToggle.onchange=()=>{badgeView();draw();save();};
 let drag=null;renderer.domElement.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);};
-renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.009;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,-pitchLimit,pitchLimit);view.value='orbit';drag={x:e.clientX,y:e.clientY};draw();};
+renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.009;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,-pitchLimit,pitchLimit);const orbiting=view.value==='orbit';view.value='orbit';roll=0;drag={x:e.clientX,y:e.clientY};if(orbiting)draw();else resize();};
 renderer.domElement.onpointerup=()=>{drag=null;save();};renderer.domElement.onpointercancel=()=>{drag=null;};
-renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();distance=THREE.MathUtils.clamp(distance+e.deltaY*.003,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);draw();save();},{passive:false});
+renderer.domElement.addEventListener('wheel',e=>{if(!reference.hidden)return;e.preventDefault();distance=THREE.MathUtils.clamp(distance+e.deltaY*.003,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);draw();save();},{passive:false});
 new ResizeObserver(resize).observe(stage);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
-restore(JSON.parse(localStorage.getItem('blawby-mascot-viewer')));resize();theme();
+restore(location.protocol==='file:'?null:JSON.parse(localStorage.getItem('blawby-mascot-viewer')));resize();theme();
 renderer.setAnimationLoop(now=>{if(running){const dt=Math.min((now-last)/1000,.1);time=Math.min(duration,time+dt*Number(speed.value));if(time>=duration){running=false;play.textContent='Wave again';save();}draw();}last=now;});
 // Expose the actual scene for inspection in the isolated study, never product code.
 root.rig={THREE,scene,camera,clerk,skeleton,bones,right,rleg,lleg,slots,equip,pose:draw,get parts(){const result={};clerk.traverse(o=>{if(o.isMesh)result[o.name]=o;});return result;},get time(){return time;}};

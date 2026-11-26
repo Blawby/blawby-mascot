@@ -4,6 +4,20 @@ Run `python3 -m http.server 8000` from the repository root, then open
 `http://localhost:8000/threejs/`. The viewer uses pinned Three.js 0.170.0 and
 SVGLoader from jsDelivr and the canonical shield in `references/`.
 
+The viewer opens on the hero artwork angle. Hero, illustrated side, and rear
+presets load their matching original crops. Orbit and full-character inspection
+use the full canvas. Head framing keeps the cap in view during inspection.
+
+To export the same viewer as a single HTML file:
+
+```sh
+python3 threejs/export-preview.py /path/to/mascot-preview.html
+```
+
+The export embeds the artwork, shield, and styles. Three.js still loads from
+the pinned CDN. The saved candidate 43 comparisons show the preceding cut of
+the cap; the current viewer also joins the brim and temple underside.
+
 Candidate 43 resolves the near-side eye-visibility correction with a recessed,
 angled rigid paper panel. The cheek occludes one eye naturally; both eye meshes
 remain visible in the scene. Hero and face-front retain two eyes. Shaped rigid
