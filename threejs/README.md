@@ -24,7 +24,7 @@ a short chin. Its two navy buttons follow the same front panel. The separate
 coral cap uses a shorter temple fold and a fitted rim. The shared 20-bone rig
 still plays the same wave with the coral cap, fit-test hat or bare head.
 
-[Hero artwork comparison](renders/rebuilt-hero.jpg) and
+[Original artwork comparison](renders/rebuilt-art-comparison.jpg) and
 [orbit views](renders/rebuilt-orbit.jpg) are captured from the current viewer.
 The illustrated near-side still differs in eye visibility and cap contour.
 The original turnaround has no underside or opposite three-quarter view.
