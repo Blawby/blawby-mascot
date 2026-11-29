@@ -359,11 +359,12 @@ const cap={
   brimTip:capAt(.85,.86,.80),
   apex:capAt(-.38,1.22,.38),
   // Each hem corner rises straight to this height; null leaves it under the brim.
-  wallTops:[null,.70,.66,.64,.80,.86],
+  wallTops:[null,.70,.85,null,.80,.86],
   ease:.05,
   // The front folds once, from the apex to this point along the brim edge.
-  browCrease:{along:.55,out:.05},
-  flapSpan:[.25,.65], flapTipHeight:.37
+  browCrease:{along:.62,out:.12},
+  // The flap hangs from this stretch of the front edge, down to the cheek corner's height.
+  flapSpan:[.62,.86]
 };
 const headPositions=headMesh.geometry.getAttribute('position');
 const headWorld=Array.from({length:headPositions.count},(_,i)=>headMesh.localToWorld(V().fromBufferAttribute(headPositions,i)));
@@ -398,13 +399,15 @@ for(const p of headWorld)for(let i=0;i<shell.length;i+=3){
   }
 }
 for(const [i,p] of edge.entries())if(!shell.some(q=>q.distanceToSquared(p)<1e-10))throw new Error('Wearing-edge corner '+i+' falls inside the cap.');
-// The flap folds down from the brim edge between the tip and the brim-side hem.
-const brimEdge=t=>cap.brimTip.clone().lerp(hem[1],t);
-const [flapFront,flapBack]=cap.flapSpan.map(brimEdge);
-const flapRoot=flapFront.clone().lerp(flapBack,.5).setY(headBase+cap.flapTipHeight);
-const flapRay=V(flapRoot.x,0,flapRoot.z).normalize();
-const flapHit=new THREE.Raycaster(flapRoot.clone().addScaledVector(flapRay,2),flapRay.clone().negate()).intersectObject(headMesh)[0];
-const flap=[flapFront,flapBack,flapHit?flapHit.point.addScaledVector(flapRay,.03):flapRoot];
+// The flap folds straight down from the front edge beside the face and stays
+// clear of the head.
+const frontEdge=t=>hem[0].clone().lerp(cap.brimTip,t);
+const [flapInner,flapOuter]=cap.flapSpan.map(frontEdge);
+const flapTip=flapInner.clone().lerp(flapOuter,.5).setY(hem[0].y);
+const flapRay=V(flapTip.x,0,flapTip.z).normalize();
+const flapHit=new THREE.Raycaster(flapTip.clone().addScaledVector(flapRay,2),flapRay.clone().negate()).intersectObject(headMesh)[0];
+if(flapHit&&flapHit.point.distanceTo(V(0,flapTip.y,0))+.02>V(flapTip.x,0,flapTip.z).length())flapTip.copy(flapHit.point.addScaledVector(flapRay,.02));
+const flap=[flapInner,flapOuter,flapTip];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const capGeometry=new THREE.BufferGeometry().setFromPoints([...shell,...flap]);
 capGeometry.computeVertexNormals();capGeometry.applyMatrix4(hatPivot.matrixWorld.clone().invert());
