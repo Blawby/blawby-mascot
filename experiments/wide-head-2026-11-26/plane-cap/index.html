@@ -348,86 +348,63 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   headMesh.material.flatShading=false;
   headMesh.material.onBeforeCompile=materials[0].onBeforeCompile;
 }
-// The coral cap is one faceted paper shell. Its wearing edge lies on one
-// tilted plane: low over the near cheek, rising across the brow to the brim
-// point. The opening is the head's section on that plane, circumscribed by a
-// few straight hem edges, so the head fills the cap by construction.
+// The coral cap is one faceted paper shell, proportioned to this head from the
+// artwork: the front edge runs straight from the near cheek fold to the brim
+// tip across the forehead, a side panel drops over the near cheek, the back
+// wraps at the head's widest belt, and a flap folds down beside the far temple.
 const capAt=(x,y,z)=>V(x,headBase+y,z);
 const cap={
-  hemCheek:capAt(-.74,.36,.02), hemNape:capAt(.30,.37,-.62), brimTip:capAt(.72,1.0,.80),
-  apex:capAt(-.05,1.38,-.06),
-  // Hem edge directions in the wearing plane: 0 faces forward, 90 faces the brim side.
-  hemAngles:[-150,-105,-60,-15,30,75,120,165],
-  // Each hem corner rises straight up to this height; null leaves it under the brim.
-  wallTops:[.88,.96,1.0,null,null,.86,.94,.90],
-  ease:.03,
-  flapSpan:[.22,.62], flapDrop:.30
+  // Wearing edge, in order: [degrees from the front toward the brim side, height].
+  hem:[[-42,.35],[95,.35],[140,.31],[-140,.27],[-98,.15],[-70,.22]],
+  brimTip:capAt(.85,.86,.80),
+  apex:capAt(-.38,1.22,.38),
+  // Each hem corner rises straight to this height; null leaves it under the brim.
+  wallTops:[null,.70,.66,.64,.80,.86],
+  ease:.05,
+  // The front folds once, from the apex to this point along the brim edge.
+  browCrease:{along:.55,out:.05},
+  flapSpan:[.25,.65], flapTipHeight:.37
 };
-const capPlane=new THREE.Plane().setFromCoplanarPoints(cap.hemCheek,cap.hemNape,cap.brimTip);
-if(capPlane.normal.y<0)capPlane.negate();
-const capNormal=capPlane.normal;
 const headPositions=headMesh.geometry.getAttribute('position');
 const headWorld=Array.from({length:headPositions.count},(_,i)=>headMesh.localToWorld(V().fromBufferAttribute(headPositions,i)));
-const section=[];
-for(let f=0;f<headWorld.length;f+=3)for(let k=0;k<3;k++){
-  const a=headWorld[f+k],b=headWorld[f+(k+1)%3],da=capPlane.distanceToPoint(a),db=capPlane.distanceToPoint(b);
-  if(da*db<0)section.push(a.clone().lerp(b,da/(da-db)));
-}
-if(section.length<3)throw new Error('The cap plane must cut the head.');
-const capOrigin=capPlane.projectPoint(capAt(0,.4,0),V());
-const capU=V(0,0,1).addScaledVector(capNormal,-capNormal.z).normalize(),capV=V().crossVectors(capNormal,capU);
-const toPlane=p=>{const d=p.clone().sub(capOrigin);return [d.dot(capU),d.dot(capV)];};
-const fromPlane=([s,t])=>capOrigin.clone().addScaledVector(capU,s).addScaledVector(capV,t);
-// The hem covers the head's footprint seen from above, so the head never
-// shows beyond the cap; on the brim side that leaves room under the brim.
-const capHeightAt=p=>capPlane.intersectLine(new THREE.Line3(p.clone().setY(-10),p.clone().setY(10)),V());
-const sectionPlane=[...section,...headWorld.map(capHeightAt)].map(toPlane);
-// Each hem edge is a support line of that footprint, eased outward.
-const hemLines=cap.hemAngles.map(degrees=>{
-  const a=THREE.MathUtils.degToRad(degrees),d=[Math.cos(a),Math.sin(a)];
-  return [d,Math.max(...sectionPlane.map(([s,t])=>s*d[0]+t*d[1]))+cap.ease];
-});
-const hem=hemLines.map(([d0,h0],i)=>{
-  const [d1,h1]=hemLines[(i+1)%hemLines.length],det=d0[0]*d1[1]-d0[1]*d1[0];
-  return fromPlane([(h0*d1[1]-h1*d0[1])/det,(d0[0]*h1-d1[0]*h0)/det]);
+// A hem corner sits just outside the widest part of the head at or above it.
+const hem=cap.hem.map(([degrees,height])=>{
+  const a=THREE.MathUtils.degToRad(degrees),dir=V(Math.sin(a),0,Math.cos(a));
+  const reach=Math.max(...headWorld.filter(p=>p.y>=headBase+height-.2).map(p=>V(p.x,0,p.z).dot(dir)));
+  return dir.multiplyScalar(reach+cap.ease).setY(headBase+height);
 });
 if(cap.wallTops.length!==hem.length)throw new Error('Every hem corner needs a wall height.');
 const wallTops=hem.flatMap((p,i)=>cap.wallTops[i]===null?[]:[p.clone().setY(headBase+cap.wallTops[i])]);
-for(const p of wallTops)if(capPlane.distanceToPoint(p)<=0)throw new Error('Every wall top must sit above the wearing edge.');
-const capHull=new ConvexGeometry([...hem,cap.brimTip,cap.apex,...wallTops]);
+const browNormal=new THREE.Plane().setFromCoplanarPoints(hem[0],cap.apex,cap.brimTip).normal;
+if(browNormal.z<0)browNormal.negate();
+const browCrease=hem[0].clone().lerp(cap.brimTip,cap.browCrease.along).addScaledVector(browNormal,cap.browCrease.out);
+const edge=[...hem,cap.brimTip,browCrease];
+const capHull=new ConvexGeometry([...edge,cap.apex,...wallTops]);
 const hullPositions=capHull.getAttribute('position'),shell=[];
+const onEdge=p=>edge.some(q=>q.distanceToSquared(p)<1e-10);
 for(let i=0;i<hullPositions.count;i+=3){
-  const [a,b,c]=[0,1,2].map(k=>V().fromBufferAttribute(hullPositions,i+k));
-  // The hull's base is the wearing opening; everything else is paper.
-  if(V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize().dot(capNormal)<-.999)continue;
-  shell.push(a,b,c);
+  const corners=[0,1,2].map(k=>V().fromBufferAttribute(hullPositions,i+k));
+  // Faces spanned only by the wearing edge close the opening; the rest is paper.
+  if(corners.every(onEdge))continue;
+  shell.push(...corners);
 }
-for(const p of headWorld){
-  if(capPlane.distanceToPoint(p)<=0)continue;
-  for(let i=0;i<shell.length;i+=3){
-    const [a,b,c]=shell.slice(i,i+3),n=V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize();
-    if(n.dot(p.clone().sub(a))>-.005)throw new Error('The head pokes through the cap at '+p.clone().setY(p.y-headBase).toArray().map(v=>v.toFixed(2))+' by '+n.dot(p.clone().sub(a)).toFixed(3));
+// The head may leave the hull only through the opening, never through paper.
+for(const p of headWorld)for(let i=0;i<shell.length;i+=3){
+  const [a,b,c]=shell.slice(i,i+3),n=V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize();
+  if(n.dot(p.clone().sub(a))>-.004){
+    const inside=V().subVectors(p,a).addScaledVector(n,-n.dot(V().subVectors(p,a)));
+    const bary=new THREE.Triangle(a,b,c).containsPoint(a.clone().add(inside));
+    if(bary)throw new Error('The head shows through the cap at '+[p.x,p.y-headBase,p.z].map(v=>v.toFixed(2)));
   }
 }
-// The temple flap is a corner of paper folded down from the brim edge that
-// runs from the tip back to the brim-side hem. It hangs beside the temple.
-const outline=[...hem,cap.brimTip];
-const outlinePlane=outline.map(toPlane);
-const tipIndex=outline.length-1;
-const onHull=(i,sign)=>outlinePlane.every(q=>{
-  const [ax,ay]=outlinePlane[tipIndex],[bx,by]=outlinePlane[i];
-  return sign*((bx-ax)*(q[1]-ay)-(by-ay)*(q[0]-ax))>=-1e-9;
-});
-const hullNeighbors=outlinePlane.map((_,i)=>i).filter(i=>i!==tipIndex&&(onHull(i,1)||onHull(i,-1)));
-if(hullNeighbors.length!==2)throw new Error('The brim tip must be a corner of the wearing edge.');
-const brimSide=hullNeighbors.reduce((a,b)=>outlinePlane[a][1]>outlinePlane[b][1]?a:b);
-const brimEdge=t=>cap.brimTip.clone().lerp(outline[brimSide],t);
+for(const [i,p] of edge.entries())if(!shell.some(q=>q.distanceToSquared(p)<1e-10))throw new Error('Wearing-edge corner '+i+' falls inside the cap.');
+// The flap folds down from the brim edge between the tip and the brim-side hem.
+const brimEdge=t=>cap.brimTip.clone().lerp(hem[1],t);
 const [flapFront,flapBack]=cap.flapSpan.map(brimEdge);
-const flapRoot=flapFront.clone().lerp(flapBack,.5);flapRoot.y-=cap.flapDrop;
+const flapRoot=flapFront.clone().lerp(flapBack,.5).setY(headBase+cap.flapTipHeight);
 const flapRay=V(flapRoot.x,0,flapRoot.z).normalize();
 const flapHit=new THREE.Raycaster(flapRoot.clone().addScaledVector(flapRay,2),flapRay.clone().negate()).intersectObject(headMesh)[0];
-const flapTip=flapHit?flapHit.point.addScaledVector(flapRay,.03):flapRoot;
-const flap=[flapFront,flapBack,flapTip];
+const flap=[flapFront,flapBack,flapHit?flapHit.point.addScaledVector(flapRay,.03):flapRoot];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const capGeometry=new THREE.BufferGeometry().setFromPoints([...shell,...flap]);
 capGeometry.computeVertexNormals();capGeometry.applyMatrix4(hatPivot.matrixWorld.clone().invert());
