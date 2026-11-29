@@ -1,0 +1,10 @@
+[
+  {"yaw_degrees":115, "visor_tip_occluded":false},
+  {"yaw_degrees":122, "visor_tip_occluded":false},
+  {"yaw_degrees":130, "visor_tip_occluded":false},
+  {"yaw_degrees":138, "visor_tip_occluded":false},
+  {"yaw_degrees":145, "visor_tip_occluded":true},
+  {"yaw_degrees":152, "visor_tip_occluded":true},
+  {"yaw_degrees":166, "visor_tip_occluded":true},
+  {"yaw_degrees":180, "visor_tip_occluded":true}
+]

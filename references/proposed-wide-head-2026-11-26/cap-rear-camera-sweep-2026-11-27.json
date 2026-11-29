@@ -1,0 +1,62 @@
+[
+  {
+    "yaw": 106,
+    "tip_x_percent_of_cap_width": 0,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 115,
+    "tip_x_percent_of_cap_width": 0,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 121,
+    "tip_x_percent_of_cap_width": 0,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 128,
+    "tip_x_percent_of_cap_width": 0,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 135,
+    "tip_x_percent_of_cap_width": 1.44,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 142,
+    "tip_x_percent_of_cap_width": 7.79,
+    "tip_occluded": false
+  },
+  {
+    "yaw": 149,
+    "tip_x_percent_of_cap_width": 14.32,
+    "tip_occluded": true
+  },
+  {
+    "yaw": 156,
+    "tip_x_percent_of_cap_width": 21.35,
+    "tip_occluded": true
+  },
+  {
+    "yaw": 163,
+    "tip_x_percent_of_cap_width": 28.36,
+    "tip_occluded": true
+  },
+  {
+    "yaw": 170,
+    "tip_x_percent_of_cap_width": 35.83,
+    "tip_occluded": true
+  },
+  {
+    "yaw": 174,
+    "tip_x_percent_of_cap_width": 39.74,
+    "tip_occluded": true
+  },
+  {
+    "yaw": 180,
+    "tip_x_percent_of_cap_width": 45.38,
+    "tip_occluded": true
+  }
+]

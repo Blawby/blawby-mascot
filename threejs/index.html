@@ -27,7 +27,7 @@
     <div class="rig-speed"><label class="form-label" for="paper-helper-speed">Speed</label><select id="paper-helper-speed" class="form-select" data-speed><option value="0.5">½ speed</option><option value="1" selected>Normal</option></select></div>
     <div class="rig-focus"><label class="form-label" for="paper-helper-focus">Focus</label><select id="paper-helper-focus" class="form-select" data-focus><option value="head">Head</option><option value="character">Full character</option></select></div>
     <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Original coat</option><option value="plain">Plain body</option></select></div>
-    <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap draft</option><option value="fit">Navy fit-test hat</option></select></div>
+    <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap</option><option value="fit">Navy fit-test hat</option></select></div>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-badge><span class="form-check-label">Chest badge</span></label>
     <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter">Three-quarter</option><option value="front">Front</option><option value="other_quarter">Other three-quarter</option><option value="art_hero" selected>Artwork hero angle</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Artwork rear angle</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
   </div>
@@ -69,6 +69,7 @@ const error=root.querySelector('[data-error]');
 function fail(e){error.hidden=false;error.textContent='The 3D study could not run: '+e.message;root.querySelector('[data-loading]').hidden=true;}
 try {
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const {ConvexGeometry}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/ConvexGeometry.js');
 const {SVGLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js');
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), Q=()=>new THREE.Quaternion();
 const stage=root.querySelector('.rig-stage'), play=root.querySelector('[data-play]'), slider=root.querySelector('input[type=range]'), bonesToggle=root.querySelector('[data-bones]'), speed=root.querySelector('[data-speed]'), view=root.querySelector('[data-view]'),focus=root.querySelector('[data-focus]'),outfit=root.querySelector('[data-outfit]'),badgeToggle=root.querySelector('[data-badge]'),hatSelect=root.querySelector('[data-headwear]');
@@ -90,12 +91,12 @@ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 stage.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Origami helper with an articulated skeleton');
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.1,40);
-scene.add(new THREE.HemisphereLight(0xfff7e9,0xe0d3bd,2.5));
-const sun=new THREE.DirectionalLight(0xfffaf0,1.6);sun.position.set(-3,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-2;sun.shadow.normalBias=.008;sun.shadow.bias=-.00005;sun.shadow.radius=4;scene.add(sun);
-const fill=new THREE.DirectionalLight(0xfff1dc,1.8);fill.position.set(0,1,7);scene.add(fill);
-const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(3,3,-3);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xfff7e9,0xc5b4a0,1.65));
+const sun=new THREE.DirectionalLight(0xfffaf0,2.25);sun.position.set(-3.2,6.8,8.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-2;sun.shadow.normalBias=.0025;sun.shadow.bias=-.00005;sun.shadow.radius=2;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xfff1dc,.85);fill.position.set(0,1,7);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffffff,1.22);rim.position.set(3,3,-3);scene.add(rim);
 // Character colors are taken from the owner's ivory/coral/navy reference.
-const ivory=0xffefd6, coral=0xfa4840, navy=0x163956;
+const ivory=0xffe3bc, coral=0xef493c, navy=0x163956;
 const bones=[],slots={};
 function bone(name,parent,position){const b=new THREE.Bone();b.name=name;b.position.copy(position);if(parent)parent.add(b);bones.push(b);return b;}
 const clerk=new THREE.Group();scene.add(clerk);
@@ -114,6 +115,39 @@ const outfits={plain:{},coat:{}};
 for(const [mode,garments]of Object.entries(outfits))for(const name of ['upper_body','hem','left_upper_sleeve','left_lower_sleeve','right_upper_sleeve','right_lower_sleeve','left_footwear','right_footwear']){const g=new THREE.Group();g.name=mode+'_'+name;slots[name].add(g);garments[name]=g;}
 clerk.updateMatrixWorld(true);
 const materials=[ivory,coral,navy].map(color=>new THREE.MeshStandardMaterial({color,roughness:1,metalness:0,flatShading:true,side:THREE.DoubleSide}));
+// Sample in object space so the paper fibers follow each piece through the wave.
+for(const material of materials){
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 paperPosition;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\npaperPosition = position;');
+    shader.fragmentShader=`
+      varying vec3 paperPosition;
+      float paperHash(vec3 p){
+        p=fract(p*.1031);
+        p+=dot(p,p.yzx+33.33);
+        return fract((p.x+p.y)*p.z);
+      }
+      float paperNoise(vec3 p){
+        vec3 cell=floor(p), f=fract(p);
+        f=f*f*(3.0-2.0*f);
+        return mix(
+          mix(mix(paperHash(cell),paperHash(cell+vec3(1,0,0)),f.x),
+              mix(paperHash(cell+vec3(0,1,0)),paperHash(cell+vec3(1,1,0)),f.x),f.y),
+          mix(mix(paperHash(cell+vec3(0,0,1)),paperHash(cell+vec3(1,0,1)),f.x),
+              mix(paperHash(cell+vec3(0,1,1)),paperHash(cell+vec3(1,1,1)),f.x),f.y),f.z);
+      }
+    `+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      vec3 fiber=paperPosition*vec3(125.0,45.0,110.0);
+      float visibleFiber=1.0-smoothstep(.35,1.25,length(fwidth(fiber)));
+      float grain=(paperNoise(fiber)-.5)*.16*visibleFiber;
+      float pulp=(paperNoise(paperPosition*27.0)-.5)*.065;
+      diffuseColor.rgb*=1.0+grain+pulp;
+    `);
+  };
+}
 // Each component is a closed indexed solid, placed once in its joint's rest space.
 function solid(name,points,faces,parent,material=0){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));geometry.setIndex(faces.flat());geometry.computeVertexNormals();geometry.applyMatrix4(parent.matrixWorld.clone().invert());const m=new THREE.Mesh(geometry,materials[material]);m.name=name;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 function rings(name,levels,parent,material=0){const n=levels[0].length,area=levels[0].reduce((sum,p,i)=>sum+p[0]*levels[0][(i+1)%n][2]-levels[0][(i+1)%n][0]*p[2],0);if(area<0)levels=levels.map(level=>[...level].reverse());const points=levels.flat(),faces=[];for(let i=1;i<n-1;i++)faces.push([0,i+1,i],[(levels.length-1)*n,(levels.length-1)*n+i,(levels.length-1)*n+i+1]);for(let r=0;r<levels.length-1;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=r*n+i,b=r*n+j;faces.push([a,b,b+n],[a,b+n,a+n]);}return solid(name,points,faces,parent,material);}
@@ -148,93 +182,355 @@ badgeMount.quaternion.copy(outfits.coat.upper_body.getWorldQuaternion(Q()).inver
 badgeMount.add(badge);outfits.coat.upper_body.add(badgeMount);
 rings('torso',[coatRing(1.68,.15,.14,-.14),coatRing(1.23,.21,.20,-.20),coatRing(.73,.31,.27,-.27)],outfits.plain.upper_body);
 rings('pelvis_shell',[coatRing(.75,.26,.22,-.22),coatRing(.66,.26,.22,-.22)],outfits.plain.hem);
-for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.13,6,1,false);geometry.rotateZ(Math.PI/2);geometry.translate(side*.215,1.65,0);geometry.applyMatrix4(outfits.plain.upper_body.matrixWorld.clone().invert());const socket=new THREE.Mesh(geometry,materials[0]);socket.name=(side>0?'right':'left')+'_shoulder_socket';socket.castShadow=socket.receiveShadow=true;outfits.plain.upper_body.add(socket);outfits.coat.upper_body.add(socket.clone());}
-// Three mirrored profiles form one closed head. The face recedes gently
-// toward the short chin and the cheeks connect it to the back of the crown.
-const headWidth=1.4,headHeight=headWidth*.74,headBase=neck.getWorldPosition(V()).y;
+for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.13,6,1,false);geometry.rotateZ(Math.PI/2);geometry.translate(side*.215,1.65,0);geometry.applyMatrix4(outfits.plain.upper_body.matrixWorld.clone().invert());const socket=new THREE.Mesh(geometry,materials[0]);socket.name=(side>0?'right':'left')+'_shoulder_socket';socket.castShadow=socket.receiveShadow=true;outfits.plain.upper_body.add(socket);}
+// The reviewed bare-head proposal is a wide, low solid with a short flat chin.
+// Sparse skull sections define the shaved crown and the two broad cheeks.
+const headWidth=1.4,headHeight=headWidth*.50,headBase=neck.getWorldPosition(V()).y;
 const headSections=[
-  [[-.19,.015,.244],[.19,.015,.244],[.345,.225,.286],[.40,.49,.339],[.355,.645,.370],[.215,.70,.381],[-.215,.70,.381],[-.355,.645,.370],[-.40,.49,.339],[-.345,.225,.286]],
-  [[-.25,.025,.04],[.25,.025,.04],[.46,.21,.035],[.50,.48,.015],[.43,.64,-.005],[.25,.74,-.03],[-.25,.74,-.03],[-.43,.64,-.005],[-.50,.48,.015],[-.46,.21,.035]],
-  [[-.21,.045,-.22],[.21,.045,-.22],[.39,.20,-.27],[.43,.46,-.29],[.37,.60,-.265],[.23,.70,-.21],[-.23,.70,-.21],[-.37,.60,-.265],[-.43,.46,-.29],[-.39,.20,-.27]]
+  [[-.21,.015,0],[.21,.015,0],[.44,.155,0],[.50,.25,0],[.385,.40,0],[.24,.476,0],[0,.50,0],[-.24,.476,0],[-.385,.40,0],[-.50,.25,0],[-.44,.155,0]],
+  [[-.18,.032,-.301],[.18,.032,-.301],[.275,.26,-.271],[.23,.365,-.283],[0,.445,-.289],[-.23,.365,-.283],[-.275,.26,-.271]]
 ];
-const sectionSize=headSections[0].length;
-const headPoints=headSections.flat().map(([x,y,z])=>[x*headWidth,headBase+y*headWidth,z*headWidth]),headFaces=[];
-for(let i=1;i<sectionSize-1;i++)headFaces.push([0,i,i+1],[2*sectionSize,2*sectionSize+i+1,2*sectionSize+i]);
-for(let section=0;section<headSections.length-1;section++){
-  for(let i=0;i<sectionSize;i++){
-    const a=section*sectionSize+i,b=section*sectionSize+(i+1)%sectionSize;
-    headFaces.push([a,a+sectionSize,b],[b,a+sectionSize,b+sectionSize]);
+const headPoints=headSections.flat().map(([x,y,z])=>V(x*headWidth,headBase+y*headWidth,z*headWidth));
+// Four corners define one face plane and leave the cheek folds to the hull.
+for(const [y,halfWidth,depth] of [[.015,.178,.265],[.400,.337,.392]]){
+  for(const side of [-1,1]){
+    headPoints.push(V(side*halfWidth*headWidth,headBase+headWidth*y,depth*headWidth));
   }
 }
-const headMesh=solid('head',headPoints,headFaces,neck);clerk.updateMatrixWorld(true);
+const headGeometry=new ConvexGeometry(headPoints);headGeometry.applyMatrix4(neck.matrixWorld.clone().invert());
+const headMesh=new THREE.Mesh(headGeometry,materials[0]);headMesh.name='head';headMesh.castShadow=headMesh.receiveShadow=true;neck.add(headMesh);clerk.updateMatrixWorld(true);
 const neckPeg=new THREE.Mesh(new THREE.BoxGeometry(.16,.11,.14),materials[0]);neckPeg.name='neck_peg';neckPeg.position.y=-.01;neckPeg.castShadow=neckPeg.receiveShadow=true;neck.add(neckPeg);
-// Front and rear folded-paper profiles share a sloping crown ridge.
-// The original turnaround governs the single peak and diagonal brim.
-const hatTop=3.23;
-// The pointed temple return is separate from the supporting side roof.
-// The close rear wearing edge leaves the broad ivory jaw exposed.
+// The roof follows the paper folds in the artwork. The wearing opening is
+// a broad oval, with extra clearance where it rises behind the visor.
+const hatTop=headBase+1.268;
 const hatPoints=[
-  [-.206,hatTop,.25],[-.74,2.88,.05],[-.99,2.42,.43],[.674,2.72,1.10],[.61,2.32,.49],
-  [.20,3.02,-.43],[-.74,2.86,-.43],[-.74,2.13,-.43],[.83,2.88,-.48],[.69,2.16,-.43]
-];
-const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatPivot.position.set(hatPoints[0][0],hatTop-headBase,hatPoints[0][2]);hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
-const brimFold=V(...hatPoints[2]).lerp(V(...hatPoints[3]),.66);
-const frontFoldNormal=V(...hatPoints[2]).sub(V(...hatPoints[0])).cross(V(...hatPoints[3]).sub(V(...hatPoints[0]))).normalize();
-brimFold.addScaledVector(frontFoldNormal,.025);hatPoints.push(brimFold.toArray(),[.70,2.80,.45],[-.49,2.16,-.43],[.55,2.62,.56]);
-hatPoints.push(V(...hatPoints[2]).lerp(V(...hatPoints[3]),.77).toArray(),[.60,2.35,.44]);
-const hatFaces=[[0,2,10],[0,10,14],[0,14,3],[0,1,2],[5,8,12],[5,12,6],[6,12,7],[12,8,9],[0,5,6],[0,6,1],[1,6,7],[1,7,2],[0,3,11],[0,11,8],[0,8,5],[13,4,14],[10,13,14],[10,11,13],[13,11,15],[13,15,4],[4,15,14],[15,11,14],[14,11,3],[11,9,8]];
-const hatRim=[2,10,11,9,12,7],innerRim=[[-.96,2.45,.40],[brimFold.x,brimFold.y+.02,brimFold.z-.035],[.73,2.83,.42],[.65,2.19,-.40],[-.46,2.19,-.40],[-.71,2.16,-.40]],rimStart=hatPoints.length;
-hatPoints.push(...innerRim);
-for(let i=0;i<hatRim.length;i++){const j=(i+1)%hatRim.length,a=hatRim[i],b=hatRim[j];hatFaces.push([a,rimStart+i,b],[b,rimStart+i,rimStart+j]);}
-const hatMesh=solid('hat',hatPoints,hatFaces,hatPivot,1);clerk.updateMatrixWorld(true);
-const creasePoints=[];
-for(const [a,b]of [[0,2],[0,10],[5,7],[7,8]]){
-  const mid=V(...hatPoints[a]).add(V(...hatPoints[b])).multiplyScalar(.5),normal=V();
-  for(const face of hatFaces.filter(face=>face.includes(a)&&face.includes(b))){
-    const [p,q,r]=face.map(i=>V(...hatPoints[i])),n=q.sub(p).cross(r.sub(p)).normalize();
-    if(n.dot(mid.clone().sub(V(0,2.7,0)))<0)n.negate();normal.add(n);
-  }
-  normal.normalize();for(const i of [a,b])creasePoints.push(hatMesh.worldToLocal(V(...hatPoints[i]).addScaledVector(normal,.0015)));
+  [-.038,1.268,-.190],[-.626,.946,-.360],[-.772,.499,.005],[.107,.797,1.068],
+  [.032,.401,0],[.722,.873,-.363],[-.684,.242,-.455],[.532,.370,-.476],
+  [.747,.524,.170],[.664,.775,-.515],[-.336,.677,.720],[0,0,0],[0,0,0],[-.47,.367,-.452]
+].map(([x,y,z])=>[x,headBase+y,z]);
+const rimCenterZ=.043,outerRimRadiusX=.793,outerRimRadiusZ=.622;
+const ovalAngle=([x,,z])=>Math.atan2(x/outerRimRadiusX,(z-rimCenterZ)/outerRimRadiusZ);
+const ovalPoint=(angle,height,width,depth)=>V(width*Math.sin(angle),headBase+height,rimCenterZ+depth*Math.cos(angle));
+// The rear hem follows the lower oval. The roof panels still meet at their paper folds.
+const rearHemHeight=angle=>.282+.174*THREE.MathUtils.smoothstep(Math.cos(angle),-.74,.27);
+// One height curve carries the outer hem up toward both brim junctions.
+const outerHemHeight=angle=>{
+  const depth=Math.cos(angle);
+  const sideRise=THREE.MathUtils.smoothstep(depth,-.50,.18);
+  const rearDip=.019*THREE.MathUtils.smoothstep(-depth,.59,1);
+  const centerLift=.022*THREE.MathUtils.smoothstep(-depth,.85,1);
+  return rearHemHeight(angle)+sideRise*(.055+.012*Math.sin(angle))-rearDip+centerLift;
+};
+for(const id of [6,7,13]){
+  const angle=ovalAngle(hatPoints[id]);
+  hatPoints[id]=ovalPoint(angle,outerHemHeight(angle),outerRimRadiusX,outerRimRadiusZ).toArray();
 }
-const creases=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(creasePoints),new THREE.LineBasicMaterial({color:0xffa894,transparent:true,opacity:.24,depthWrite:false}));creases.name='paper_creases';hatMesh.add(creases);
-
-// Mount the original shield foreground on the broad front facet, wearer’s left.
-const [ha,hb,hc]=[0,2,10].map(i=>V(...hatPoints[i]));
-const hatNormal=hb.clone().sub(ha).cross(hc.clone().sub(ha)).normalize();
-const hatUp=V(0,1,0).addScaledVector(hatNormal,-hatNormal.y).normalize(),hatRight=hatUp.clone().cross(hatNormal).normalize();
-const hatMount=new THREE.Group();hatMount.name='hat_badge_mount';
-hatMount.position.copy(hatMesh.worldToLocal(ha.clone().multiplyScalar(.40).addScaledVector(hb,.38).addScaledVector(hc,.22).addScaledVector(hatNormal,.003)));
-hatMount.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(hatRight,hatUp,hatNormal));
-const hatBadge=new THREE.Group();hatBadge.name='hat_shield';const hatBadgeScale=badgeScale*.24/.145;hatBadge.scale.set(hatBadgeScale,-hatBadgeScale,hatBadgeScale);
-const hatMark=badge.getObjectByName('badge_mark').clone();hatMark.position.z=0;hatBadge.add(hatMark);hatMount.add(hatBadge);hatMesh.add(hatMount);
-// The pivot is available for later locomotion; this hello keeps the seated hat rigid.
-hatPivot.rotation.set(0,0,0);
+for(const id of [2,8])hatPoints[id][1]=headBase+outerHemHeight(ovalAngle(hatPoints[id]));
+// Seat the lower end of the diagonal on the illustrated side.
+hatPoints[2][1]-=.033;
+const rearCrease=14;
+const panels=[
+  [0,1,2],[0,2,10],[0,10,11],[0,11,3],[1,6,2],
+  [0,5,9],[0,9,rearCrease],[0,rearCrease,6],[9,7,13],[9,13,rearCrease],[rearCrease,13,6],[0,6,1],
+  [0,3,12],[0,12,8],[0,8,5],[8,7,9],[8,9,5],[3,11,12]
+];
+const leftVisorPlane=new THREE.Plane().setFromCoplanarPoints(...[0,10,3].map(id=>V(...hatPoints[id])));
+const visorTurn=V(...hatPoints[10]).lerp(V(...hatPoints[3]),.30).add(V(.036,.025,.005));
+hatPoints[11]=leftVisorPlane.projectPoint(visorTurn,visorTurn).toArray();
+// Keep the temple attachment behind the crown-to-brim crease.
+const templeJoin=V(...hatPoints[3]).lerp(V(...hatPoints[8]),.40).add(V(0,.006,.036));
+const templeJoinAngle=ovalAngle(templeJoin.toArray());
+hatPoints[12]=templeJoin.clone().add(V(-.043,.052,.048)).toArray();
+// The back overlap folds into the wrap at a single junction.
+hatPoints[rearCrease]=V(...hatPoints[9]).lerp(V(...hatPoints[6]),.77).add(V(0,.126,-.080)).toArray();
+// Ease the break where the rear overlap meets the crown shoulder.
+const rearOverlap=V(...hatPoints[rearCrease]);
+const rearShoulderPlane=new THREE.Plane().setFromCoplanarPoints(...[0,6,1].map(id=>V(...hatPoints[id])));
+rearOverlap.lerp(rearShoulderPlane.projectPoint(rearOverlap,V()),.44);
+// Keep the overlap shallow against the large rear panel while preserving its diagonal.
+const rearPanelPlane=new THREE.Plane().setFromCoplanarPoints(...[0,9,6].map(id=>V(...hatPoints[id])));
+hatPoints[rearCrease]=rearOverlap.lerp(rearPanelPlane.projectPoint(rearOverlap,V()),.46).toArray();
+const hatFaces=panels.flatMap(([first,...rest])=>rest.slice(1).map((last,i)=>[first,rest[i],last]));
+// Round the rear outline while keeping the adjoining side paper panel in one plane.
+for(const [a,b,sideCorner,offset] of [
+  [0,1,2,V(-.028,.113,-.031)],
+  [0,5,8,V(.025,.119,-.031)]
+]){
+  const startPoint=V(...hatPoints[a]),endPoint=V(...hatPoints[b]);
+  const sidePlane=new THREE.Plane().setFromCoplanarPoints(startPoint,endPoint,V(...hatPoints[sideCorner]));
+  const bend=startPoint.clone().lerp(endPoint,.58).add(offset);
+  sidePlane.projectPoint(bend,bend);
+  const crease=hatPoints.push(bend.toArray())-1;
+  for(const [i,face] of [...hatFaces.entries()].reverse()){
+    const edge=face.findIndex((start,j)=>{
+      const end=face[(j+1)%3];
+      return (start===a&&end===b)||(start===b&&end===a);
+    });
+    if(edge<0)continue;
+    const start=face[edge],end=face[(edge+1)%3],corner=face[(edge+2)%3];
+    hatFaces.splice(i,1,[start,crease,corner],[crease,end,corner]);
+  }
+}
+const paperTones=new Map(hatFaces.flatMap(face=>{
+  if((face[0]===9||face[0]===rearCrease)&&face.includes(13))return [[face,1]];
+  return [];
+}));
+// Triangulation along the oval hem should not look like extra paper folds.
+const wrapFaces=new Set(hatFaces.filter(face=>
+  face.includes(13)||(face.includes(6)&&face.includes(2))||(face.includes(7)&&face.includes(8))
+  ||(face.includes(5)&&face.includes(8)&&face.includes(9))
+));
+// The thickness offset converges on a point inside all exterior face planes.
+const shellCenter=V(-.142,headBase+.738,-.147);
+const templeFoldRoot=11;
+const boundary=[2,10,templeFoldRoot,12,8,7,13,6];
+const innerEdge=[];
+const collarSegments=[];
+for(const [i,id] of boundary.entries()){
+  const next=boundary[(i+1)%boundary.length];
+  const a=V(...hatPoints[id]),b=V(...hatPoints[next]);
+  const from=id===12?templeJoinAngle:ovalAngle(hatPoints[id]);
+  const to=next===12?templeJoinAngle:ovalAngle(hatPoints[next]);
+  const sweep=Math.atan2(Math.sin(to-from),Math.cos(to-from));
+  const wrapsRear=[8,7,13,6].includes(id);
+  const count=id===templeFoldRoot?1:Math.max(1,Math.ceil(Math.abs(sweep)/(wrapsRear?.26:.42)));
+  const radiusA=Math.hypot(a.x/outerRimRadiusX,(a.z-rimCenterZ)/outerRimRadiusZ);
+  const radiusB=Math.hypot(b.x/outerRimRadiusX,(b.z-rimCenterZ)/outerRimRadiusZ);
+  const start=innerEdge.length;
+  const edge=[id];
+  for(let j=0;j<count;j++){
+    const t=j/count;
+    const angle=from+sweep*t;
+    const rearWeight=THREE.MathUtils.smoothstep(-Math.cos(angle),.18,.72);
+    const frontRise=.300*Math.pow(Math.max(0,Math.cos(angle)),1.35);
+    // Keep the rear turn-in shallow so the lining stays inside the outer paper.
+    const farBrow=THREE.MathUtils.smoothstep(Math.sin(angle),.50,.92)
+      *THREE.MathUtils.smoothstep(Math.cos(angle),-.12,.25);
+    const visorTurnIn=.074*Math.max(0,Math.cos(angle))*Math.max(0,Math.sin(angle))+.052*farBrow;
+    const height=THREE.MathUtils.lerp(.346+frontRise+visorTurnIn,outerHemHeight(angle)+.010,rearWeight);
+    if(j>0){
+      const radius=THREE.MathUtils.lerp(radiusA,radiusB,t);
+      const point=a.clone().lerp(b,t);
+      if(wrapsRear){
+        // Tuck the lower corners in as the rear hem turns toward the brim.
+        const shoulderTurn=id===6||id===8?Math.sin(Math.PI*t):0;
+        point.copy(ovalPoint(angle,outerHemHeight(angle)+.020*shoulderTurn,
+          outerRimRadiusX*(radius-.037*shoulderTurn),outerRimRadiusZ*(radius-.027*shoulderTurn)));
+      }
+      edge.push(hatPoints.push(point.toArray())-1);
+    }
+    innerEdge.push([angle,height]);
+  }
+  edge.push(next);
+  const faceIndex=hatFaces.findIndex(face=>face.some((v,j)=>v===id&&face[(j+1)%3]===next));
+  if(faceIndex<0)throw new Error('The cap perimeter must follow the exterior panels.');
+  const third=hatFaces[faceIndex].find(v=>v!==id&&v!==next);
+  const sections=edge.slice(1).map((end,j)=>[third,edge[j],end]);
+  if(wrapFaces.delete(hatFaces[faceIndex])){
+    for(const section of sections)wrapFaces.add(section);
+  }
+  const tone=paperTones.get(hatFaces[faceIndex]);
+  if(tone){
+    paperTones.delete(hatFaces[faceIndex]);
+    for(const section of sections)paperTones.set(section,tone);
+  }
+  hatFaces.splice(faceIndex,1,...sections);
+  collarSegments.push({edge,start});
+}
+const rimStart=hatPoints.length;
+for(const [angle,height] of innerEdge){
+  const brow=Math.max(0,Math.cos(angle));
+  const leftBrowClearance=.024*brow*Math.max(0,-Math.sin(angle));
+  const sideTurn=THREE.MathUtils.smoothstep(-Math.sin(angle),.38,.90)
+    *THREE.MathUtils.smoothstep(Math.cos(angle),-.30,.22);
+  // Tuck this part of the collar behind the visor from the opposite quarter.
+  const nearFront=THREE.MathUtils.smoothstep(Math.cos(angle),.60,.90)
+    *THREE.MathUtils.smoothstep(-Math.sin(angle),.016,.23);
+  const width=.742+.037*brow+leftBrowClearance-.031*sideTurn;
+  // Tuck the exposed lining beside the temple along the oval.
+  const liningTuck=1-THREE.MathUtils.smoothstep(Math.abs(angle+.686),.042,.43);
+  // Raise the cheek-side turn-in behind the visible paper edge.
+  const cheekTurn=THREE.MathUtils.smoothstep(Math.sin(angle),.36,.80)
+    *THREE.MathUtils.smoothstep(Math.cos(angle),-.16,.40);
+  const lining=ovalPoint(angle,height+.030*sideTurn+.020*nearFront,width,.596+.091*brow-.120*nearFront);
+  // Tuck the lining above the lower fold on the illustrated side.
+  const leftCheek=1-THREE.MathUtils.smoothstep(Math.abs(angle+1.71),.10,.35);
+  lining.y+=.040*leftCheek;
+  // Turn the side lining in as it rises, keeping it inside the sloped visor.
+  const sideVisor=1-THREE.MathUtils.smoothstep(Math.abs(angle+1.17),.14,.37);
+  lining.addScaledVector(V(.100,.052,0),sideVisor);
+  lining.addScaledVector(V(.018,.024,-.026),nearFront);
+  lining.addScaledVector(V(.036,.009,-.032),liningTuck);
+  lining.addScaledVector(V(-.055,.046,0),cheekTurn);
+  // Lift the opposite-side lining off the diagonal between the crease and rear point.
+  const sideWrap=1-THREE.MathUtils.smoothstep(Math.abs(angle-1.58),.06,.43);
+  lining.addScaledVector(V(-.065,.084,0),sideWrap);
+  hatPoints.push(lining.toArray());
+}
+// Fold the temple point out of the wearing rim so it shares the shell edge.
+const tabTip=V(...hatPoints[4]);
+const templeSurface=new THREE.Raycaster(V(tabTip.x,tabTip.y,2),V(0,0,-1)).intersectObject(headMesh)[0];
+if(!templeSurface)throw new Error('The temple fold missed the forehead.');
+hatPoints[4][2]=templeSurface.point.z+.055;
+const opening=[];
+for(const {edge,start} of collarSegments){
+  const at=n=>rimStart+(start+n)%innerEdge.length;
+  const last=edge.length-1;
+  if(edge[0]===templeFoldRoot){
+    const [visorStart,visorEnd]=edge;
+    const foldStart=at(0),foldEnd=at(1);
+    // Seat the top of the fold close to the skull while keeping the point clear.
+    const startPoint=V(...hatPoints[foldStart]).add(V(.010,0,.012));
+    hatPoints[foldStart]=startPoint.toArray();
+    const endPoint=V(...hatPoints[foldEnd]);
+    const fold=startPoint.clone().lerp(templeJoin,.55).add(V(-.064,-.002,.065));
+    // The temple face meets the oval opening through a small inward return.
+    const hinge=endPoint.clone().lerp(templeJoin,.72).lerp(fold,.15).add(V(.032,.004,.009));
+    const templePlane=new THREE.Plane().setFromCoplanarPoints(startPoint,V(...hatPoints[4]),hinge);
+    const foldId=hatPoints.push(templePlane.projectPoint(fold,fold).toArray())-1;
+    // Keep the visible return flat and tuck its upper join under the brim.
+    const rimReturn=endPoint.clone().add(V(.065,.062,0));
+    hatPoints[foldEnd]=templePlane.projectPoint(rimReturn,rimReturn).toArray();
+    const hingeId=hatPoints.push(hinge.toArray())-1;
+    hatFaces.push([visorEnd,visorStart,foldId],[foldId,visorStart,foldStart]);
+    hatFaces.push([foldId,foldStart,4],[foldId,4,hingeId],[hingeId,4,foldEnd]);
+    hatFaces.push([visorEnd,foldId,hingeId],[visorEnd,hingeId,foldEnd]);
+    opening.push(foldStart,4);
+    continue;
+  }
+  for(let j=0;j<last;j++){
+    // Keep the narrow turn-in on this side clear of the paper's inner face.
+    const turnIn=edge[0]===2
+      ?[[edge[j+1],edge[j],at(j+1)],[edge[j],at(j),at(j+1)]]
+      :[[edge[j+1],edge[j],at(j)],[edge[j+1],at(j),at(j+1)]];
+    hatFaces.push(...turnIn);
+    for(const face of turnIn)wrapFaces.add(face);
+    opening.push(at(j));
+  }
+}
+// Shape the lower rear fold where it turns into the level hem.
+for(const point of hatPoints){
+  const angle=ovalAngle(point);
+  const hemWeight=1-THREE.MathUtils.smoothstep(point[1]-headBase,.29,.51);
+  const rearDepth=-Math.cos(angle);
+  const rearTurn=THREE.MathUtils.smoothstep(-Math.sin(angle),.12,.38)
+    *THREE.MathUtils.smoothstep(rearDepth,.60,.91)*hemWeight;
+  const drop=THREE.MathUtils.smoothstep(-Math.sin(angle),.43,.70)
+    *THREE.MathUtils.smoothstep(rearDepth,.25,.63)
+    *(1-THREE.MathUtils.smoothstep(rearDepth,.66,.80))*hemWeight;
+  // Carry the diagonal through the side hem by moving its outer edge and lining together.
+  const sideTransition=1-THREE.MathUtils.smoothstep(Math.abs(angle+1.90),.025,.14);
+  point[1]-=.090*sideTransition*hemWeight;
+  point[1]-=.092*drop;
+  point[2]+=.038*rearTurn;
+  // Keep the inner turn just inside the rear edge as it passes the shoulder.
+  const rearCorner=1-THREE.MathUtils.smoothstep(Math.abs(angle+2.82),.14,.28);
+  point[2]+=.022*rearCorner*hemWeight;
+  point[1]+=.008*rearTurn;
+}
+// Narrow the far visor overhang while keeping its edge straight from the cheek.
+const {edge:farBrim}=collarSegments.find(({edge})=>edge[0]===2);
+const brimTuck=V(.055,.030,-.008);
+for(const [i,id] of farBrim.entries()){
+  const turn=i/(farBrim.length-1);
+  hatPoints[id]=V(...hatPoints[id]).addScaledVector(brimTuck,turn).toArray();
+}
+// Mirror the paper surface and join the edge around the opening.
+const outerCount=hatPoints.length;
+for(const [id,point] of hatPoints.slice().entries()){
+  const visorTaper=THREE.MathUtils.smoothstep(point[2],.62,hatPoints[3][2]);
+  const thickness=id===4?.005:THREE.MathUtils.lerp(.009,.0035,visorTaper);
+  const surface=V(...point);
+  const inward=shellCenter.clone().sub(surface).normalize();
+  hatPoints.push(surface.addScaledVector(inward,thickness).toArray());
+}
+const flatBrimVertices=new Set([3,4,10,11,12]);
+for(const face of hatFaces.slice()){
+  const inside=face.map(i=>i+outerCount).reverse();
+  hatFaces.push(inside);
+  // The inside paper bends across the crown, with sharp edges at the visor.
+  if(wrapFaces.has(face)||face.every(i=>!flatBrimVertices.has(i)))wrapFaces.add(inside);
+}
+for(const [i,a] of opening.entries()){
+  const b=opening[(i+1)%opening.length];
+  hatFaces.push([b,a,a+outerCount],[b,a+outerCount,b+outerCount]);
+}
+// Seat the rigid cap at a slight forward pitch, with clearance at the brow.
+const capSeat=V(0,headBase+.72,.120);
+const capTilt=Q().setFromAxisAngle(V(1,0,0),.063);
+for(const [i,point] of hatPoints.entries()){
+  const fitted=V(...point).sub(capSeat).applyQuaternion(capTilt).add(capSeat);
+  fitted.y+=.009;
+  hatPoints[i]=fitted.toArray();
+}
+const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
+const hatMesh=solid('hat',hatPoints,hatFaces,hatPivot,1);
+const shadedWrap=materials[1].clone();
+shadedWrap.color.multiplyScalar(.81);
+shadedWrap.onBeforeCompile=materials[1].onBeforeCompile;
+const smoothWrap=[materials[1],shadedWrap].map(material=>{
+  const copy=material.clone();
+  copy.flatShading=false;
+  copy.onBeforeCompile=material.onBeforeCompile;
+  return copy;
+});
+hatMesh.material=[materials[1],shadedWrap,...smoothWrap];
+// Average normals within the curved wrap and lining. The exterior roof stays flat.
+const wrapPositions=hatMesh.geometry.getAttribute('position');
+const wrapNormals=hatMesh.geometry.getAttribute('normal');
+const wrapNormalSums=Array.from({length:wrapPositions.count},()=>V());
+const wrapVertices=new Set([...wrapFaces].flat());
+for(const [a,b,c] of wrapFaces){
+  const center=V().fromBufferAttribute(wrapPositions,a);
+  const ab=V().fromBufferAttribute(wrapPositions,b).sub(center);
+  const ac=V().fromBufferAttribute(wrapPositions,c).sub(center);
+  const normal=ab.cross(ac);
+  for(const i of [a,b,c])wrapNormalSums[i].add(normal);
+}
+for(const i of wrapVertices){
+  const normal=wrapNormalSums[i].normalize();
+  wrapNormals.setXYZ(i,normal.x,normal.y,normal.z);
+}
+wrapNormals.needsUpdate=true;
+let groupStart=0,groupMaterial=0;
+for(const [i,face] of hatFaces.entries()){
+  const material=(paperTones.get(face)??0)+(wrapFaces.has(face)?2:0);
+  if(material===groupMaterial)continue;
+  if(i>groupStart)hatMesh.geometry.addGroup(groupStart*3,(i-groupStart)*3,groupMaterial);
+  groupStart=i;groupMaterial=material;
+}
+hatMesh.geometry.addGroup(groupStart*3,(hatFaces.length-groupStart)*3,groupMaterial);
+clerk.updateMatrixWorld(true);
 // Both presets contain only rigid geometry, authored for the same permanent slot.
 const fitPivot=new THREE.Group();fitPivot.name='fit_hat_pivot';hatSlot.add(fitPivot);clerk.updateMatrixWorld(true);
 const fitLevels=[hex(0,2.94,.74,.59),hex(0,3.24,.58,.45),hex(0,2.94,.87,.70),hex(0,2.925,.87,.70),hex(0,2.925,.74,.59)],fitPoints=fitLevels.flat(),fitFaces=[];
 for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
 for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
 const fitMesh=solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
-clerk.updateMatrixWorld(true);
-const headFrame=[headMesh,hatMesh,fitMesh].flatMap(mesh=>{
+fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
+const headFrames=Object.fromEntries([['none',[headMesh]],['coral',[headMesh,hatMesh]],['fit',[headMesh,fitMesh]]].map(([name,meshes])=>[name,meshes.flatMap(mesh=>{
   const positions=mesh.geometry.getAttribute('position');
   return Array.from({length:positions.count},(_,i)=>neck.worldToLocal(mesh.localToWorld(V().fromBufferAttribute(positions,i))));
-});
-const framingPoints=headFrame.map(()=>V()),framingBounds=new THREE.Box3(),framingCenter=V();
+})]));
+const framingPoints=Array.from({length:Math.max(...Object.values(headFrames).map(points=>points.length))},()=>V()),framingBounds=new THREE.Box3(),framingCenter=V();
 const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
-// The fit-test hat retains its attachment on the same head joint.
-headwear.fit.position.y-=.10;
 
-// Both buttons sit on the same front panel and follow its actual surface.
+// Seat each thin paper eye against its face bevel.
 for(const [index,side] of [[0,-1],[1,1]]){
-  const x=side*headWidth*.16,y=headBase+headWidth*.15;
+  const x=side*headWidth*.120,y=headBase+headWidth*.115;
   const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];
   if(!hit)throw new Error('Eye attachment missed the face');
   const normal=hit.face.normal.clone().transformDirection(headMesh.matrixWorld);
-  const radius=headWidth*.037,geometry=new THREE.CylinderGeometry(radius*.94,radius,.020,12);
+  const radius=headWidth*.030;
+  const geometry=new THREE.LatheGeometry([
+    new THREE.Vector2(0,-.018),new THREE.Vector2(radius*.86,-.018),
+    new THREE.Vector2(radius,.000),new THREE.Vector2(radius*.93,.009),
+    new THREE.Vector2(radius*.74,.015),new THREE.Vector2(0,.017)
+  ],24);
   geometry.rotateX(Math.PI/2);
-  geometry.applyQuaternion(Q().setFromUnitVectors(V(0,0,1),normal));
-  geometry.translate(...hit.point.addScaledVector(normal,.009).toArray());
+  const eyeNormal=normal.clone().applyAxisAngle(V(0,1,0),side*.08);
+  geometry.applyQuaternion(Q().setFromUnitVectors(V(0,0,1),eyeNormal));
+  geometry.translate(...hit.point.addScaledVector(normal,.004).toArray());
   geometry.applyMatrix4(neck.matrixWorld.clone().invert());
   const button=new THREE.Mesh(geometry,materials[2]);
   button.name='eye_'+index;
@@ -259,10 +555,17 @@ const knee=new THREE.Mesh(new THREE.SphereGeometry(.09,6,3),materials[0]);knee.n
 const shoe=[[lx-.13,.035,.32],[lx+.13,.035,.32],[lx+.11,.22,.11],[lx-.11,.22,.11],[lx-.13,.035,-.145],[lx+.13,.035,-.145],[lx+.11,.22,-.11],[lx-.11,.22,-.11]],shoeFaces=[[0,1,2],[0,2,3],[4,7,6],[4,6,5],[0,3,7],[0,7,4],[1,5,6],[1,6,2],[3,2,6],[3,6,7],[0,4,5],[0,5,1]];
 for(const [mode,garments]of Object.entries(outfits))solid(prefix+'_shoe',shoe,shoeFaces,garments[prefix+'_footwear'],mode==='coat'?2:0);
 }
-for(const garments of Object.values(outfits))for(const g of Object.values(garments))g.removeFromParent();
-function badgeView(){const mount=slots.upper_body.getObjectByName('chest_badge_mount');if(outfit.value==='coat'&&!mount)throw new Error('The coat is missing its badge attachment');badgeToggle.disabled=!mount||hatSlot.visible;if(mount)mount.visible=badgeToggle.checked&&!hatSlot.visible;}
+// The ivory body stays on the bones; clothing alone occupies the equipment slots.
+clerk.updateMatrixWorld(true);
+for(const [name,part]of Object.entries(outfits.plain)){
+  if(name.endsWith('footwear'))part.traverse(o=>{if(o.isMesh)o.geometry.scale(.96,.96,.96).translate(0,-.003,0);});
+  slots[name].parent.attach(part);
+}
+outfits.plain={};
+for(const garment of Object.values(outfits.coat))garment.removeFromParent();
+function badgeView(){const mount=slots.upper_body.getObjectByName('chest_badge_mount');if(outfit.value==='coat'&&!mount)throw new Error('The coat is missing its badge attachment');badgeToggle.disabled=!mount;if(mount)mount.visible=badgeToggle.checked;}
 function wear(name){if(name==='none'){hatSlot.clear();hatSlot.visible=false;}else{if(!Object.hasOwn(headwear,name))throw new Error('Unknown headwear: '+name);equip('headwear',headwear[name],false);hatSlot.visible=true;}badgeView();bonesView();}
-function dress(mode){if(!Object.hasOwn(outfits,mode))throw new Error('Unknown outfit: '+mode);for(const [name,g]of Object.entries(outfits[mode]))equip(name,g,false);badgeView();bonesView();}
+function dress(mode){if(!Object.hasOwn(outfits,mode))throw new Error('Unknown outfit: '+mode);for(const name of Object.keys(outfits.coat))slots[name].clear();for(const [name,g]of Object.entries(outfits[mode]))equip(name,g,false);badgeView();bonesView();}
 const skeleton=new THREE.SkeletonHelper(clerk);skeleton.material.depthTest=false;skeleton.renderOrder=20;skeleton.visible=false;scene.add(skeleton);
 const overlay=new THREE.Group();overlay.visible=false;scene.add(overlay);const jointMat=new THREE.MeshBasicMaterial({depthTest:false,depthWrite:false});
 const jointDots=bones.map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),jointMat);m.renderOrder=21;overlay.add(m);return m;});
@@ -280,13 +583,13 @@ function flutter(t,delay=0){const u=(t-delay-1.65)/1.8;if(u<=0||u>=1)return 0;re
 function settling(t,start,amplitude=1){const u=Math.max(0,t-start);return amplitude*Math.exp(-3.7*u)*Math.sin(u*9)*(1-range(t,5.8,6.4));}
 const labels=[[.25,'A little hello'],[.85,'Prepare'],[1.65,'Rise into the wave'],[3.95,'Hello there'],[4.9,'Follow through'],[6.25,'Softly settle'],[6.5,'Hello again']];
 const duration=6.4;
-let time=0,running=false,last=0,yaw=-.65,pitch=.08,roll=-.22,distance=4.7,lastPhase='';
+let time=0,running=false,last=0,yaw=-.59,pitch=.03,roll=-.05,distance=4.7,lastPhase='';
 const pitchLimit=Math.PI/2-.01;
-const views={art_hero:[-.65,.08,-.22],art_side:[-1.20,.06,-.12],quarter:[-.65,.08],front:[0,0],other_quarter:[.65,.08],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[Math.PI,0],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
-function fittedDistance(){return focus.value==='head'?4.7:6.7;}
+const views={art_hero:[-.59,.03,-.05],art_side:[-1.34,.06,-.05],quarter:[-.65,.08],front:[0,0],other_quarter:[.86,.08,.07],profile:[Math.PI/2,0],other_profile:[-Math.PI/2,0],rear_quarter:[Math.PI-.65,.08],back:[3.04,.02,.02],top:[-.20,Math.PI/2-.08],under:[-.20,-.48]};
+function fittedDistance(){return focus.value==='head'?(hatSelect.value==='none'?2:4.7):6.7;}
 function cameraUpdate(){
-  const headFocus=focus.value==='head';
-  const target=headFocus?neck.localToWorld(V(0,Math.max(hatTop-headBase,headHeight)/2,0)):V(.02,1.74,-.17);
+  const headFocus=focus.value==='head',headFrame=headFrames[hatSelect.value];
+  const target=headFocus?neck.localToWorld(V(0,(hatSelect.value==='none'?headHeight:Math.max(hatTop-headBase,headHeight))/2,0)):V(.02,1.74,-.17);
   const direction=V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   camera.position.copy(target).addScaledVector(direction,reference.hidden?distance:2.8);
   camera.lookAt(target);
@@ -302,7 +605,8 @@ function cameraUpdate(){
   }
   const {x,y}=framingBounds.getCenter(framingCenter);
   let extraDistance=0;
-  for(const point of framingPoints){
+  for(let i=0;i<headFrame.length;i++){
+    const point=framingPoints[i];
     const requiredDepth=Math.max(Math.abs(point.x-x)/safeWidth,Math.abs(point.y-y)/safeHeight);
     extraDistance=Math.max(extraDistance,requiredDepth+point.z);
   }
@@ -347,7 +651,7 @@ function restore(saved){
   [yaw,pitch,roll=0]=views[view.value];
   distance=fittedDistance();
   if(Number.isFinite(playback.time))time=THREE.MathUtils.clamp(playback.time,0,duration);
-  if(!artworkViews[view.value]&&Number.isFinite(playback.distance))distance=THREE.MathUtils.clamp(playback.distance,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);
+  if(!artworkViews[view.value]&&Number.isFinite(playback.distance))distance=THREE.MathUtils.clamp(playback.distance,focus.value==='head'?1.3:4.1,focus.value==='head'?7.6:9);
   dress(outfit.value);
   wear(hatSelect.value);
   resize();
@@ -359,17 +663,17 @@ bonesToggle.onchange=()=>{bonesView();save();};speed.onchange=save;
 view.onchange=()=>{[yaw,pitch,roll=0]=views[view.value];distance=fittedDistance();resize();save();};
 focus.onchange=()=>{distance=fittedDistance();resize();save();};
 outfit.onchange=()=>{dress(outfit.value);distance=fittedDistance();resize();save();};
-hatSelect.onchange=()=>{wear(hatSelect.value);resize();save();};
+hatSelect.onchange=()=>{wear(hatSelect.value);distance=fittedDistance();resize();save();};
 badgeToggle.onchange=()=>{badgeView();draw();save();};
 let drag=null;renderer.domElement.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);};
 renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.009;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,-pitchLimit,pitchLimit);const orbiting=view.value==='orbit';view.value='orbit';roll=0;drag={x:e.clientX,y:e.clientY};if(orbiting)draw();else resize();};
 renderer.domElement.onpointerup=()=>{drag=null;save();};renderer.domElement.onpointercancel=()=>{drag=null;};
-renderer.domElement.addEventListener('wheel',e=>{if(!reference.hidden)return;e.preventDefault();distance=THREE.MathUtils.clamp(distance+e.deltaY*.003,focus.value==='head'?3.6:4.1,focus.value==='head'?7.6:9);draw();save();},{passive:false});
+renderer.domElement.addEventListener('wheel',e=>{if(!reference.hidden)return;e.preventDefault();distance=THREE.MathUtils.clamp(distance+e.deltaY*.003,focus.value==='head'?1.3:4.1,focus.value==='head'?7.6:9);draw();save();},{passive:false});
 new ResizeObserver(resize).observe(stage);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
 restore(location.protocol==='file:'?null:JSON.parse(localStorage.getItem('blawby-mascot-viewer')));resize();theme();
 renderer.setAnimationLoop(now=>{if(running){const dt=Math.min((now-last)/1000,.1);time=Math.min(duration,time+dt*Number(speed.value));if(time>=duration){running=false;play.textContent='Wave again';save();}draw();}last=now;});
 // Expose the actual scene for inspection in the isolated study, never product code.
-root.rig={THREE,scene,camera,clerk,skeleton,bones,right,rleg,lleg,slots,equip,pose:draw,get parts(){const result={};clerk.traverse(o=>{if(o.isMesh)result[o.name]=o;});return result;},get time(){return time;}};
+root.rig={THREE,renderer,scene,camera,clerk,skeleton,bones,right,rleg,lleg,slots,equip,pose:draw,get parts(){const result={};clerk.traverse(o=>{if(o.isMesh)result[o.name]=o;});return result;},get time(){return time;}};
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;play.disabled=true;fail(new Error('WebGL context lost. Reload to continue.'));});
 } catch(e){fail(e);}
 </script>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Brim and cheek traces</title>
+<style>
+  body{max-width:1050px;margin:2rem auto;padding:0 1rem;background:#f7f0e6;color:#29251f;font:16px system-ui}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  figure{margin:0}svg{width:100%;height:auto}path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+  .cap{stroke:#027466}.face{stroke:#264983}.fold{stroke:#753456;stroke-dasharray:4 3}
+</style>
+<h1>Brim and cheek traces</h1>
+<p>Green follows the brim and temple return. Navy follows the cheek into the chin. The dashed line marks the principal cap fold. Each trace follows its own projection.</p>
+<h2>Three-quarter</h2>
+<div class="pair">
+  <figure><svg role="img" aria-label="Original three-quarter with traced paper landmarks" viewBox="0 0 412 326">
+    <image href="../../../threejs/renders/original-quarter.webp" width="412" height="326"/>
+    <path class="cap" d="M2 269L77 216Q248 169 408 81M277 145L312 210L354 111"/>
+    <path class="face" d="M2 269Q72 300 161 321Q222 309 282 290M77 216L161 321"/>
+    <path class="fold" d="M154 4L77 216"/>
+  </svg><figcaption>Exact original</figcaption></figure>
+  <figure><svg role="img" aria-label="New three-quarter with corresponding paper landmarks" viewBox="50 100 570 351">
+    <image href="new-art_hero.png" width="640" height="520"/>
+    <path class="cap" d="M104 413L199 350L611 186M491 244L527 278L544 213"/>
+    <path class="face" d="M174 384L194 426L294 442L377 440L484 383M199 350L294 442"/>
+    <path class="fold" d="M269 110L199 350"/>
+  </svg><figcaption>Revised model</figcaption></figure>
+</div>
+<h2>Illustrated side</h2>
+<div class="pair">
+  <figure><svg role="img" aria-label="Original side with traced paper landmarks" viewBox="0 0 394 316">
+    <image href="../../../threejs/renders/original-art_side.webp" width="394" height="316"/>
+    <path class="cap" d="M2 271L83 216Q249 157 389 77M258 144L279 208L316 116"/>
+    <path class="face" d="M2 271Q104 307 191 309Q224 300 254 286M83 216L191 309"/>
+    <path class="fold" d="M126 2L83 216"/>
+  </svg><figcaption>Exact original</figcaption></figure>
+  <figure><svg role="img" aria-label="New side with corresponding paper landmarks" viewBox="88 92 495 359">
+    <image href="new-art_side.png" width="640" height="520"/>
+    <path class="cap" d="M127 413L348 319L576 208M458 268L466 294L542 227"/>
+    <path class="face" d="M203 405L224 431L312 442L425 422L477 391M348 319L425 422"/>
+    <path class="fold" d="M329 101L348 319"/>
+  </svg><figcaption>Revised model</figcaption></figure>
+</div>
+</html>

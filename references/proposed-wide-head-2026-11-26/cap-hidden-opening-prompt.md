@@ -1,0 +1,7 @@
+# Inferred cap opening study
+
+[Generated study](cap-hidden-opening.png) · built-in OpenAI ImageGen, 2026-11-26.
+
+Inputs in order: [exact original artwork](../original-turnaround.png), [earlier inferred contact study](cap-contact.png). The generated rim and overlap are visual hypotheses, and the original still governs the visible panel layout.
+
+Use case: stylized-concept. Make a two-view construction study, exact same camera and scale, looking directly upward at the Blawby mascot's coral folded-paper cap. Left: detached with its hollow opening fully visible. Right: same cap seated around the ivory bald skull, seen directly from below; no body or accessories. Source one, the exact original turnaround, governs the visible silhouette and seams: four big exterior paper panels in the hero projection, one short pointed triangular temple return, exactly one long diagonal brim edge and diagonal rear overlap. Carry these into the hidden sides without a ring of small exterior panels or a horizontal shoulder seam. Source two only guides the hidden volume. Show the short thin turn-in from the outer paper around the temples and nape, the underside of the one projecting brim, and how the short temple flap folds back against the skull. Use a small number of broad continuous folded paper faces. This is an inferred, clearly legible visual study, not a pattern or calibrated render. Warm neutral background, fine coral and ivory paper, diffuse white studio light. Titles only: DETACHED SHELL and FITTED FROM BELOW.

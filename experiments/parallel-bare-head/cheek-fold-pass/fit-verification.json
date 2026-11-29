@@ -1,0 +1,33 @@
+{
+  "head": {
+    "triangles": 836,
+    "vertices_after_weld": 420,
+    "boundary_or_nonmanifold_edges": 0,
+    "signed_volume": 0.429701,
+    "dimensions": [
+      1.4,
+      0.679,
+      0.918302
+    ]
+  },
+  "viewer_cap_positions_unchanged": true,
+  "viewer_cap": {
+    "min_face_plane_margin": 0.008356,
+    "intersecting_triangles_at_0_001_inset": []
+  },
+  "viewer_cap_matches_verified_glb_triangles": true,
+  "verified_upright_rear_edge_glb": {
+    "min_face_plane_margin": 0.008356,
+    "intersecting_triangles_at_0_001_inset": []
+  },
+  "shallow_rear_overlap_working_viewer": {
+    "min_face_plane_margin": 0.008356,
+    "intersecting_triangles_at_0_001_inset": []
+  },
+  "cap_rebuild_cheek_fit_previous_head_lower_bound": 0.010474,
+  "new_head_contained_by_previous_head": true,
+  "cap_rebuild_temple_fit": {
+    "min_face_plane_margin": 0.012684,
+    "intersecting_triangles_at_0_001_inset": []
+  }
+}

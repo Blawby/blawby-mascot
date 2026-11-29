@@ -1,0 +1,99 @@
+[
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0
+    ],
+    "contact_triangles": [
+      50,
+      51,
+      52,
+      141,
+      142,
+      143,
+      192,
+      193,
+      194,
+      195
+    ]
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.05
+    ],
+    "contact_triangles": [
+      50,
+      51,
+      52,
+      141,
+      142,
+      143,
+      192,
+      193,
+      194,
+      195
+    ]
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.075
+    ],
+    "contact_triangles": [
+      50,
+      51,
+      52,
+      141,
+      142,
+      143,
+      192,
+      193,
+      194,
+      195
+    ]
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.1
+    ],
+    "contact_triangles": []
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.125
+    ],
+    "contact_triangles": []
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.15
+    ],
+    "contact_triangles": []
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.18
+    ],
+    "contact_triangles": []
+  },
+  {
+    "lift_in_head_coordinates": [
+      0,
+      0.72,
+      0.2
+    ],
+    "contact_triangles": []
+  }
+]

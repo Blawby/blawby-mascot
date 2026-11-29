@@ -1,0 +1,13 @@
+{
+  "cap_connected_components": 1,
+  "unreferenced_cap_vertices": 0,
+  "cap_triangles": 236,
+  "cap_non_manifold_edges": [],
+  "cap_signed_volume": 0.02119304251775632,
+  "head_penetrating_cap_triangles": [],
+  "minimum_hand_cap_aabb_gap": 0.05191329143039669,
+  "minimum_time": 4.096,
+  "cap_attachment_max_matrix_error": 6.661338147750939e-16,
+  "hand_local_bounds_contact_times": [],
+  "sampled_poses": 201
+}

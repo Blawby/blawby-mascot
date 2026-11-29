@@ -1,0 +1,8 @@
+{
+  "same_permanent_body": true,
+  "same_skeleton": true,
+  "body_parent": "spine",
+  "chest_badge_visible": true,
+  "cap_present": true,
+  "error": ""
+}

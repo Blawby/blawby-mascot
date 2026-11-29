@@ -1,0 +1,23 @@
+{
+  "head": {
+    "triangles": 338,
+    "vertices_after_weld": 171,
+    "boundary_or_nonmanifold_edges": 0,
+    "signed_volume": 0.465913,
+    "dimensions": [
+      1.4,
+      0.679,
+      0.9338
+    ]
+  },
+  "viewer_cap_positions_unchanged": true,
+  "viewer_cap": {
+    "min_face_plane_margin": 0.002173,
+    "intersecting_triangles_at_0_001_inset": []
+  },
+  "viewer_cap_matches_verified_glb_triangles": true,
+  "verified_upright_rear_edge_glb": {
+    "min_face_plane_margin": 0.002173,
+    "intersecting_triangles_at_0_001_inset": []
+  }
+}

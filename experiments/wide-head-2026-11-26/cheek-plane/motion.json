@@ -1,0 +1,8 @@
+{
+  "samples": 201,
+  "duration": 6.4,
+  "minimum_head_hand_aabb_gap": 0.1164833435671,
+  "minimum_time": 1.28,
+  "eye_attachment_max_matrix_error": 6.661338147750939e-16,
+  "browser_errors": []
+}

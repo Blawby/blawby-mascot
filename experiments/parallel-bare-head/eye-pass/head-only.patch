@@ -1,0 +1,172 @@
+--- a/threejs/index.html
++++ b/threejs/index.html
+@@ -509,4 +509,125 @@
+ const fitMesh=solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
+ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
++// Leave the cap construction on its original fit envelope. Replace the head
++// in neck space after that construction has consumed its forehead anchor.
++{
++  const chinY=.015;
++  const chinZ=.282;
++  const faceY=.372;
++  const faceZ=.250;
++  const chinWidth=.133, browWidth=.338;
++  const chinRound=.048, browRound=.126;
++  const facePower=2.5;
++  const front=(x,y,width,z,round)=>[x,y,z+round*(1-Math.abs(x/width)**facePower)];
++  const skull = [
++    ...Array.from({length:5},(_,i)=>front(i*browWidth/4,faceY,browWidth,faceZ,browRound)),
++    [.500,.247,.014],
++    [.449,.252,-.106],[.365,.258,-.201],[.294,.269,-.250],
++    [.212,.277,-.280],[.104,.280,-.297],[0,.281,-.301]
++  ];
++  const belt=[...skull,...skull.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])];
++  const [faceCorner,temple]=skull.slice(4,6);
++  const cheek=new THREE.Plane().setFromCoplanarPoints(V(...faceCorner),V(...temple),V(chinWidth,chinY,chinZ));
++  const jawY=.049,jawZ=.112;
++  const jawX=-(cheek.constant+cheek.normal.y*jawY+cheek.normal.z*jawZ)/cheek.normal.x;
++  const lower = [
++    ...Array.from({length:9},(_,i)=>front((i-4)*chinWidth/4,chinY,chinWidth,chinZ,chinRound)),
++    [-jawX,jawY,jawZ],[jawX,jawY,jawZ],
++    [-.169,.036,-.031],[.169,.036,-.031],
++    [-.144,.055,-.187],[.144,.055,-.187],
++    [-.255,.102,-.202],[.255,.102,-.202],
++    [-.210,.147,-.262],[.210,.147,-.262]
++  ];
++  const toHeadPoint=([x,y,z])=>V(x*headWidth,y*headWidth,(z<0?z*.93:z)*headWidth);
++  const crownPoints=[];
++  const crownCurve=new THREE.CatmullRomCurve3(belt.map(point=>V(...point)),true,'catmullrom',.38);
++  const domeProfile=belt.flatMap((point,i)=>{
++    const midpoint=V(...point).lerp(V(...belt[(i+1)%belt.length]),.5)
++      .lerp(crownCurve.getPoint((i+.5)/belt.length),.40);
++    // The forehead stays behind the front plane for the fixed cap seat.
++    midpoint.z=Math.min(midpoint.z,faceZ+browRound);
++    return [point,midpoint.toArray()];
++  });
++  for(let ring=1;ring<10;ring++){
++    const latitude=ring*Math.PI/20;
++    const radius=Math.cos(latitude), rise=Math.sin(latitude);
++    for(const [x,y,z] of domeProfile){
++      const shoulder=THREE.MathUtils.smoothstep(Math.abs(x),.24,.41)
++        *THREE.MathUtils.smoothstep(z,.015,.145);
++      const inset=(.128*shoulder+.019*THREE.MathUtils.smoothstep(Math.abs(x),.32,.46))
++        *Math.sin(2*latitude);
++      crownPoints.push(toHeadPoint([x*(radius-inset),y+(.50-y)*rise,.012+(z-.012)*radius]));
++    }
++  }
++  crownPoints.push(toHeadPoint([0,.50,.012]));
++  const facePoints=[];
++  for(const t of [.24,.54,.78]){
++    const y=THREE.MathUtils.lerp(chinY,faceY,t);
++    const width=THREE.MathUtils.lerp(chinWidth,browWidth,t);
++    const z=THREE.MathUtils.lerp(chinZ,faceZ,t);
++    const round=THREE.MathUtils.lerp(chinRound,browRound,t);
++    for(let i=-3;i<=3;i++)facePoints.push(front(i*width/4,y,width,z,round));
++  }
++  const points=[...belt,...lower,...facePoints].map(toHeadPoint);
++  const geometry=new ConvexGeometry([...points,...crownPoints]);
++  const positions=geometry.getAttribute('position'), normals=geometry.getAttribute('normal');
++  const crownKeys=new Set(crownPoints.map(point=>point.toArray().map(Math.fround).join(',')));
++  const keyAt=i=>V().fromBufferAttribute(positions,i).toArray().join(',');
++  const frontKeys=new Set([...belt.filter(p=>p[1]===faceY),
++    ...lower.slice(0,9),...facePoints].map(toHeadPoint).map(point=>point.toArray().map(Math.fround).join(',')));
++  const crownFaces=[], frontFaces=[], napeFaces=[];
++  const blended=new Map();
++  for(let offset=0;offset<positions.count;offset+=3){
++    const corners=[offset,offset+1,offset+2];
++    const keys=corners.map(keyAt);
++    if(keys.every(key=>frontKeys.has(key))){
++      frontFaces.push(corners);
++      continue;
++    }
++    if(!keys.some(key=>crownKeys.has(key))){
++      const normal=V().fromBufferAttribute(normals,offset);
++      if(normal.z<.40 && normal.y>-.995)napeFaces.push(corners);
++      continue;
++    }
++    crownFaces.push({corners,keys});
++    const [a,b,c]=corners.map(i=>V().fromBufferAttribute(positions,i));
++    const weighted=b.sub(a).cross(c.sub(a));
++    for(const key of keys){
++      if(!blended.has(key))blended.set(key,V());
++      blended.get(key).add(weighted);
++    }
++  }
++  for(const normal of blended.values())normal.normalize();
++  for(const {corners,keys} of crownFaces)for(const [j,key] of keys.entries()){
++    normals.setXYZ(corners[j],...blended.get(key).toArray());
++  }
++  for(const corners of frontFaces)for(const corner of corners){
++    const p=V().fromBufferAttribute(positions,corner).divideScalar(headWidth);
++    const t=(p.y-chinY)/(faceY-chinY);
++    const width=THREE.MathUtils.lerp(chinWidth,browWidth,t);
++    const round=THREE.MathUtils.lerp(chinRound,browRound,t);
++    const lateral=Math.abs(p.x)/width;
++    const dzdx=-facePower*round*Math.sign(p.x)*lateral**(facePower-1)/width;
++    const dzdy=(faceZ-chinZ+(browRound-chinRound)*(1-lateral**facePower)
++      +facePower*round*lateral**facePower*(browWidth-chinWidth)/width)/(faceY-chinY);
++    normals.setXYZ(corner,...V(-dzdx*.31,-dzdy*.78,1).normalize().toArray());
++  }
++  // The cardstock rolls around the nape, with the sharper fold at the cheek.
++  const position=V(), panelNormal=V(), contourNormal=V();
++  for(const corners of napeFaces){
++    panelNormal.fromBufferAttribute(normals,corners[0]);
++    for(const corner of corners){
++      position.fromBufferAttribute(positions,corner).divideScalar(headWidth);
++      contourNormal.set(position.x*1.75,(position.y-.13)*1.05,position.z*2.15).normalize();
++      const turn=1-THREE.MathUtils.smoothstep(position.z,.025,.23);
++      normals.setXYZ(corner,...panelNormal.clone().lerp(contourNormal,turn).normalize().toArray());
++    }
++  }
++  headMesh.geometry.dispose();
++  headMesh.geometry=geometry;
++  headMesh.material=materials[0].clone();
++  headMesh.material.flatShading=false;
++  headMesh.material.onBeforeCompile=materials[0].onBeforeCompile;
++}
+ const headFrames=Object.fromEntries([['none',[headMesh]],['coral',[headMesh,hatMesh]],['fit',[headMesh,fitMesh]]].map(([name,meshes])=>[name,meshes.flatMap(mesh=>{
+   const positions=mesh.geometry.getAttribute('position');
+@@ -517,21 +638,35 @@
+ 
+ // Seat each thin paper eye against its face bevel.
++const eyeMaterial=materials[2].clone();
++eyeMaterial.color.setHex(0x28477e);
++eyeMaterial.onBeforeCompile=materials[2].onBeforeCompile;
+ for(const [index,side] of [[0,-1],[1,1]]){
+-  const x=side*headWidth*.120,y=headBase+headWidth*.115;
++  const x=side*headWidth*.107,y=headBase+headWidth*.117;
+   const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];
+   if(!hit)throw new Error('Eye attachment missed the face');
+   const normal=hit.face.normal.clone().transformDirection(headMesh.matrixWorld);
+-  const radius=headWidth*.030;
++  const radius=headWidth*.029;
+   const geometry=new THREE.LatheGeometry([
+     new THREE.Vector2(0,-.018),new THREE.Vector2(radius*.86,-.018),
+-    new THREE.Vector2(radius,.000),new THREE.Vector2(radius*.93,.009),
+-    new THREE.Vector2(radius*.74,.015),new THREE.Vector2(0,.017)
++    new THREE.Vector2(radius,.000),new THREE.Vector2(radius*.96,.005),
++    new THREE.Vector2(radius*.80,.008),new THREE.Vector2(0,.009)
+   ],24);
+   geometry.rotateX(Math.PI/2);
+-  const eyeNormal=normal.clone().applyAxisAngle(V(0,1,0),side*.08);
+-  geometry.applyQuaternion(Q().setFromUnitVectors(V(0,0,1),eyeNormal));
+-  geometry.translate(...hit.point.addScaledVector(normal,.004).toArray());
++  geometry.applyQuaternion(Q().setFromUnitVectors(V(0,0,1),normal));
++  // Follow the curved cardstock so the far dot disappears behind the face in profile.
++  const eyeVertices=geometry.getAttribute('position');
++  const eyeRay=new THREE.Raycaster(V(0,0,2),V(0,0,-1));
++  const offset=V();
++  for(let i=0;i<eyeVertices.count;i++){
++    offset.fromBufferAttribute(eyeVertices,i);
++    const eyeX=x+offset.x*1.11,eyeY=y+offset.y;
++    eyeRay.ray.origin.set(eyeX,eyeY,2);
++    const paper=eyeRay.intersectObject(headMesh)[0];
++    if(!paper)throw new Error('Eye edge missed the face');
++    eyeVertices.setXYZ(i,eyeX,eyeY,paper.point.z+.0009+.30*offset.dot(normal));
++  }
++  geometry.computeVertexNormals();
+   geometry.applyMatrix4(neck.matrixWorld.clone().invert());
+-  const button=new THREE.Mesh(geometry,materials[2]);
++  const button=new THREE.Mesh(geometry,eyeMaterial);
+   button.name='eye_'+index;
+   button.castShadow=true;

@@ -1,9 +1,12 @@
 # Mascot shape and cap references
 
 The [original turnaround](original-turnaround.png) governs the visible face,
-cheek fold, jaw, and coral cap silhouette. The [reviewed head comparison](reviewed-head-comparison.png)
-documents the neutral rig head used for fitting. Start with that head for both
-hats so they share the same head joint and wave. The [wide, shallow head direction](head-shape-direction.md) compares the visible outline with the reviewed rig and proposes the next fit.
+cheek fold, jaw, and coral cap silhouette. The current [local head and cap pass](../experiments/wide-head-2026-11-26/README.md)
+uses the owner-reviewed [proposed reference sheets](proposed-wide-head-2026-11-26/README.md).
+The [reviewed head comparison](reviewed-head-comparison.png) and
+[wide, shallow head direction](head-shape-direction.md) preserve the older rig
+and the direction that preceded those sheets. Both headwear options still use
+the same head joint and wave.
 
 The [browser comparison](https://blawby.github.io/blawby-mascot/) and
 [current visual sheet](../threejs/renders/rebuilt-art-comparison.jpg) show the

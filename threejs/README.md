@@ -19,14 +19,19 @@ pinned CDN.
 
 ## Current model
 
-The head is one closed, symmetric mesh with a shallow front, full cheeks and
-a short chin. Its two navy buttons follow the same front panel. The separate
-coral cap uses a shorter temple fold and a fitted rim. The shared 20-bone rig
-still plays the same wave with the coral cap, fit-test hat or bare head.
+The current local pass is the [wide head and detachable cap](../experiments/wide-head-2026-11-26/README.md).
+The closed, symmetric convex head has a bald crown, broad cheek planes, a short
+flat chin and two small low navy buttons. Its separate thin coral shell has a
+diagonal brim, pointed temple return and close rear wrap. The ivory body stays
+on the existing 20-bone skeleton; the coat is separate clothing. The same wave
+supports cap removal and replacement without changing the head pose.
 
-[Original artwork comparison](renders/rebuilt-art-comparison.jpg) and
-[orbit views](renders/rebuilt-orbit.jpg) are captured from the current viewer.
-The illustrated near-side still differs in eye visibility and cap contour.
+[Earlier public artwork comparison](renders/rebuilt-art-comparison.jpg) and
+[earlier orbit views](renders/rebuilt-orbit.jpg) preserve the public baseline.
+The new [matched comparison](../experiments/wide-head-2026-11-26/cap-fit/comparison.png)
+and [six-angle inspection](../experiments/wide-head-2026-11-26/cap-fit/inspection.png)
+are captured from the local pass. The [latest likeness pass](../experiments/wide-head-2026-11-26/likeness/README.md)
+captures the revised paper finish and the illustrated side with one eye visible.
 The original turnaround has no underside or opposite three-quarter view.
 
 The earlier [candidate 43 comparison](comparison.html) and

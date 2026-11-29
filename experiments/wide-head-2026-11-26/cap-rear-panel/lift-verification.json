@@ -1,0 +1,99 @@
+{
+  "method": "Swept triangle prisms against convex skull via separating axes",
+  "samples": [
+    {
+      "direction": [
+        0,
+        0.72,
+        0
+      ],
+      "contacts": [
+        43,
+        44,
+        45,
+        127,
+        128,
+        129,
+        176,
+        177,
+        178,
+        179
+      ]
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.075
+      ],
+      "contacts": [
+        43,
+        44,
+        45,
+        127,
+        128,
+        129,
+        176,
+        177,
+        178,
+        179
+      ]
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.1
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.12
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.14
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.16
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.18
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.2
+      ],
+      "contacts": []
+    },
+    {
+      "direction": [
+        0,
+        0.72,
+        0.24
+      ],
+      "contacts": []
+    }
+  ]
+}

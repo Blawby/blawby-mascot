@@ -1,0 +1,10 @@
+{
+  "previous": {
+    "triangles": 74,
+    "distinct_planes": 62
+  },
+  "current": {
+    "triangles": 58,
+    "distinct_planes": 50
+  }
+}

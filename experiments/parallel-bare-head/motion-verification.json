@@ -1,0 +1,15 @@
+{
+  "sampled_poses": 201,
+  "minimum_head_mitten_aabb_gap": 0.12179275603362855,
+  "minimum_time": 1.28,
+  "live_wave_coral_swap": true,
+  "desktop_viewport": [
+    1365,
+    920
+  ],
+  "mobile_viewport": [
+    390,
+    890
+  ],
+  "browser_errors": []
+}

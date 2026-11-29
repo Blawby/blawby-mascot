@@ -1,0 +1,18 @@
+{
+  "swaps": [
+    {
+      "time": 2.1021999999999985,
+      "headwear": "none",
+      "capPresent": false,
+      "headPoseDrift": 0
+    },
+    {
+      "time": 3.8020999999999967,
+      "headwear": "coral",
+      "capPresent": true,
+      "headPoseDrift": 0
+    }
+  ],
+  "finished": true,
+  "errors": []
+}

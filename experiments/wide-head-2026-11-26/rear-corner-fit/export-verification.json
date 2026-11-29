@@ -1,0 +1,19 @@
+{
+  "source_triangles": 232,
+  "loaded_triangles": 232,
+  "bones": 0,
+  "open_or_nonmanifold_edges": 0,
+  "bounds": {
+    "min": [
+      -0.772,
+      0.318839,
+      -0.604894
+    ],
+    "max": [
+      0.752807,
+      1.29543,
+      1.070967
+    ]
+  },
+  "browser_errors": []
+}
