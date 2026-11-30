@@ -19,18 +19,18 @@ pinned CDN.
 
 ## Current model
 
-The current local pass is the [wide head and detachable cap](../experiments/wide-head-2026-11-26/README.md).
-The closed, symmetric convex head has a bald crown, broad cheek planes, a short
-flat chin and two small low navy buttons. Its separate thin coral shell has a
-diagonal brim, pointed temple return and close rear wrap. The ivory body stays
-on the existing 20-bone skeleton; the coat is separate clothing. The same wave
-supports cap removal and replacement without changing the head pose.
+The coral cap is the [landmark cap](../experiments/wide-head-2026-11-26/plane-cap/README.md):
+each hem edge is tangent to the head, so the cap sits snug all the way round, and a
+short wall rises from each hem corner to a roof peaked forward over the near cheek.
+The front edge runs from the brow corner to the brim tip, with a flap hanging beside
+the face. The convex head, 20-bone skeleton, separate coat and wave are unchanged, and
+the cap still comes off and goes back on mid-wave.
 
 [Earlier public artwork comparison](renders/rebuilt-art-comparison.jpg) and
 [earlier orbit views](renders/rebuilt-orbit.jpg) preserve the public baseline.
-The new [matched comparison](../experiments/wide-head-2026-11-26/cap-fit/comparison.png)
-and [six-angle inspection](../experiments/wide-head-2026-11-26/cap-fit/inspection.png)
-are captured from the local pass. The [latest likeness pass](../experiments/wide-head-2026-11-26/likeness/README.md)
+The [current comparison](../experiments/wide-head-2026-11-26/plane-cap/comparison.png)
+and [mid-wave views](../experiments/wide-head-2026-11-26/plane-cap/wave.png) are captured
+from this viewer. The [latest likeness pass](../experiments/wide-head-2026-11-26/likeness/README.md)
 captures the revised paper finish and the illustrated side with one eye visible.
 The original turnaround has no underside or opposite three-quarter view.
 
