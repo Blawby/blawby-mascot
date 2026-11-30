@@ -357,12 +357,17 @@ const cap={
   // Skull-cap hem, [degrees from the front toward the brim side, height]; it
   // stays above the forehead, which the hat brim covers.
   hem:[[0,.60],[45,.52],[90,.42],[135,.33],[180,.30],[-135,.27],[-90,.20],[-55,.42],[-25,.56]],
-  fit:V(1.035,1.03,1.04),
+  // The skull cap's crown stands up from the head, holding the hat as high as the art.
+  fit:V(1.035,1.5,1.04),
   // The sideburn hangs from this stretch of the hem to the tip's height.
   sideburn:{from:26,to:50,height:.27},
   // Hat corners, tip first, going round under the apex.
-  apex:capAt(-.45,1.30,.20),
-  corners:[capAt(.92,.70,.90),capAt(.80,.46,-.42),capAt(-.05,.38,-.68),capAt(-.80,.48,-.20),capAt(-.58,.25,.46)],
+  apex:capAt(-.30,1.45,.18),
+  corners:[capAt(1.05,.88,.78),capAt(.82,.76,-.45),capAt(-.20,.46,-.86),capAt(-.88,.42,-.34),capAt(-.52,.44,.50)],
+  // The front folds once, at this share of the edge from the low corner to the tip.
+  frontFold:{along:.6,drop:V(0,.0,.05)},
+  // Short walls rise straight from these rim corners (by index) to these heights.
+  walls:[[3,.80],[4,.62]],
   clearance:.015
 };
 const headPositions=headMesh.geometry.getAttribute('position');
@@ -405,8 +410,18 @@ if(burnHit)burnTip.copy(burnHit.point.addScaledVector(burnRay,.03));
 skull.push(burnFront,burnBack,burnTip);
 // The hat is an open pyramid. It drops straight down until it rests on the
 // skull cap, so it seats on the head however its corners are placed.
-const hatFaces=cap.corners.map((c,i)=>[cap.apex,c,cap.corners[(i+1)%cap.corners.length]]);
-
+const lowCorner=cap.corners.at(-1),brimTip=cap.corners[0];
+const hatRim=[...cap.corners,lowCorner.clone().lerp(brimTip,cap.frontFold.along).add(cap.frontFold.drop)];
+const wallTops=cap.walls.map(([i,height])=>cap.corners[i].clone().setY(headBase+height));
+const hatHull=new ConvexGeometry([cap.apex,...hatRim,...wallTops]);
+const hullPositions=hatHull.getAttribute('position'),onRim=p=>hatRim.some(q=>q.distanceToSquared(p)<1e-10);
+const hatFaces=[];
+for(let i=0;i<hullPositions.count;i+=3){
+  const face=[0,1,2].map(k=>V().fromBufferAttribute(hullPositions,i+k));
+  // Faces spanned only by the hatRim close the hat's opening; the rest is paper.
+  if(!face.every(onRim))hatFaces.push(face);
+}
+for(const [i,p] of hatRim.entries())if(!hatFaces.some(f=>f.some(q=>q.distanceToSquared(p)<1e-10)))throw new Error('Hat hatRim corner '+i+' falls inside the hat.');
 let seat=Infinity;
 for(const p of skull)for(const [a,b,c] of hatFaces){
   const hit=new THREE.Ray(p.clone().setY(headBase+5),V(0,-1,0)).intersectTriangle(a,b,c,false,V());
