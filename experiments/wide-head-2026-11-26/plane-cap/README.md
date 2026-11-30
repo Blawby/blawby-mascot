@@ -12,7 +12,7 @@ The coral cap is a folded paper tea hat, as the [cap-only references](../../../r
   point. There is no separate brim.
 - **Tab.** A triangle folds down from the band beside the far temple and lies against the head.
 
-The waving hand stays at least 0.2 units from the cap through the whole wave.
+The waving hand stays at least 0.14 units from the hat through the whole wave.
 
 - [Comparison](comparison.png): the viewer's art-matched cameras (artwork, model, artwork at half
   opacity over the model), then the opposite quarter, front, profile and underside
