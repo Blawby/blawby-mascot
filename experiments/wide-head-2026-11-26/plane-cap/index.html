@@ -348,93 +348,104 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   headMesh.material.flatShading=false;
   headMesh.material.onBeforeCompile=materials[0].onBeforeCompile;
 }
-// The coral headwear is two paper pieces, read from the artwork: a snug skull
-// cap (the darker coral over the near cheek, round the back and in the pointed
-// sideburn under the brim) and a low, tilted pyramid hat on top (the lighter
-// coral) whose lowest corner rests at the near brow and whose point is the brim.
+// The coral cap is built the way a paper cap is worn. Its headband is a closed
+// ring of flat panels resting on the head at or above its widest belt, so the
+// cap slides on from above and sits there. The crown rises from the band and
+// is the smallest folded shell of this pattern that clears the head. The visor
+// is attached along the front of the band and points ahead; the flap folds down
+// from the band beside the far temple.
 const capAt=(x,y,z)=>V(x,headBase+y,z);
 const cap={
-  // Skull-cap hem, [degrees from the front toward the brim side, height]; it
-  // stays above the forehead, which the hat brim covers.
-  hem:[[0,.60],[45,.52],[90,.42],[135,.33],[180,.30],[-135,.27],[-90,.20],[-55,.42],[-25,.56]],
-  // The skull cap's crown stands up from the head, holding the hat as high as the art.
-  fit:V(1.035,1.5,1.04),
-  // The sideburn hangs from this stretch of the hem to the tip's height.
-  sideburn:{from:26,to:50,height:.27},
-  // Hat corners, tip first, going round under the apex.
-  apex:capAt(-.30,1.45,.18),
-  corners:[capAt(1.05,.88,.78),capAt(.82,.76,-.45),capAt(-.20,.46,-.86),capAt(-.88,.42,-.34),capAt(-.52,.44,.50)],
-  // The front folds once, at this share of the edge from the low corner to the tip.
-  frontFold:{along:.6,drop:V(0,.0,.05)},
-  // Short walls rise straight from these rim corners (by index) to these heights.
-  walls:[[3,.80],[4,.62]],
-  clearance:.015
+  // Headband height by direction from the front toward the visor side: higher
+  // over the brow, lower behind, cocked a little down on the near side.
+  band:{mean:.41,front:.07,visorSide:.03},
+  panels:6,
+  // The crown's shoulder ring stands this far above the band; the apex is the peak.
+  shoulderRise:.20,
+  apex:capAt(-.06,1.22,.02),
+  // Room the crown leaves over the snuggest fit, like a paper hat's give.
+  room:.06,
+  clearance:.012,
+  // The visor is turned up: its point rises above the band toward the crown.
+  visor:{from:-50,to:85,tip:{degrees:38,reach:.45,rise:.24}},
+  flap:{from:58,to:92,length:.20}
 };
 const headPositions=headMesh.geometry.getAttribute('position');
 const headWorld=Array.from({length:headPositions.count},(_,i)=>headMesh.localToWorld(V().fromBufferAttribute(headPositions,i)));
-const headCenter=new THREE.Box3().setFromPoints(headWorld).getCenter(V());
-const degreesOf=p=>THREE.MathUtils.radToDeg(Math.atan2(p.x,p.z));
-const hemAt=p=>{
-  const a=degreesOf(p),rows=[...cap.hem].sort((m,n)=>m[0]-n[0]),k=rows.length;
-  for(let i=0;i<k;i++){
-    const [a0,h0]=rows[i],[a1raw,h1]=rows[(i+1)%k],a1=i===k-1?a1raw+360:a1raw,t=((a<a0?a+360:a)-a0)/(a1-a0);
-    if(t>=0&&t<=1)return headBase+h0+(h1-h0)*t;
-  }
-  throw new Error('The skull-cap hem must go all the way round.');
+const headAxis=new THREE.Box3().setFromPoints(headWorld).getCenter(V()).setY(0);
+const dirAt=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return V(Math.sin(a),0,Math.cos(a));};
+const degreesOf=p=>THREE.MathUtils.radToDeg(Math.atan2(p.x-headAxis.x,p.z-headAxis.z));
+const bandHeight=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return headBase+cap.band.mean+cap.band.front*Math.cos(a)+cap.band.visorSide*Math.sin(a);};
+// The head's surface, sampled densely by horizontal rays toward its axis.
+const surface=[];
+for(let degrees=0;degrees<360;degrees+=3)for(let y=headBase;y<=headBase+.72;y+=.01){
+  const dir=dirAt(degrees),hit=new THREE.Raycaster(headAxis.clone().addScaledVector(dir,3).setY(y),dir.clone().negate()).intersectObject(headMesh)[0];
+  if(hit)surface.push(hit.point);
+}
+// A ring of flat panels: each panel is a line tangent to every part of the head
+// at or above its lower end, eased by the paper's clearance; corners are where
+// neighbouring panels meet, at the ring's height there.
+const ring=(start,heightAt,ease)=>{
+  const step=360/cap.panels,lines=Array.from({length:cap.panels},(_,i)=>{
+    const from=start+i*step,to=from+step,d=dirAt(from+step/2),floor=Math.min(heightAt(from),heightAt(to))-.005;
+    return {d,h:Math.max(...surface.filter(p=>p.y>=floor).map(p=>p.clone().sub(headAxis).dot(d)))+ease};
+  });
+  return lines.map((e,i)=>{
+    const f=lines[(i+1)%lines.length],det=e.d.x*f.d.z-e.d.z*f.d.x;
+    const p=headAxis.clone().add(V((e.h*f.d.z-f.h*e.d.z)/det,0,(e.d.x*f.h-f.d.x*e.h)/det));
+    return p.setY(heightAt(degreesOf(p)));
+  });
 };
-// The skull cap is the head grown slightly about its centre, cut at the hem.
-const fitted=p=>p.clone().sub(headCenter).multiply(cap.fit).add(headCenter);
-const skull=[];
-for(let i=0;i<headWorld.length;i+=3){
-  const tri=headWorld.slice(i,i+3).map(fitted),kept=[];
-  for(let k=0;k<3;k++){
-    const a=tri[k],b=tri[(k+1)%3],sa=a.y-hemAt(a),sb=b.y-hemAt(b);
-    if(sa>=0)kept.push(a);
-    if(sa*sb<0)kept.push(a.clone().lerp(b,sa/(sa-sb)));
+const band=ring(0,bandHeight,cap.clearance);
+// The band's own height where a direction crosses its straight panels.
+const bandAt=degrees=>{
+  const dir=dirAt(degrees);
+  for(let i=0;i<band.length;i++){
+    const a=band[i].clone().sub(headAxis),b=band[(i+1)%band.length].clone().sub(headAxis);
+    const denom=dir.x*(b.z-a.z)-dir.z*(b.x-a.x);if(Math.abs(denom)<1e-12)continue;
+    const t=(dir.z*a.x-dir.x*a.z)/denom;
+    if(t>=0&&t<=1&&a.clone().lerp(b,t).dot(dir)>0)return band[i].clone().lerp(band[(i+1)%band.length],t);
   }
-  for(let k=1;k<kept.length-1;k++)skull.push(kept[0],kept[k],kept[k+1]);
-}
-// The sideburn is a point of the skull cap that hangs beside the far temple.
-const sideburnRoot=degrees=>{
-  const a=THREE.MathUtils.degToRad(degrees),dir=V(Math.sin(a),0,Math.cos(a));
-  const probe=headCenter.clone().addScaledVector(dir,3);probe.y=headBase+.5;
-  const hit=new THREE.Raycaster(probe,dir.clone().negate()).intersectObject(headMesh)[0];
-  if(!hit)throw new Error('The sideburn misses the head.');
-  const p=fitted(hit.point);p.y=hemAt(p);return p;
+  throw new Error('The headband must go all the way round.');
 };
-const [burnFront,burnBack]=[cap.sideburn.from,cap.sideburn.to].map(sideburnRoot);
-const burnTip=burnFront.clone().lerp(burnBack,.5);burnTip.y=headBase+cap.sideburn.height;
-const burnRay=V(burnTip.x-headCenter.x,0,burnTip.z-headCenter.z).normalize();
-const burnHit=new THREE.Raycaster(burnTip.clone().addScaledVector(burnRay,2),burnRay.clone().negate()).intersectObject(headMesh)[0];
-if(burnHit)burnTip.copy(burnHit.point.addScaledVector(burnRay,.03));
-skull.push(burnFront,burnBack,burnTip);
-// The hat is an open pyramid. It drops straight down until it rests on the
-// skull cap, so it seats on the head however its corners are placed.
-const lowCorner=cap.corners.at(-1),brimTip=cap.corners[0];
-const hatRim=[...cap.corners,lowCorner.clone().lerp(brimTip,cap.frontFold.along).add(cap.frontFold.drop)];
-const wallTops=cap.walls.map(([i,height])=>cap.corners[i].clone().setY(headBase+height));
-const hatHull=new ConvexGeometry([cap.apex,...hatRim,...wallTops]);
-const hullPositions=hatHull.getAttribute('position'),onRim=p=>hatRim.some(q=>q.distanceToSquared(p)<1e-10);
-const hatFaces=[];
-for(let i=0;i<hullPositions.count;i+=3){
-  const face=[0,1,2].map(k=>V().fromBufferAttribute(hullPositions,i+k));
-  // Faces spanned only by the hatRim close the hat's opening; the rest is paper.
-  if(!face.every(onRim))hatFaces.push(face);
-}
-for(const [i,p] of hatRim.entries())if(!hatFaces.some(f=>f.some(q=>q.distanceToSquared(p)<1e-10)))throw new Error('Hat hatRim corner '+i+' falls inside the hat.');
-let seat=Infinity;
-for(const p of skull)for(const [a,b,c] of hatFaces){
-  const hit=new THREE.Ray(p.clone().setY(headBase+5),V(0,-1,0)).intersectTriangle(a,b,c,false,V());
-  if(hit)seat=Math.min(seat,hit.y-p.y-cap.clearance);
-}
-if(!Number.isFinite(seat))throw new Error('The hat must sit over the skull cap.');
-const hat=hatFaces.flat().map(p=>p.clone().setY(p.y-seat));
+const above=p=>p.y>bandAt(degreesOf(p)).y+.002;
+const crownWith=ease=>{
+  const shoulder=ring(180/cap.panels,degrees=>bandHeight(degrees)+cap.shoulderRise,ease);
+  const hull=new ConvexGeometry([...band,...shoulder,cap.apex]),pos=hull.getAttribute('position'),faces=[];
+  const onBand=p=>band.some(q=>q.distanceToSquared(p)<1e-10);
+  for(let i=0;i<pos.count;i+=3){
+    const face=[0,1,2].map(k=>V().fromBufferAttribute(pos,i+k));
+    // Faces spanned only by the band close the cap's opening; the rest is paper.
+    if(!face.every(onBand))faces.push(face);
+  }
+  const outside=surface.filter(above).find(p=>!faces.every(([a,b,c])=>V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize().dot(p.clone().sub(a))<-1e-4));
+  return {faces,clears:!outside,outside};
+};
+// The crown is the snuggest shoulder ring that clears the head, plus its room.
+let low=0,high=.6;
+const widest=crownWith(high);
+if(!widest.clears)throw new Error('No crown clears the head at '+[widest.outside.x,widest.outside.y-headBase,widest.outside.z].map(v=>v.toFixed(2))+'.');
+for(let i=0;i<14;i++){const mid=(low+high)/2;if(crownWith(mid).clears)high=mid;else low=mid;}
+const crown=crownWith(high+cap.room).faces;
+// The visor is stiff paper attached along the band's front panels, folded to one point.
+const arc=degrees=>((degrees-cap.visor.from+360)%360);
+const visorSpan=arc(cap.visor.to);
+const visorBand=[bandAt(cap.visor.from),...band.filter(p=>arc(degreesOf(p))>0&&arc(degreesOf(p))<visorSpan).sort((a,b)=>arc(degreesOf(a))-arc(degreesOf(b))),bandAt(cap.visor.to)];
+const tipDir=dirAt(cap.visor.tip.degrees),tipBase=Math.max(...visorBand.map(p=>p.clone().sub(headAxis).dot(tipDir)));
+const visorTip=headAxis.clone().addScaledVector(tipDir,tipBase+cap.visor.tip.reach).setY(bandHeight(cap.visor.tip.degrees)+cap.visor.tip.rise);
+const visor=visorBand.slice(1).flatMap((p,i)=>[visorBand[i],p,visorTip]);
+// The flap folds down from the band beside the far temple and lies against the head.
+const flapRoot=[cap.flap.from,cap.flap.to].map(bandAt);
+const flapMid=(cap.flap.from+cap.flap.to)/2,flapDir=dirAt(flapMid),flapY=bandHeight(flapMid)-cap.flap.length;
+const flapReach=Math.max(...surface.filter(p=>p.y>=flapY-.01&&p.y<=bandHeight(flapMid)&&Math.abs(((degreesOf(p)-flapMid+540)%360)-180)<=(cap.flap.to-cap.flap.from)/2).map(p=>p.clone().sub(headAxis).dot(flapDir)));
+const flap=[...flapRoot,headAxis.clone().addScaledVector(flapDir,flapReach+cap.clearance*2).setY(flapY)];
+const hat=[...crown.flat(),...visor];
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
-const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...skull]);
-capGeometry.addGroup(0,hat.length,0);capGeometry.addGroup(hat.length,skull.length,1);
+const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...flap]);
+capGeometry.addGroup(0,hat.length,0);capGeometry.addGroup(hat.length,flap.length,1);
 capGeometry.computeVertexNormals();capGeometry.applyMatrix4(hatPivot.matrixWorld.clone().invert());
-const skullPaper=materials[1].clone();skullPaper.color.multiplyScalar(.84);skullPaper.onBeforeCompile=materials[1].onBeforeCompile;
-const hatMesh=new THREE.Mesh(capGeometry,[materials[1],skullPaper]);hatMesh.name='hat';hatMesh.castShadow=hatMesh.receiveShadow=true;hatPivot.add(hatMesh);
+const flapPaper=materials[1].clone();flapPaper.color.multiplyScalar(.86);flapPaper.onBeforeCompile=materials[1].onBeforeCompile;
+const hatMesh=new THREE.Mesh(capGeometry,[materials[1],flapPaper]);hatMesh.name='hat';hatMesh.castShadow=hatMesh.receiveShadow=true;hatPivot.add(hatMesh);
 const hatTop=Math.max(...hat.map(p=>p.y));
 const headFrames=Object.fromEntries([['none',[headMesh]],['coral',[headMesh,hatMesh]],['fit',[headMesh,fitMesh]]].map(([name,meshes])=>[name,meshes.flatMap(mesh=>{
   const positions=mesh.geometry.getAttribute('position');

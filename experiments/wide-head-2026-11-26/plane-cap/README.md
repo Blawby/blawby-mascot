@@ -1,14 +1,19 @@
-# Skull cap and paper hat
+# Paper cap
 
-The coral headwear is two paper pieces, as the artwork draws it. A snug skull cap, in the
-darker coral, is the head grown slightly and cut at a hem that drops over the near cheek,
-wraps the back and ends in a pointed sideburn beside the far temple. A low hat, in the lighter coral, sits on top: a roof from an apex
-over the near side, short straight walls on the near side and back, its lowest corner at
-the near brow and its far corner as the brim point. The skull cap's crown stands up from
-the head and the hat drops straight down until it rests on it, so it seats by construction.
+The coral cap is built the way a paper cap is worn:
 
-- [Pose-matched comparison](comparison.png): the viewer's art-matched cameras with the character in the
-  artwork's pose, the artwork, and the artwork at half opacity over the model
-- [Head-only views, including the opposite quarter and front](angles.png)
-- [Full character mid-wave from the artwork angle and behind](wave.png)
+- **Headband.** A ring of six flat panels rests on the head, higher over the brow and lower
+  behind, never below the head's widest belt, so the cap slides on from above and sits there.
+  Each panel is tangent to the head with a paper's clearance.
+- **Crown.** A folded shell rises from the band to a peak: a second ring of panels, turned
+  half a panel, then the apex. It is the snuggest shell of that pattern that clears the head,
+  plus a little room. The viewer refuses to load if any of the head shows through.
+- **Brim.** Stiff paper attached along the front of the band, turned up to a point.
+- **Flap.** A triangle folded down from the band beside the far temple, lying against the head.
+
+The waving hand stays at least 0.2 units from the cap through the whole wave.
+
+- [Comparison](comparison.png): the viewer's art-matched cameras (artwork, model, artwork at half
+  opacity over the model), then the opposite quarter, front, profile and underside
+- [Full character mid-wave](wave.png)
 - [Interactive viewer](index.html)
