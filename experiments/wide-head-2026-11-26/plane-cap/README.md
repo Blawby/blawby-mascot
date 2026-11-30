@@ -1,11 +1,11 @@
-# Landmark cap
+# Skull cap and paper hat
 
-The cap is rebuilt from a few landmarks instead of per-vertex corrections. Each hem edge
-is a line tangent to the head, eased just off it, so the hem hugs the head all the way
-round; walls rise a short way from the hem corners and the roof falls from a peak
-forward over the near cheek. The front edge runs straight from the face's brow corner to
-the brim tip, folds once toward the flap, and the flap hangs straight down from the front
-brim edge beside the face. The viewer refuses to load if the head shows through the paper.
+The coral headwear is two paper pieces, as the artwork draws it. A snug skull cap, in the
+darker coral, is the head grown slightly and cut at a hem that drops over the near cheek,
+wraps the back and ends in a pointed sideburn beside the far temple. A low pyramid hat, in
+the lighter coral, sits on top with its apex over the near side, its lowest corner at the
+near brow and its far corner as the brim point. The hat is dropped straight down until it
+rests on the skull cap, so it seats on the head by construction.
 
 - [Artwork beside the cap at the artwork angles, then the opposite quarter and front](comparison.png)
 - [Full character mid-wave from the artwork angle and behind](wave.png)

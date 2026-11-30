@@ -19,12 +19,10 @@ pinned CDN.
 
 ## Current model
 
-The coral cap is the [landmark cap](../experiments/wide-head-2026-11-26/plane-cap/README.md):
-each hem edge is tangent to the head, so the cap sits snug all the way round, and a
-short wall rises from each hem corner to a roof peaked forward over the near cheek.
-The front edge runs from the brow corner to the brim tip, with a flap hanging beside
-the face. The convex head, 20-bone skeleton, separate coat and wave are unchanged, and
-the cap still comes off and goes back on mid-wave.
+The coral headwear is the [skull cap and paper hat](../experiments/wide-head-2026-11-26/plane-cap/README.md):
+a snug skull cap with a sideburn under the brim, and a tilted pyramid hat that rests on it
+with its point as the brim. The convex head, 20-bone skeleton, separate coat and wave are
+unchanged, and the headwear still comes off and goes back on mid-wave.
 
 [Earlier public artwork comparison](renders/rebuilt-art-comparison.jpg) and
 [earlier orbit views](renders/rebuilt-orbit.jpg) preserve the public baseline.
