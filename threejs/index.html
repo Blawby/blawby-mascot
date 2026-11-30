@@ -348,26 +348,26 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   headMesh.material.flatShading=false;
   headMesh.material.onBeforeCompile=materials[0].onBeforeCompile;
 }
-// The coral cap is built the way a paper cap is worn. Its headband is a closed
-// ring of flat panels resting on the head at or above its widest belt, so the
-// cap slides on from above and sits there. The crown rises from the band and
-// is the smallest folded shell of this pattern that clears the head. The visor
-// is attached along the front of the band and points ahead; the flap folds down
-// from the band beside the far temple.
+// The coral cap is a folded paper tea hat, as the cap-only references draw it.
+// Its headband is a closed ring of flat panels resting on the head at or above
+// its widest belt, so the hat slides on from above and sits there. A short wall
+// rises from the band and broad roof panels run down from an off-centre peak;
+// on the brim side the roof's slope carries on past the head and comes down to
+// a point. A tab folds down from the band beside the far temple.
 const capAt=(x,y,z)=>V(x,headBase+y,z);
 const cap={
-  // Headband height by direction from the front toward the visor side: higher
+  // Headband height by direction from the front toward the point's side: higher
   // over the brow, lower behind, cocked a little down on the near side.
-  band:{mean:.41,front:.07,visorSide:.03},
-  panels:6,
-  // The crown's shoulder ring stands this far above the band; the apex is the peak.
-  shoulderRise:.20,
-  apex:capAt(-.06,1.22,.02),
-  // Room the crown leaves over the snuggest fit, like a paper hat's give.
-  room:.06,
+  band:{mean:.45,front:.10,pointSide:.03},
+  panels:7,
+  // The wall's top ring stands this far above the band, turned half a panel.
+  wallRise:.16,
+  peak:capAt(-.08,1.08,-.14),
+  // Room the wall leaves over the snuggest fit, like a paper hat's give.
+  room:.05,
+  // The point: the cone's slope carried past the band in this direction, coming down.
+  point:{degrees:40,reach:.45,drop:.10},
   clearance:.012,
-  // The visor is turned up: its point rises above the band toward the crown.
-  visor:{from:-50,to:85,tip:{degrees:38,reach:.45,rise:.24}},
   flap:{from:58,to:92,length:.20}
 };
 const headPositions=headMesh.geometry.getAttribute('position');
@@ -375,7 +375,7 @@ const headWorld=Array.from({length:headPositions.count},(_,i)=>headMesh.localToW
 const headAxis=new THREE.Box3().setFromPoints(headWorld).getCenter(V()).setY(0);
 const dirAt=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return V(Math.sin(a),0,Math.cos(a));};
 const degreesOf=p=>THREE.MathUtils.radToDeg(Math.atan2(p.x-headAxis.x,p.z-headAxis.z));
-const bandHeight=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return headBase+cap.band.mean+cap.band.front*Math.cos(a)+cap.band.visorSide*Math.sin(a);};
+const bandHeight=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return headBase+cap.band.mean+cap.band.front*Math.cos(a)+cap.band.pointSide*Math.sin(a);};
 // The head's surface, sampled densely by horizontal rays toward its axis.
 const surface=[];
 for(let degrees=0;degrees<360;degrees+=3)for(let y=headBase;y<=headBase+.72;y+=.01){
@@ -409,37 +409,33 @@ const bandAt=degrees=>{
   throw new Error('The headband must go all the way round.');
 };
 const above=p=>p.y>bandAt(degreesOf(p)).y+.002;
-const crownWith=ease=>{
-  const shoulder=ring(180/cap.panels,degrees=>bandHeight(degrees)+cap.shoulderRise,ease);
-  const hull=new ConvexGeometry([...band,...shoulder,cap.apex]),pos=hull.getAttribute('position'),faces=[];
-  const onBand=p=>band.some(q=>q.distanceToSquared(p)<1e-10);
+const point=bandAt(cap.point.degrees).addScaledVector(dirAt(cap.point.degrees),cap.point.reach);
+point.y-=cap.point.drop;
+const hatWith=ease=>{
+  const wall=ring(180/cap.panels,degrees=>bandHeight(degrees)+cap.wallRise,ease);
+  const opening=[...band,point],hull=new ConvexGeometry([...opening,...wall,cap.peak]),pos=hull.getAttribute('position'),faces=[];
+  const onOpening=p=>opening.some(q=>q.distanceToSquared(p)<1e-10);
   for(let i=0;i<pos.count;i+=3){
     const face=[0,1,2].map(k=>V().fromBufferAttribute(pos,i+k));
-    // Faces spanned only by the band close the cap's opening; the rest is paper.
-    if(!face.every(onBand))faces.push(face);
+    // Faces spanned only by the band and the point are the open underside; the rest is paper.
+    if(!face.every(onOpening))faces.push(face);
   }
-  const outside=surface.filter(above).find(p=>!faces.every(([a,b,c])=>V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize().dot(p.clone().sub(a))<-1e-4));
+  const crossed=(p,[a,b,c])=>V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize().dot(p.clone().sub(a))>=-1e-4;
+  const outside=surface.filter(above).find(p=>faces.some(f=>crossed(p,f)));
   return {faces,clears:!outside,outside};
 };
-// The crown is the snuggest shoulder ring that clears the head, plus its room.
+// The wall is the snuggest that clears the head under this peak, plus the hat's room.
 let low=0,high=.6;
-const widest=crownWith(high);
-if(!widest.clears)throw new Error('No crown clears the head at '+[widest.outside.x,widest.outside.y-headBase,widest.outside.z].map(v=>v.toFixed(2))+'.');
-for(let i=0;i<14;i++){const mid=(low+high)/2;if(crownWith(mid).clears)high=mid;else low=mid;}
-const crown=crownWith(high+cap.room).faces;
-// The visor is stiff paper attached along the band's front panels, folded to one point.
-const arc=degrees=>((degrees-cap.visor.from+360)%360);
-const visorSpan=arc(cap.visor.to);
-const visorBand=[bandAt(cap.visor.from),...band.filter(p=>arc(degreesOf(p))>0&&arc(degreesOf(p))<visorSpan).sort((a,b)=>arc(degreesOf(a))-arc(degreesOf(b))),bandAt(cap.visor.to)];
-const tipDir=dirAt(cap.visor.tip.degrees),tipBase=Math.max(...visorBand.map(p=>p.clone().sub(headAxis).dot(tipDir)));
-const visorTip=headAxis.clone().addScaledVector(tipDir,tipBase+cap.visor.tip.reach).setY(bandHeight(cap.visor.tip.degrees)+cap.visor.tip.rise);
-const visor=visorBand.slice(1).flatMap((p,i)=>[visorBand[i],p,visorTip]);
+const roomiest=hatWith(high);
+if(!roomiest.clears)throw new Error('The peak is too low to clear the head at '+[roomiest.outside.x,roomiest.outside.y-headBase,roomiest.outside.z].map(v=>v.toFixed(2)));
+for(let i=0;i<14;i++){const mid=(low+high)/2;if(hatWith(mid).clears)high=mid;else low=mid;}
+const crown=hatWith(high+cap.room).faces;
 // The flap folds down from the band beside the far temple and lies against the head.
 const flapRoot=[cap.flap.from,cap.flap.to].map(bandAt);
 const flapMid=(cap.flap.from+cap.flap.to)/2,flapDir=dirAt(flapMid),flapY=bandHeight(flapMid)-cap.flap.length;
 const flapReach=Math.max(...surface.filter(p=>p.y>=flapY-.01&&p.y<=bandHeight(flapMid)&&Math.abs(((degreesOf(p)-flapMid+540)%360)-180)<=(cap.flap.to-cap.flap.from)/2).map(p=>p.clone().sub(headAxis).dot(flapDir)));
 const flap=[...flapRoot,headAxis.clone().addScaledVector(flapDir,flapReach+cap.clearance*2).setY(flapY)];
-const hat=[...crown.flat(),...visor];
+const hat=crown.flat();
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...flap]);
 capGeometry.addGroup(0,hat.length,0);capGeometry.addGroup(hat.length,flap.length,1);

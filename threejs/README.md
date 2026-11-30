@@ -20,8 +20,8 @@ pinned CDN.
 ## Current model
 
 The coral cap is the [paper cap](../experiments/wide-head-2026-11-26/plane-cap/README.md):
-a headband of flat panels resting on the head, a folded crown peaked above the skull, a
-turned-up brim and a flap beside the far temple. The convex head, 20-bone skeleton, separate
+a folded paper tea hat whose band rests on the head, whose roof slopes down from a low
+peak and carries past the head to a point, with a tab beside the far temple. The convex head, 20-bone skeleton, separate
 coat and wave are unchanged, and the cap still comes off and goes back on mid-wave.
 
 [Earlier public artwork comparison](renders/rebuilt-art-comparison.jpg) and
