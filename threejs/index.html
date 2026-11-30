@@ -218,8 +218,8 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   const skull = [
     [0,faceY,faceZ+fold],[browWidth,faceY,faceZ],
     [.500,.247,.014],
-    [.449,.252,-.106],[.365,.258,-.201],[.294,.269,-.250],
-    [.212,.277,-.280],[.104,.280,-.297],[0,.281,-.301]
+    [.420,.252,-.100],[.335,.258,-.165],[.262,.269,-.215],
+    [.180,.277,-.248],[.090,.280,-.260],[0,.281,-.262]
   ];
   const belt=[...skull,...skull.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])];
   const lower = [
@@ -279,14 +279,14 @@ const cap={
   // Headband height by direction from the front toward the point's side: higher
   // over the brow, lower behind, cocked a little down on the near side.
   band:{mean:.30,front:.18,pointSide:.03},
-  panels:7,
-  // The wall's top ring stands this far above the band, turned half a panel.
+  panels:9,
+  // The wall rises straight from the band to a level top ring this high.
   wallTop:.68,
   peak:capAt(0,1.06,-.02),
   // Room the wall leaves over the snuggest fit, like a paper hat's give.
   room:.03,
   // The point: the cone's slope carried past the band in this direction, coming down.
-  point:{degrees:40,reach:.52,drop:-.20},
+  point:{degrees:30,reach:.56,drop:-.28},
   clearance:.012,
   flap:{from:58,to:92,length:.20}
 };
@@ -332,7 +332,7 @@ const above=p=>p.y>bandAt(degreesOf(p)).y+.002;
 const point=bandAt(cap.point.degrees).addScaledVector(dirAt(cap.point.degrees),cap.point.reach);
 point.y-=cap.point.drop;
 const hatWith=ease=>{
-  const wall=ring(180/cap.panels,()=>headBase+cap.wallTop,ease,bandHeight);
+  const wall=ring(0,()=>headBase+cap.wallTop,ease,bandHeight);
   const opening=[...band,point],hull=new ConvexGeometry([...opening,...wall,cap.peak]),pos=hull.getAttribute('position'),faces=[];
   const onOpening=p=>opening.some(q=>q.distanceToSquared(p)<1e-10);
   for(let i=0;i<pos.count;i+=3){
