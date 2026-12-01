@@ -217,9 +217,9 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   const chinWidth=.133, browWidth=.338, fold=.11;
   const skull = [
     [0,faceY,faceZ+fold],[browWidth,faceY,faceZ],
-    [.500,.247,.014],
-    [.420,.252,-.100],[.335,.258,-.165],[.262,.269,-.215],
-    [.180,.277,-.248],[.090,.280,-.260],[0,.281,-.262]
+    [.500,.180,.014],
+    [.420,.165,-.100],[.335,.155,-.165],[.262,.148,-.215],
+    [.180,.142,-.248],[.090,.140,-.260],[0,.140,-.262]
   ];
   const belt=[...skull,...skull.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])];
   const lower = [
@@ -239,8 +239,8 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
     return [point,midpoint.toArray()];
   });
   for(let ring=1;ring<10;ring++){
-    const latitude=ring*Math.PI/20;
-    const radius=Math.cos(latitude), rise=Math.sin(latitude);
+    // The crown narrows straight up from the belt, a cone like the hat over it.
+    const rise=ring/10, radius=1-rise;
     for(const [x,y,z] of domeProfile){
       crownPoints.push(toHeadPoint([x*radius,y+(.50-y)*rise,.012+(z-.012)*radius]));
     }
@@ -280,8 +280,10 @@ const cap={
   // over the brow, lower behind, cocked a little down on the near side.
   band:{mean:.30,front:.18,pointSide:.03},
   panels:9,
-  // The wall rises straight from the band to a level top ring this high.
+  // The wall's level top ring stands this high.
   wallTop:.68,
+  // How far the wall leans in for each unit it rises above the head's widest point.
+  wallLean:.22,
   peak:capAt(0,1.06,-.02),
   // Room the wall leaves over the snuggest fit, like a paper hat's give.
   room:.03,
@@ -302,21 +304,44 @@ for(let degrees=0;degrees<360;degrees+=3)for(let y=headBase;y<=headBase+.72;y+=.
   const dir=dirAt(degrees),hit=new THREE.Raycaster(headAxis.clone().addScaledVector(dir,3).setY(y),dir.clone().negate()).intersectObject(headMesh)[0];
   if(hit)surface.push(hit.point);
 }
-// A ring of flat panels: each panel is a line tangent to every part of the head
-// at or above its floor (its own height, or the band's for the wall), eased by the paper's clearance; corners are where
-// neighbouring panels meet, at the ring's height there.
-const ring=(start,heightAt,ease,floorAt=heightAt)=>{
-  const step=360/cap.panels,lines=Array.from({length:cap.panels},(_,i)=>{
-    const from=start+i*step,to=from+step,d=dirAt(from+step/2),floor=Math.min(floorAt(from),floorAt(to))-.005;
+// Where two neighbouring panels, offset h along their directions d, meet in plan.
+const meet=(e,eh,f,fh)=>{
+  const det=e.d.x*f.d.z-e.d.z*f.d.x;
+  return headAxis.clone().add(V((eh*f.d.z-fh*e.d.z)/det,0,(e.d.x*fh-f.d.x*eh)/det));
+};
+// The band is a ring of flat panels, with corners off the brow and straight behind,
+// each tangent to every part of the head at or above its own height, eased by the
+// paper's clearance.
+const panelAt=(i,floorAt)=>{
+  const step=360/cap.panels,from=(i+.5)*step,to=from+step;
+  return {d:dirAt(from+step/2),floor:Math.min(floorAt(from),floorAt(to))-.005,ceiling:Math.max(floorAt(from),floorAt(to))};
+};
+const ring=(heightAt,ease)=>{
+  const lines=Array.from({length:cap.panels},(_,i)=>{
+    const {d,floor}=panelAt(i,heightAt);
     return {d,h:Math.max(...surface.filter(p=>p.y>=floor).map(p=>p.clone().sub(headAxis).dot(d)))+ease};
   });
-  return lines.map((e,i)=>{
-    const f=lines[(i+1)%lines.length],det=e.d.x*f.d.z-e.d.z*f.d.x;
-    const p=headAxis.clone().add(V((e.h*f.d.z-f.h*e.d.z)/det,0,(e.d.x*f.h-f.d.x*e.h)/det));
-    return p.setY(heightAt(degreesOf(p)));
+  return lines.map((e,i)=>{const f=lines[(i+1)%lines.length];const p=meet(e,e.h,f,f.h);return p.setY(heightAt(degreesOf(p)));});
+};
+// Each wall panel stands on its band panel, rises straight up past the band to where
+// the head is widest under it, and from there leans in as a crown tapers, as far as the
+// artwork draws it or the head allows. Ease stands every panel off alike.
+const wallWith=ease=>{
+  const top=headBase+cap.wallTop;
+  const lines=Array.from({length:cap.panels},(_,i)=>{
+    const {d,floor,ceiling}=panelAt(i,bandHeight);
+    const reach=surface.filter(p=>p.y>=floor).map(p=>[p.clone().sub(headAxis).dot(d),p.y]);
+    const [h,widest]=reach.reduce((a,b)=>b[0]>a[0]?b:a);
+    const hinge=Math.min(Math.max(widest,ceiling),top);
+    const tip=Math.min(cap.wallLean,...reach.filter(([,y])=>y>hinge+.001).map(([r,y])=>(h-r)/(y-hinge)));
+    return {d,hinge,at:y=>h+ease-tip*Math.max(0,y-hinge)};
+  });
+  return lines.flatMap((e,i)=>{
+    const f=lines[(i+1)%lines.length];
+    return [Math.max(e.hinge,f.hinge),top].map(y=>meet(e,e.at(y),f,f.at(y)).setY(y));
   });
 };
-const band=ring(0,bandHeight,cap.clearance);
+const band=ring(bandHeight,cap.clearance);
 // The band's own height where a direction crosses its straight panels.
 const bandAt=degrees=>{
   const dir=dirAt(degrees);
@@ -332,7 +357,7 @@ const above=p=>p.y>bandAt(degreesOf(p)).y+.002;
 const point=bandAt(cap.point.degrees).addScaledVector(dirAt(cap.point.degrees),cap.point.reach);
 point.y-=cap.point.drop;
 const hatWith=ease=>{
-  const wall=ring(0,()=>headBase+cap.wallTop,ease,bandHeight);
+  const wall=wallWith(ease);
   const opening=[...band,point],hull=new ConvexGeometry([...opening,...wall,cap.peak]),pos=hull.getAttribute('position'),faces=[];
   const onOpening=p=>opening.some(q=>q.distanceToSquared(p)<1e-10);
   for(let i=0;i<pos.count;i+=3){
