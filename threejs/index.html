@@ -280,10 +280,9 @@ const cap={
   // over the brow, lower behind, cocked a little down on the near side.
   band:{mean:.30,front:.18,pointSide:.03},
   panels:9,
-  // The wall's level top ring stands this high where the band sits low, from the far
-  // temple to the back corners; over the face the roof runs straight down to the band,
-  // and straight behind it comes down to the wall's hinge in one broad face.
-  wallTop:.76,wallBelow:.40,wallTopTo:160,
+  // The wall stands where the band sits low. Its upper edge rises a little on the
+  // side opposite the visor; the rear stays low and the face has no wall.
+  wallTop:.76,wallShoulderRise:.06,wallBelow:.40,wallTopTo:160,
   // How far the wall's sides lean in for each unit they rise; the back stands straight.
   wallLean:.22,
   peak:capAt(0,1.07,.06),
@@ -342,7 +341,9 @@ const wallWith=ease=>{
     const f=lines[(i+1)%lines.length];
     const corner=(i+1.5)*360/cap.panels;
     if(bandHeight(corner)>=headBase+cap.wallBelow)return [];
-    const heights=Math.abs((corner+180)%360-180)>cap.wallTopTo?[Math.max(e.hinge,f.hinge)]:[Math.max(e.hinge,f.hinge),top];
+    // Concentrate the lift at the shoulder and taper it toward the brow and rear.
+    const shoulderTop=top+cap.wallShoulderRise*Math.max(0,-dirAt(corner).x)**6;
+    const heights=Math.abs((corner+180)%360-180)>cap.wallTopTo?[Math.max(e.hinge,f.hinge)]:[Math.max(e.hinge,f.hinge),shoulderTop];
     return heights.map(y=>meet(e,e.at(y),f,f.at(y)).setY(y));
   });
 };

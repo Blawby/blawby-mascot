@@ -12,8 +12,9 @@ The coral cap is a folded paper tea hat, as the [cap-only references](../../../r
   brow in front, down at eye height behind.
 - **Wall and roof.** Broad roof panels run down from a low peak. Where the band sits high, over
   the face and on the point's side, the roof runs straight down to the band in one plane. Where
-  it sits low, from the far temple round the back, a wall stands on the band up to a level top.
-  Straight behind, the roof comes down past that top to where the wall stands straight, so the
+  it sits low, from the far temple round the back, a wall stands on the band. Its upper edge
+  rises by up to 0.06 units on the shoulder opposite the visor. The lift tapers toward the brow
+  and rear. Straight behind, the roof comes down to where the wall stands straight, so the
   back is one broad face with its crease running down from the near back corner, as drawn.
   Each wall panel rises straight past the band and then leans in, as a crown tapers: the sides
   lean, the back stands straight, as the artwork draws them. The viewer refuses to load if any
@@ -22,7 +23,24 @@ The coral cap is a folded paper tea hat, as the [cap-only references](../../../r
   brow, where the front and profile drawings both put its tip. There is no separate brim.
 - **Tab.** A triangle folds down from the band beside the far temple and lies against the head.
 
-The waving hand stays at least 0.21 units from the hat through the whole wave.
+## Shoulder measurement
+
+The camera is locked to the previous viewer at commit `7bb1ca7`. At 560 pixels per panel,
+the mean absolute error on the far roof edge in the illustrated three-quarter dropped from
+20.4 to 9.6 pixels. The left profile edge changed by at most 2 pixels at the same rows.
+Positive values place the cap edge inside the artwork.
+
+| Image row | 76 | 95 | 114 | 133 | 152 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous three-quarter offset | 17 | 19 | 21 | 24 | 21 |
+| Raised shoulder offset | 16 | 13 | 10 | 8 | -1 |
+
+The peak remains 11 pixels low in the three-quarter and 13 pixels high in profile. The roof
+clears all 315 tested head-position entries above the band. In 201 wave samples, the closest
+hat and mitten bounding boxes were about 0.180 units apart. The [fit report](measurement/fit.json)
+also records the closest vertex pair and the wall widening used by the viewer.
+
+## Renders
 
 - [Eyes aligned](eyes-aligned.png): the artwork cameras look down a little, the same for every
   view of the turnaround; each artwork is scaled and moved so its eyes sit on the model's
@@ -34,3 +52,23 @@ The waving hand stays at least 0.21 units from the hat through the whole wave.
   front, profile and underside
 - [Full character mid-wave](wave.png)
 - [Interactive viewer](index.html)
+
+
+## Reproduce locally
+
+Start `python3 -m http.server 8031 --bind 127.0.0.1` from the repository root. Run these
+commands from the directory containing this README. The scripts use Chrome and Playwright.
+Set `PLAYWRIGHT_MODULE` to an existing Playwright installation path if Playwright is installed
+in a neighboring workspace.
+
+```sh
+EDGES=1 CAMERA_FILE=measurement/locked-camera.json node measurement/face.cjs \
+  experiments/wide-head-2026-11-26/plane-cap/ eyes-aligned.png
+node measurement/sheet.cjs experiments/wide-head-2026-11-26/plane-cap/ comparison.png
+node measurement/wave.cjs wave.png
+node measurement/clear.cjs
+```
+
+The camera file records the baseline camera pose and field of view for each art view.
+To capture a new baseline camera, point `CAMERA_FILE` at a new file before running the
+face script.

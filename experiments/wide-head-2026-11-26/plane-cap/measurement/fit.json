@@ -1,0 +1,12 @@
+{
+  "aboveBandHeadVertices": 315,
+  "interferingVertices": 0,
+  "wallEase": 0.0002966308593750001,
+  "sampleCount": 201,
+  "minAabbGap": 0.18027647919375123,
+  "minVertexGap": 0.2681809677959304,
+  "nearestPose": {
+    "time": 4.096,
+    "hand": "right_mitten"
+  }
+}
