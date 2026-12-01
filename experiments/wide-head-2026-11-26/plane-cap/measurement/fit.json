@@ -2,6 +2,8 @@
   "aboveBandHeadVertices": 315,
   "interferingVertices": 0,
   "wallEase": 0.0002966308593750001,
+  "flapTriangles": 2,
+  "flapFacePlaneMargin": 0.0029581189155578613,
   "sampleCount": 201,
   "minAabbGap": 0.18027647919375123,
   "minVertexGap": 0.2681809677959304,

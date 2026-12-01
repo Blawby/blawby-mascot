@@ -21,7 +21,7 @@ The coral cap is a folded paper tea hat, as the [cap-only references](../../../r
   of the head shows through.
 - **Point.** On the brim side the roof carries past the head to a point, 30° round from the
   brow, where the front and profile drawings both put its tip. There is no separate brim.
-- **Tab.** A triangle folds down from the band beside the far temple and lies against the head.
+- **Tab.** One temple tab folds down from the band. Its hinge follows the band corner in two paper faces so its top edge stays outside the skull.
 
 ## Shoulder measurement
 
@@ -38,7 +38,9 @@ Positive values place the cap edge inside the artwork.
 The peak remains 11 pixels low in the three-quarter and 13 pixels high in profile. The roof
 clears all 315 tested head-position entries above the band. In 201 wave samples, the closest
 hat and mitten bounding boxes were about 0.180 units apart. The [fit report](measurement/fit.json)
-also records the closest vertex pair and the wall widening used by the viewer.
+also records the closest vertex pair and the wall widening used by the viewer. The
+tab’s two faces clear the convex head by at least 0.00295 units on the face-plane measure.
+The earlier hinge crossed the band corner as a chord and entered the head by about 0.005 units.
 
 ## Renders
 

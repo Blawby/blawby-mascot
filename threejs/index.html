@@ -385,10 +385,15 @@ while(!tried.clears){
 for(let i=0;i<14;i++){const mid=(low+high)/2;if(hatWith(mid).clears)high=mid;else low=mid;}
 const crown=hatWith(high+cap.room).faces;
 // The flap folds down from the band beside the far temple and lies against the head.
-const flapRoot=[cap.flap.from,cap.flap.to].map(bandAt);
+// Follow the actual band corner when the hinge spans two paper panels.
+const hingeCorners=band.map(degreesOf)
+  .filter(angle=>angle>cap.flap.from&&angle<cap.flap.to).sort((a,b)=>a-b);
+const flapRoot=[cap.flap.from,...hingeCorners,cap.flap.to].map(bandAt);
 const flapMid=(cap.flap.from+cap.flap.to)/2,flapDir=dirAt(flapMid),flapY=bandHeight(flapMid)-cap.flap.length;
 const flapReach=Math.max(...surface.filter(p=>p.y>=flapY-.01&&p.y<=bandHeight(flapMid)&&Math.abs(((degreesOf(p)-flapMid+540)%360)-180)<=(cap.flap.to-cap.flap.from)/2).map(p=>p.clone().sub(headAxis).dot(flapDir)));
-const flap=[...flapRoot,headAxis.clone().addScaledVector(flapDir,flapReach+cap.clearance*2).setY(flapY)];
+const flapTip=headAxis.clone().addScaledVector(flapDir,flapReach+cap.clearance*2).setY(flapY);
+const flapPanels=flapRoot.slice(0,-1).map((hinge,i)=>[hinge,flapRoot[i+1],flapTip]);
+const flap=flapPanels.flat();
 const hat=crown.flat();
 const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
 const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...flap]);

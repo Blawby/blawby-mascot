@@ -12,7 +12,7 @@ async function main(){
       const entry='root.rig={THREE,';
       if(!source.includes(entry))throw new Error('Viewer inspection entry missing');
       await route.fulfill({response,body:source.replace(entry,
-        entry+'fitInspection:{headWorld,above,crown,wallEase:high},')});
+        entry+'fitInspection:{headWorld,above,crown,flap,wallEase:high},')});
     });
     await page.goto(url);
     await page.waitForFunction(()=>document.querySelector('#paper-helper-study').rig);
@@ -23,6 +23,34 @@ async function main(){
       const planes=fit.crown.map(tri=>new T.Plane().setFromCoplanarPoints(...tri));
       const aboveBand=fit.headWorld.filter(fit.above);
       const interferingVertices=aboveBand.filter(point=>planes.some(plane=>plane.distanceToPoint(point)>1e-5)).length;
+      const headPlanes=[];
+      for(let i=0;i<fit.headWorld.length;i+=3){
+        headPlanes.push(new T.Plane().setFromCoplanarPoints(...fit.headWorld.slice(i,i+3)));
+      }
+      const hitsHead=(triangle,margin)=>{
+        let polygon=triangle;
+        for(const plane of headPlanes){
+          const clipped=[];
+          for(let i=0;i<polygon.length;i++){
+            const a=polygon[i],b=polygon[(i+1)%polygon.length];
+            const da=plane.distanceToPoint(a)-margin,db=plane.distanceToPoint(b)-margin;
+            if(da<=0)clipped.push(a);
+            if((da<=0)!==(db<=0))clipped.push(a.clone().lerp(b,da/(da-db)));
+          }
+          if(!clipped.length)return false;
+          polygon=clipped;
+        }
+        return true;
+      };
+      const flapTriangles=[];
+      for(let i=0;i<fit.flap.length;i+=3)flapTriangles.push(fit.flap.slice(i,i+3));
+      // Offsetting the head face planes gives a conservative clearance bound.
+      let lower=-.5,upper=.5;
+      for(let i=0;i<25;i++){
+        const mid=(lower+upper)/2;
+        if(flapTriangles.some(triangle=>hitsHead(triangle,mid)))upper=mid;
+        else lower=mid;
+      }
       const slider=document.querySelector('input[type=range]');
       const box=(mesh)=>new T.Box3().setFromObject(mesh,true);
       const positions=(mesh)=>{
@@ -57,10 +85,11 @@ async function main(){
         }
       }finally{renderer.render=render;}
       return {aboveBandHeadVertices:aboveBand.length,interferingVertices,wallEase:fit.wallEase,
+        flapTriangles:flapTriangles.length,flapFacePlaneMargin:lower,
         sampleCount,minAabbGap,minVertexGap,nearestPose};
     });
     console.log(JSON.stringify(result,null,2));
-    if(result.interferingVertices||result.minAabbGap<=0)process.exitCode=1;
+    if(result.interferingVertices||result.flapFacePlaneMargin<=0||result.minAabbGap<=0)process.exitCode=1;
   } finally {await browser.close();}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
