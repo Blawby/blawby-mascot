@@ -280,9 +280,10 @@ const cap={
   // over the brow, lower behind, cocked a little down on the near side.
   band:{mean:.30,front:.18,pointSide:.03},
   panels:9,
-  // The wall's level top ring stands this high, from the temples round the back;
-  // over the face the roof runs straight down to the band.
-  wallTop:.76,wallBelow:.40,
+  // The wall's level top ring stands this high where the band sits low, from the far
+  // temple to the back corners; over the face the roof runs straight down to the band,
+  // and straight behind it comes down to the wall's hinge in one broad face.
+  wallTop:.76,wallBelow:.40,wallTopTo:160,
   // How far the wall's sides lean in for each unit they rise; the back stands straight.
   wallLean:.22,
   peak:capAt(0,1.07,.06),
@@ -339,8 +340,10 @@ const wallWith=ease=>{
   });
   return lines.flatMap((e,i)=>{
     const f=lines[(i+1)%lines.length];
-    if(bandHeight((i+1.5)*360/cap.panels)>=headBase+cap.wallBelow)return [];
-    return [Math.max(e.hinge,f.hinge),top].map(y=>meet(e,e.at(y),f,f.at(y)).setY(y));
+    const corner=(i+1.5)*360/cap.panels;
+    if(bandHeight(corner)>=headBase+cap.wallBelow)return [];
+    const heights=Math.abs((corner+180)%360-180)>cap.wallTopTo?[Math.max(e.hinge,f.hinge)]:[Math.max(e.hinge,f.hinge),top];
+    return heights.map(y=>meet(e,e.at(y),f,f.at(y)).setY(y));
   });
 };
 const band=ring(bandHeight,cap.clearance);

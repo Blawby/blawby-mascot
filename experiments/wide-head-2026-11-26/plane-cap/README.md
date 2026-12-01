@@ -13,6 +13,8 @@ The coral cap is a folded paper tea hat, as the [cap-only references](../../../r
 - **Wall and roof.** Broad roof panels run down from a low peak. Where the band sits high, over
   the face and on the point's side, the roof runs straight down to the band in one plane. Where
   it sits low, from the far temple round the back, a wall stands on the band up to a level top.
+  Straight behind, the roof comes down past that top to where the wall stands straight, so the
+  back is one broad face with its crease running down from the near back corner, as drawn.
   Each wall panel rises straight past the band and then leans in, as a crown tapers: the sides
   lean, the back stands straight, as the artwork draws them. The viewer refuses to load if any
   of the head shows through.
