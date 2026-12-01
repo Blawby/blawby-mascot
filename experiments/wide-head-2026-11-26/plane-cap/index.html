@@ -399,8 +399,11 @@ const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot)
 const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...flap]);
 capGeometry.addGroup(0,hat.length,0);capGeometry.addGroup(hat.length,flap.length,1);
 capGeometry.computeVertexNormals();capGeometry.applyMatrix4(hatPivot.matrixWorld.clone().invert());
-const flapPaper=materials[1].clone();flapPaper.color.multiplyScalar(.86);flapPaper.onBeforeCompile=materials[1].onBeforeCompile;
-const hatMesh=new THREE.Mesh(capGeometry,[materials[1],flapPaper]);hatMesh.name='hat';hatMesh.castShadow=hatMesh.receiveShadow=true;hatPivot.add(hatMesh);
+const capPaper=materials[1].clone();
+capPaper.color.setHex(0xeb4c48);
+capPaper.onBeforeCompile=materials[1].onBeforeCompile;
+const flapPaper=capPaper.clone();flapPaper.color.multiplyScalar(.86);flapPaper.onBeforeCompile=capPaper.onBeforeCompile;
+const hatMesh=new THREE.Mesh(capGeometry,[capPaper,flapPaper]);hatMesh.name='hat';hatMesh.castShadow=hatMesh.receiveShadow=true;hatPivot.add(hatMesh);
 const hatTop=Math.max(...hat.map(p=>p.y));
 const headFrames=Object.fromEntries([['none',[headMesh]],['coral',[headMesh,hatMesh]],['fit',[headMesh,fitMesh]]].map(([name,meshes])=>[name,meshes.flatMap(mesh=>{
   const positions=mesh.geometry.getAttribute('position');

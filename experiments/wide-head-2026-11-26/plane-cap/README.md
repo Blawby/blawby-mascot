@@ -42,6 +42,11 @@ also records the closest vertex pair and the wall widening used by the viewer. T
 tab’s two faces clear the convex head by at least 0.00295 units on the face-plane measure.
 The earlier hinge crossed the band corner as a chord and entered the head by about 0.005 units.
 
+The cap uses its own coral paper tint. In the locked three-quarter and profile images, the
+median cap pixel shifts from RGB (252, 108, 76) and (250, 105, 75) to (249, 110, 88)
+and (247, 108, 87). The original art samples are (249, 109, 86) and (249, 107, 85).
+The rear still renders darker under the viewer lighting.
+
 ## Renders
 
 - [Eyes aligned](eyes-aligned.png): the artwork cameras look down a little, the same for every
