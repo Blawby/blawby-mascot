@@ -217,17 +217,17 @@ fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
   const chinWidth=.133, browWidth=.338, fold=.11;
   const skull = [
     [0,faceY,faceZ+fold],[browWidth,faceY,faceZ],
-    [.500,.180,.014],
-    [.420,.165,-.100],[.335,.155,-.165],[.262,.148,-.215],
-    [.180,.142,-.248],[.090,.140,-.260],[0,.140,-.262]
+    [.46,.160,.014],
+    [.399,.140,-.095],[.318,.120,-.157],[.249,.100,-.204],
+    [.171,.090,-.236],[.086,.080,-.247],[0,.080,-.249]
   ];
   const belt=[...skull,...skull.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])];
   const lower = [
     [-chinWidth,chinY,chinZ],[0,chinY,chinZ+fold*chinWidth/browWidth],[chinWidth,chinY,chinZ],
     [-.169,.036,-.031],[.169,.036,-.031],
     [-.144,.055,-.187],[.144,.055,-.187],
-    [-.255,.102,-.202],[.255,.102,-.202],
-    [-.210,.147,-.262],[.210,.147,-.262]
+    [-.242,.060,-.180],[.242,.060,-.180],
+    [-.200,.070,-.230],[.200,.070,-.230]
   ];
   const toHeadPoint=([x,y,z])=>V(x*headWidth,y*headWidth,(z<0?z*.93:z)*headWidth);
   const crownPoints=[];
@@ -282,7 +282,7 @@ const cap={
   panels:9,
   // The wall's level top ring stands this high.
   wallTop:.68,
-  // How far the wall leans in for each unit it rises above the head's widest point.
+  // How far the wall's sides lean in for each unit they rise; the back stands straight.
   wallLean:.22,
   peak:capAt(0,1.06,-.02),
   // Room the wall leaves over the snuggest fit, like a paper hat's give.
@@ -333,7 +333,7 @@ const wallWith=ease=>{
     const reach=surface.filter(p=>p.y>=floor).map(p=>[p.clone().sub(headAxis).dot(d),p.y]);
     const [h,widest]=reach.reduce((a,b)=>b[0]>a[0]?b:a);
     const hinge=Math.min(Math.max(widest,ceiling),top);
-    const tip=Math.min(cap.wallLean,...reach.filter(([,y])=>y>hinge+.001).map(([r,y])=>(h-r)/(y-hinge)));
+    const tip=Math.min(cap.wallLean*Math.abs(d.x),...reach.filter(([,y])=>y>hinge+.001).map(([r,y])=>(h-r)/(y-hinge)));
     return {d,hinge,at:y=>h+ease-tip*Math.max(0,y-hinge)};
   });
   return lines.flatMap((e,i)=>{
