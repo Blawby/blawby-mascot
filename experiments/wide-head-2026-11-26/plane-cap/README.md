@@ -26,7 +26,10 @@ The waving hand stays at least 0.21 units from the hat through the whole wave.
 
 - [Eyes aligned](eyes-aligned.png): the artwork cameras look down a little, the same for every
   view of the turnaround; each artwork is scaled and moved so its eyes sit on the model's
-  (artwork, model, artwork at half opacity over the model)
+  (artwork, model, artwork at half opacity over the model). The rear drawing, which has no eyes,
+  keeps the front drawing's scale and sits on the bottom of the head. It draws the hat and the
+  head under it about a sixth narrower than the head the front and profile drawings fit, so
+  the model is wider there on the far-temple side, and its point stays hidden behind the hat.
 - [Comparison](comparison.png): the viewer's art-matched cameras, then the opposite quarter,
   front, profile and underside
 - [Full character mid-wave](wave.png)
