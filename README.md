@@ -15,6 +15,7 @@ simple wave, with headwear that can be swapped on the same rig.
 | --- | --- |
 | [Source art](references/original-turnaround.png) and [reference pack](references/README.md) | Exact generated turnaround, individual full-body crops, close-ups, traced cap and jaw landmarks, and the original shield. |
 | [Before and after comparison](https://blawby.github.io/blawby-mascot/) | The same artwork beside two local geometry revisions. Choose an angle and load your own before and after captures directly in the browser. |
+| [Canonical head and coral cap](experiments/canonical-head/README.md) | Approved bare head, detachable coral cap and matched artwork comparison. |
 | [Playable Three.js rig](https://blawby.github.io/blawby-mascot/threejs/) | Rotate the head and cap in 3D, play the wave, inspect the bones, and swap headwear. [Run it locally](threejs/README.md). |
 | [Meshy study](meshy/README.md) | A free-plan single-image run, its exported GLB, and the reproducible multi-view CLI workflow. |
 | [Contribute a run](CONTRIBUTING.md) | Common prompt, inputs, capture instructions, and what to include in a PR. |
@@ -22,8 +23,7 @@ simple wave, with headwear that can be swapped on the same rig.
 ## What we have learned
 
 - **OpenAI Codex, GPT-6.2 Sol, medium** drove the existing Three.js iterations.
-  The reusable rig and wave work. The cap's wraps, cheek fold and paper finish
-  still need a better match to the artwork, especially away from three-quarter.
+  The approved head, detachable coral cap and wave run on the same reusable rig.
 - **Meshy 6 Lite** gave us a quick volume study from one original image. Its
   exported geometry fuses the cap, head and outfit. It is useful as a shape
   comparison. The free account did not allow the multi-view CLI run.

@@ -17,6 +17,8 @@ page = page.replace('<link rel="stylesheet" href="viewer.css">', f"<style>{style
 page = re.sub(r'<nav class="page-links">[^\n]+</nav>\n', "", page)
 
 assets = {
+    "../experiments/canonical-head/head.mjs": "text/javascript",
+    "../experiments/canonical-head/coral-cap.mjs": "text/javascript",
     "../references/blawby-shield.svg": "image/svg+xml",
     "renders/original-quarter.webp": "image/webp",
     "renders/original-art_side.webp": "image/webp",

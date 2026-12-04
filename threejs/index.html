@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blawby paper mascot · cap study</title>
+<title>Blawby paper mascot</title>
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
-<nav class="page-links"><a href="comparison.html">Earlier comparisons</a><a href="headwear.html">Earlier wave recordings</a><a href="head-comparison.html">Rejected head study</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
+<nav class="page-links"><a href="comparison.html">Earlier comparisons</a><a href="headwear.html">Earlier wave recordings</a><a href="head-comparison.html">Rejected head study</a><a href="?head=bare">Bare head on rig</a><a href="../experiments/canonical-head/cap-review.png">Coral cap comparison</a><a href="../references/original-turnaround.png">Original turnaround</a></nav>
 <div id="paper-helper-study">
   <div class="viz-row rig-heading"><h2>Blawby paper mascot</h2></div>
   <div class="rig-review">
@@ -27,7 +27,7 @@
     <div class="rig-speed"><label class="form-label" for="paper-helper-speed">Speed</label><select id="paper-helper-speed" class="form-select" data-speed><option value="0.5">½ speed</option><option value="1" selected>Normal</option></select></div>
     <div class="rig-focus"><label class="form-label" for="paper-helper-focus">Focus</label><select id="paper-helper-focus" class="form-select" data-focus><option value="head">Head</option><option value="character">Full character</option></select></div>
     <div class="rig-outfit"><label class="form-label" for="paper-helper-outfit">Outfit</label><select id="paper-helper-outfit" class="form-select" data-outfit><option value="coat">Original coat</option><option value="plain">Plain body</option></select></div>
-    <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap</option><option value="fit">Navy fit-test hat</option></select></div>
+    <div class="rig-headwear"><label class="form-label" for="paper-helper-headwear">Headwear</label><select id="paper-helper-headwear" class="form-select" data-headwear><option value="none">Hat off</option><option value="coral" selected>Coral cap</option></select></div>
     <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-badge><span class="form-check-label">Chest badge</span></label>
     <div class="rig-view"><label class="form-label" for="paper-helper-view">View</label><select id="paper-helper-view" class="form-select" data-view><option value="quarter">Three-quarter</option><option value="front">Front</option><option value="other_quarter">Other three-quarter</option><option value="art_hero" selected>Artwork hero angle</option><option value="art_side">Artwork side angle</option><option value="profile">Right profile</option><option value="other_profile">Left profile</option><option value="rear_quarter">Rear three-quarter</option><option value="back">Artwork rear angle</option><option value="top">Above</option><option value="under">Below</option><option value="orbit" disabled>Orbit</option></select></div>
   </div>
@@ -69,8 +69,11 @@ const error=root.querySelector('[data-error]');
 function fail(e){error.hidden=false;error.textContent='The 3D study could not run: '+e.message;root.querySelector('[data-loading]').hidden=true;}
 try {
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-const {ConvexGeometry}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/ConvexGeometry.js');
 const {SVGLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js');
+const {createHead}=await import('../experiments/canonical-head/head.mjs');
+const {createCoralCap}=await import('../experiments/canonical-head/coral-cap.mjs');
+const barePreview=['bare','approval'].includes(new URLSearchParams(location.search).get('head'));
+const stateKey=barePreview?'blawby-mascot-bare-head':'blawby-mascot-viewer';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), Q=()=>new THREE.Quaternion();
 const stage=root.querySelector('.rig-stage'), play=root.querySelector('[data-play]'), slider=root.querySelector('input[type=range]'), bonesToggle=root.querySelector('[data-bones]'), speed=root.querySelector('[data-speed]'), view=root.querySelector('[data-view]'),focus=root.querySelector('[data-focus]'),outfit=root.querySelector('[data-outfit]'),badgeToggle=root.querySelector('[data-badge]'),hatSelect=root.querySelector('[data-headwear]');
 const reference=root.querySelector('[data-reference]'),referenceImage=reference.querySelector('img');
@@ -183,271 +186,21 @@ badgeMount.add(badge);outfits.coat.upper_body.add(badgeMount);
 rings('torso',[coatRing(1.68,.15,.14,-.14),coatRing(1.23,.21,.20,-.20),coatRing(.73,.31,.27,-.27)],outfits.plain.upper_body);
 rings('pelvis_shell',[coatRing(.75,.26,.22,-.22),coatRing(.66,.26,.22,-.22)],outfits.plain.hem);
 for(const side of [-1,1]){const geometry=new THREE.CylinderGeometry(.055,.055,.13,6,1,false);geometry.rotateZ(Math.PI/2);geometry.translate(side*.215,1.65,0);geometry.applyMatrix4(outfits.plain.upper_body.matrixWorld.clone().invert());const socket=new THREE.Mesh(geometry,materials[0]);socket.name=(side>0?'right':'left')+'_shoulder_socket';socket.castShadow=socket.receiveShadow=true;outfits.plain.upper_body.add(socket);}
-// The reviewed bare-head proposal is a wide, low solid with a short flat chin.
-// Sparse skull sections define the shaved crown and the two broad cheeks.
-const headWidth=1.4,headHeight=headWidth*.50,headBase=neck.getWorldPosition(V()).y;
-const headSections=[
-  [[-.21,.015,0],[.21,.015,0],[.44,.155,0],[.50,.25,0],[.385,.40,0],[.24,.476,0],[0,.50,0],[-.24,.476,0],[-.385,.40,0],[-.50,.25,0],[-.44,.155,0]],
-  [[-.18,.032,-.301],[.18,.032,-.301],[.275,.26,-.271],[.23,.365,-.283],[0,.445,-.289],[-.23,.365,-.283],[-.275,.26,-.271]]
-];
-const headPoints=headSections.flat().map(([x,y,z])=>V(x*headWidth,headBase+y*headWidth,z*headWidth));
-// Four corners define one face plane and leave the cheek folds to the hull.
-for(const [y,halfWidth,depth] of [[.015,.178,.265],[.400,.337,.392]]){
-  for(const side of [-1,1]){
-    headPoints.push(V(side*halfWidth*headWidth,headBase+headWidth*y,depth*headWidth));
-  }
-}
-const headGeometry=new ConvexGeometry(headPoints);headGeometry.applyMatrix4(neck.matrixWorld.clone().invert());
-const headMesh=new THREE.Mesh(headGeometry,materials[0]);headMesh.name='head';headMesh.castShadow=headMesh.receiveShadow=true;neck.add(headMesh);clerk.updateMatrixWorld(true);
-const neckPeg=new THREE.Mesh(new THREE.BoxGeometry(.16,.11,.14),materials[0]);neckPeg.name='neck_peg';neckPeg.position.y=-.01;neckPeg.castShadow=neckPeg.receiveShadow=true;neck.add(neckPeg);
-// Both presets contain only rigid geometry, authored for the same permanent slot.
-const fitPivot=new THREE.Group();fitPivot.name='fit_hat_pivot';hatSlot.add(fitPivot);clerk.updateMatrixWorld(true);
-const fitLevels=[hex(0,2.94,.74,.59),hex(0,3.24,.58,.45),hex(0,2.94,.87,.70),hex(0,2.925,.87,.70),hex(0,2.925,.74,.59)],fitPoints=fitLevels.flat(),fitFaces=[];
-for(let i=1;i<5;i++)fitFaces.push([6,6+i+1,6+i]);
-for(const [a,b]of [[0,6],[12,0],[18,12],[24,18],[0,24]])for(let i=0;i<6;i++){const j=(i+1)%6;fitFaces.push([a+i,b+i,a+j],[a+j,b+i,b+j]);}
-const fitMesh=solid('fit_hat',fitPoints,fitFaces,fitPivot,2);
-fitPivot.position.y-=.74;clerk.updateMatrixWorld(true);
-// Leave the cap construction on its original fit envelope. Replace the head
-// in neck space after that construction has consumed its forehead anchor.
-{
-  // Flat cardstock planes, as the artwork folds them: a face of two flat halves
-  // meeting at a shallow centre fold (so the far eye turns away in profile), two
-  // broad cheek planes from the temples to the chin, and a smooth crown under the cap.
-  const chinY=.015, chinZ=.282, faceY=.372, faceZ=.250;
-  const chinWidth=.133, browWidth=.338, fold=.11;
-  const skull = [
-    [0,faceY,faceZ+fold],[browWidth,faceY,faceZ],
-    [.46,.160,.014],
-    [.399,.140,-.095],[.318,.120,-.157],[.249,.100,-.204],
-    [.171,.090,-.236],[.086,.080,-.247],[0,.080,-.249]
-  ];
-  const belt=[...skull,...skull.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])];
-  const lower = [
-    [-chinWidth,chinY,chinZ],[0,chinY,chinZ+fold*chinWidth/browWidth],[chinWidth,chinY,chinZ],
-    [-.169,.036,-.031],[.169,.036,-.031],
-    [-.144,.055,-.187],[.144,.055,-.187],
-    [-.242,.060,-.180],[.242,.060,-.180],
-    [-.200,.070,-.230],[.200,.070,-.230]
-  ];
-  const toHeadPoint=([x,y,z])=>V(x*headWidth,y*headWidth,(z<0?z*.93:z)*headWidth);
-  const crownPoints=[];
-  const crownCurve=new THREE.CatmullRomCurve3(belt.map(point=>V(...point)),true,'catmullrom',.38);
-  const domeProfile=belt.flatMap((point,i)=>{
-    const midpoint=V(...point).lerp(V(...belt[(i+1)%belt.length]),.5)
-      .lerp(crownCurve.getPoint((i+.5)/belt.length),.40);
-    midpoint.z=Math.min(midpoint.z,faceZ+fold*(1-Math.abs(midpoint.x)/browWidth));
-    return [point,midpoint.toArray()];
-  });
-  for(let ring=1;ring<10;ring++){
-    // The crown narrows straight up from the belt, a cone like the hat over it.
-    const rise=ring/10, radius=1-rise;
-    for(const [x,y,z] of domeProfile){
-      crownPoints.push(toHeadPoint([x*radius,y+(.50-y)*rise,.012+(z-.012)*radius]));
-    }
-  }
-  crownPoints.push(toHeadPoint([0,.50,.012]));
-  const geometry=new ConvexGeometry([...[...belt,...lower].map(toHeadPoint),...crownPoints]);
-  // Every fold is flat; only the crown, made of many small panels, is shaded smooth.
-  const positions=geometry.getAttribute('position'), normals=geometry.getAttribute('normal');
-  const crownKeys=new Set(crownPoints.map(point=>point.toArray().map(Math.fround).join(',')));
-  const keyAt=i=>V().fromBufferAttribute(positions,i).toArray().join(',');
-  const crownFaces=[], smooth=new Map();
-  for(let offset=0;offset<positions.count;offset+=3){
-    const corners=[offset,offset+1,offset+2],keys=corners.map(keyAt);
-    if(!keys.every(key=>crownKeys.has(key)))continue;
-    crownFaces.push({corners,keys});
-    const normal=V().fromBufferAttribute(normals,offset);
-    for(const key of keys)smooth.set(key,(smooth.get(key)||V()).add(normal));
-  }
-  for(const {corners,keys} of crownFaces)corners.forEach((corner,j)=>normals.setXYZ(corner,...smooth.get(keys[j]).normalize().toArray()));
-  headMesh.geometry.dispose();
-  headMesh.geometry=geometry;
-  headMesh.material=materials[0].clone();
-  // Match the head's warm ivory cardstock under the viewer lighting.
-  headMesh.material.color.multiply(new THREE.Color(1.17,.94,.87));
-  headMesh.material.flatShading=false;
-  headMesh.material.onBeforeCompile=materials[0].onBeforeCompile;
-}
-// The coral cap is a folded paper tea hat, as the cap-only references draw it.
-// Its headband is a closed ring of flat panels resting on the head at or above
-// its widest belt, so the hat slides on from above and sits there. A short wall
-// rises from the band and broad roof panels run down from an off-centre peak;
-// on the brim side the roof's slope carries on past the head and comes down to
-// a point. A tab folds down from the band beside the far temple.
-const capAt=(x,y,z)=>V(x,headBase+y,z);
-const cap={
-  // Headband height by direction from the front toward the point's side: higher
-  // over the brow, lower behind, cocked a little down on the near side.
-  band:{mean:.30,front:.18,pointSide:.03},
-  panels:9,
-  // The wall stands where the band sits low. Its upper edge rises a little on the
-  // side opposite the visor; the rear stays low and the face has no wall.
-  wallTop:.76,wallShoulderRise:.06,wallBelow:.40,wallTopTo:160,
-  // How far the wall's sides lean in for each unit they rise; the back stands straight.
-  wallLean:.22,
-  peak:capAt(0,1.07,.06),
-  // Room the wall leaves over the snuggest fit, like a paper hat's give.
-  room:.03,
-  // The point: the cone's slope carried past the band in this direction, coming down.
-  point:{degrees:30,reach:.56,drop:-.28},
-  clearance:.012,
-  flap:{from:58,to:92,length:.20}
-};
-const headPositions=headMesh.geometry.getAttribute('position');
-const headWorld=Array.from({length:headPositions.count},(_,i)=>headMesh.localToWorld(V().fromBufferAttribute(headPositions,i)));
-const headAxis=new THREE.Box3().setFromPoints(headWorld).getCenter(V()).setY(0);
-const dirAt=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return V(Math.sin(a),0,Math.cos(a));};
-const degreesOf=p=>THREE.MathUtils.radToDeg(Math.atan2(p.x-headAxis.x,p.z-headAxis.z));
-const bandHeight=degrees=>{const a=THREE.MathUtils.degToRad(degrees);return headBase+cap.band.mean+cap.band.front*Math.cos(a)+cap.band.pointSide*Math.sin(a);};
-// The head's surface, sampled densely by horizontal rays toward its axis.
-const surface=[];
-for(let degrees=0;degrees<360;degrees+=3)for(let y=headBase;y<=headBase+.72;y+=.01){
-  const dir=dirAt(degrees),hit=new THREE.Raycaster(headAxis.clone().addScaledVector(dir,3).setY(y),dir.clone().negate()).intersectObject(headMesh)[0];
-  if(hit)surface.push(hit.point);
-}
-// Where two neighbouring panels, offset h along their directions d, meet in plan.
-const meet=(e,eh,f,fh)=>{
-  const det=e.d.x*f.d.z-e.d.z*f.d.x;
-  return headAxis.clone().add(V((eh*f.d.z-fh*e.d.z)/det,0,(e.d.x*fh-f.d.x*eh)/det));
-};
-// The band is a ring of flat panels, with corners off the brow and straight behind,
-// each tangent to every part of the head at or above its own height, eased by the
-// paper's clearance.
-const panelAt=(i,floorAt)=>{
-  const step=360/cap.panels,from=(i+.5)*step,to=from+step;
-  return {d:dirAt(from+step/2),floor:Math.min(floorAt(from),floorAt(to))-.005,ceiling:Math.max(floorAt(from),floorAt(to))};
-};
-const ring=(heightAt,ease)=>{
-  const lines=Array.from({length:cap.panels},(_,i)=>{
-    const {d,floor}=panelAt(i,heightAt);
-    return {d,h:Math.max(...surface.filter(p=>p.y>=floor).map(p=>p.clone().sub(headAxis).dot(d)))+ease};
-  });
-  return lines.map((e,i)=>{const f=lines[(i+1)%lines.length];const p=meet(e,e.h,f,f.h);return p.setY(heightAt(degreesOf(p)));});
-};
-// Each wall panel stands on its band panel, rises straight up past the band to where
-// the head is widest under it, and from there leans in as a crown tapers, as far as the
-// artwork draws it or the head allows. Ease stands every panel off alike.
-const wallWith=ease=>{
-  const top=headBase+cap.wallTop;
-  const lines=Array.from({length:cap.panels},(_,i)=>{
-    const {d,floor,ceiling}=panelAt(i,bandHeight);
-    const reach=surface.filter(p=>p.y>=floor).map(p=>[p.clone().sub(headAxis).dot(d),p.y]);
-    const [h,widest]=reach.reduce((a,b)=>b[0]>a[0]?b:a);
-    const hinge=Math.min(Math.max(widest,ceiling),top);
-    const tip=Math.min(cap.wallLean*Math.abs(d.x),...reach.filter(([,y])=>y>hinge+.001).map(([r,y])=>(h-r)/(y-hinge)));
-    return {d,hinge,at:y=>h+ease-tip*Math.max(0,y-hinge)};
-  });
-  return lines.flatMap((e,i)=>{
-    const f=lines[(i+1)%lines.length];
-    const corner=(i+1.5)*360/cap.panels;
-    if(bandHeight(corner)>=headBase+cap.wallBelow)return [];
-    // Concentrate the lift at the shoulder and taper it toward the brow and rear.
-    const shoulderTop=top+cap.wallShoulderRise*Math.max(0,-dirAt(corner).x)**6;
-    const heights=Math.abs((corner+180)%360-180)>cap.wallTopTo?[Math.max(e.hinge,f.hinge)]:[Math.max(e.hinge,f.hinge),shoulderTop];
-    return heights.map(y=>meet(e,e.at(y),f,f.at(y)).setY(y));
-  });
-};
-const band=ring(bandHeight,cap.clearance);
-// The band's own height where a direction crosses its straight panels.
-const bandAt=degrees=>{
-  const dir=dirAt(degrees);
-  for(let i=0;i<band.length;i++){
-    const a=band[i].clone().sub(headAxis),b=band[(i+1)%band.length].clone().sub(headAxis);
-    const denom=dir.x*(b.z-a.z)-dir.z*(b.x-a.x);if(Math.abs(denom)<1e-12)continue;
-    const t=(dir.z*a.x-dir.x*a.z)/denom;
-    if(t>=0&&t<=1&&a.clone().lerp(b,t).dot(dir)>0)return band[i].clone().lerp(band[(i+1)%band.length],t);
-  }
-  throw new Error('The headband must go all the way round.');
-};
-const above=p=>p.y>bandAt(degreesOf(p)).y+.002;
-const point=bandAt(cap.point.degrees).addScaledVector(dirAt(cap.point.degrees),cap.point.reach);
-point.y-=cap.point.drop;
-const hatWith=ease=>{
-  const wall=wallWith(ease);
-  const opening=[...band,point],hull=new ConvexGeometry([...opening,...wall,cap.peak]),pos=hull.getAttribute('position'),faces=[];
-  const onOpening=p=>opening.some(q=>q.distanceToSquared(p)<1e-10);
-  for(let i=0;i<pos.count;i+=3){
-    const face=[0,1,2].map(k=>V().fromBufferAttribute(pos,i+k));
-    // Faces spanned only by the band and the point are the open underside; the rest is paper.
-    if(!face.every(onOpening))faces.push(face);
-  }
-  const crossed=(p,[a,b,c])=>V().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize().dot(p.clone().sub(a))>=-1e-4;
-  const outside=surface.filter(above).find(p=>faces.some(f=>crossed(p,f)));
-  return {faces,clears:!outside,outside};
-};
-// The wall is the snuggest that clears the head under this peak, plus the hat's room.
-// Too much ease folds the wall out under the band, so step up to the first ease that clears.
-let low=0,high=0,tried=hatWith(0);
-while(!tried.clears){
-  if(high>=.6)throw new Error('The peak is too low to clear the head at '+[tried.outside.x,tried.outside.y-headBase,tried.outside.z].map(v=>v.toFixed(2)));
-  low=high;high+=.02;tried=hatWith(high);
-}
-for(let i=0;i<14;i++){const mid=(low+high)/2;if(hatWith(mid).clears)high=mid;else low=mid;}
-const crown=hatWith(high+cap.room).faces;
-// The flap folds down from the band beside the far temple and lies against the head.
-// Follow the actual band corner when the hinge spans two paper panels.
-const hingeCorners=band.map(degreesOf)
-  .filter(angle=>angle>cap.flap.from&&angle<cap.flap.to).sort((a,b)=>a-b);
-const flapRoot=[cap.flap.from,...hingeCorners,cap.flap.to].map(bandAt);
-const flapMid=(cap.flap.from+cap.flap.to)/2,flapDir=dirAt(flapMid),flapY=bandHeight(flapMid)-cap.flap.length;
-const flapReach=Math.max(...surface.filter(p=>p.y>=flapY-.01&&p.y<=bandHeight(flapMid)&&Math.abs(((degreesOf(p)-flapMid+540)%360)-180)<=(cap.flap.to-cap.flap.from)/2).map(p=>p.clone().sub(headAxis).dot(flapDir)));
-const flapTip=headAxis.clone().addScaledVector(flapDir,flapReach+cap.clearance*2).setY(flapY);
-const flapPanels=flapRoot.slice(0,-1).map((hinge,i)=>[hinge,flapRoot[i+1],flapTip]);
-const flap=flapPanels.flat();
-const hat=crown.flat();
-const hatPivot=new THREE.Group();hatPivot.name='hat_pivot';hatSlot.add(hatPivot);clerk.updateMatrixWorld(true);
-const capGeometry=new THREE.BufferGeometry().setFromPoints([...hat,...flap]);
-capGeometry.addGroup(0,hat.length,0);capGeometry.addGroup(hat.length,flap.length,1);
-capGeometry.computeVertexNormals();capGeometry.applyMatrix4(hatPivot.matrixWorld.clone().invert());
-const capPaper=materials[1].clone();
-capPaper.color.setHex(0xeb4c48);
-capPaper.onBeforeCompile=materials[1].onBeforeCompile;
-const flapPaper=capPaper.clone();flapPaper.color.multiplyScalar(.86);flapPaper.onBeforeCompile=capPaper.onBeforeCompile;
-const hatMesh=new THREE.Mesh(capGeometry,[capPaper,flapPaper]);hatMesh.name='hat';hatMesh.castShadow=hatMesh.receiveShadow=true;hatPivot.add(hatMesh);
-const hatTop=Math.max(...hat.map(p=>p.y));
-const headFrames=Object.fromEntries([['none',[headMesh]],['coral',[headMesh,hatMesh]],['fit',[headMesh,fitMesh]]].map(([name,meshes])=>[name,meshes.flatMap(mesh=>{
-  const positions=mesh.geometry.getAttribute('position');
-  return Array.from({length:positions.count},(_,i)=>neck.worldToLocal(mesh.localToWorld(V().fromBufferAttribute(positions,i))));
-})]));
+// The approved head is permanent anatomy. Headwear is mounted only in the
+// existing sibling socket, in the same neck-local rest coordinates.
+const head=createHead(THREE);
+for(const part of head.children)part.material.onBeforeCompile=materials[0].onBeforeCompile;
+neck.add(head);
+const coralCap=createCoralCap(THREE,materials[1].onBeforeCompile);
+const headwear={coral:coralCap};
+const hatMesh=coralCap.getObjectByName('hat');
+const headFrames=Object.fromEntries([['none',head.children],['coral',[...head.children,hatMesh]]].map(([name,meshes])=>[
+  name,meshes.flatMap(mesh=>{
+    const positions=mesh.geometry.getAttribute('position');
+    return Array.from({length:positions.count},(_,i)=>V().fromBufferAttribute(positions,i));
+  })
+]));
 const framingPoints=Array.from({length:Math.max(...Object.values(headFrames).map(points=>points.length))},()=>V()),framingBounds=new THREE.Box3(),framingCenter=V();
-const headwear={coral:hatPivot,fit:fitPivot};for(const preset of Object.values(headwear))preset.removeFromParent();
-
-// Seat each thin paper eye against its face bevel.
-const eyeMaterial=materials[2].clone();
-eyeMaterial.color.setHex(0x28477e);
-eyeMaterial.onBeforeCompile=materials[2].onBeforeCompile;
-for(const [index,side] of [[0,-1],[1,1]]){
-  const x=side*headWidth*.107,y=headBase+headWidth*.117;
-  const hit=new THREE.Raycaster(V(x,y,2),V(0,0,-1)).intersectObject(headMesh)[0];
-  if(!hit)throw new Error('Eye attachment missed the face');
-  const normal=hit.face.normal.clone().transformDirection(headMesh.matrixWorld);
-  const radius=headWidth*.029;
-  const geometry=new THREE.LatheGeometry([
-    new THREE.Vector2(0,-.018),new THREE.Vector2(radius*.86,-.018),
-    new THREE.Vector2(radius,.000),new THREE.Vector2(radius*.96,.005),
-    new THREE.Vector2(radius*.80,.008),new THREE.Vector2(0,.009)
-  ],24);
-  geometry.rotateX(Math.PI/2);
-  geometry.applyQuaternion(Q().setFromUnitVectors(V(0,0,1),normal));
-  // Follow the curved cardstock so the far dot disappears behind the face in profile.
-  const eyeVertices=geometry.getAttribute('position');
-  const eyeRay=new THREE.Raycaster(V(0,0,2),V(0,0,-1));
-  const offset=V();
-  for(let i=0;i<eyeVertices.count;i++){
-    offset.fromBufferAttribute(eyeVertices,i);
-    const eyeX=x+offset.x*1.11,eyeY=y+offset.y;
-    eyeRay.ray.origin.set(eyeX,eyeY,2);
-    const paper=eyeRay.intersectObject(headMesh)[0];
-    if(!paper)throw new Error('Eye edge missed the face');
-    eyeVertices.setXYZ(i,eyeX,eyeY,paper.point.z+.0009+.30*offset.dot(normal));
-  }
-  geometry.computeVertexNormals();
-  geometry.applyMatrix4(neck.matrixWorld.clone().invert());
-  const button=new THREE.Mesh(geometry,eyeMaterial);
-  button.name='eye_'+index;
-  button.castShadow=true;
-  neck.add(button);
-}
 for(const [side,a,l]of [[1,right,rleg],[-1,left,lleg]]){
 const prefix=side>0?'right':'left',x=side*.28;
 for(const [mode,garments]of Object.entries(outfits)){
@@ -501,7 +254,7 @@ const views={art_hero:[-.59,.16,-.05],art_side:[-1.34,.16,-.05],quarter:[-.65,.0
 function fittedDistance(){return focus.value==='head'?(hatSelect.value==='none'?2:4.7):6.7;}
 function cameraUpdate(){
   const headFocus=focus.value==='head',headFrame=headFrames[hatSelect.value];
-  const target=headFocus?neck.localToWorld(V(0,(hatSelect.value==='none'?headHeight:Math.max(hatTop-headBase,headHeight))/2,0)):V(.02,1.74,-.17);
+  const target=headFocus?neck.localToWorld(V(0,.52,0)):V(.02,1.74,-.17);
   const direction=V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   camera.position.copy(target).addScaledVector(direction,reference.hidden?distance:2.8);
   camera.lookAt(target);
@@ -550,16 +303,16 @@ function resize(){updateReference();const w=stage.clientWidth,h=stage.clientHeig
 function bonesView(){skeleton.visible=overlay.visible=bonesToggle.checked;const active=new Set();clerk.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])active.add(m);});for(const m of active){m.transparent=bonesToggle.checked;m.opacity=bonesToggle.checked?.25:1;m.depthWrite=!bonesToggle.checked;m.needsUpdate=true;}draw();}
 function themeColor(name){const probe=document.createElement('span');probe.style.color='var('+name+')';root.append(probe);const result=getComputedStyle(probe).color;probe.remove();return result;}
 function theme(){const c=themeColor('--viz-series-1');jointMat.color.set(c);skeleton.material.vertexColors=false;skeleton.material.color.set(c);draw();}
-function save(){if(location.protocol==='file:')return;try{localStorage.setItem('blawby-mascot-viewer',JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
+function save(){if(location.protocol==='file:')return;try{localStorage.setItem(stateKey,JSON.stringify({modelContent:{study:'origami helper wave',show_bones:bonesToggle.checked,speed:Number(speed.value),focus:focus.value,view:view.value,outfit:outfit.value,badge:badgeToggle.checked,headwear:hatSelect.value},privateContent:{time,distance}}));}catch(e){error.hidden=false;error.textContent='Could not save the viewer controls: '+e.message;}}
 function restore(saved){
   const controls=saved?.modelContent??{},playback=controls.study==='origami helper wave'?saved.privateContent??{}:{};
   bonesToggle.checked=!!controls.show_bones;
   badgeToggle.checked=!!controls.badge;
-  hatSelect.value=['none','coral','fit'].includes(controls.headwear)?controls.headwear:'coral';
+  hatSelect.value=['none','coral'].includes(controls.headwear)?controls.headwear:barePreview?'none':'coral';
   speed.value=controls.speed===.5?'0.5':'1';
   focus.value=controls.focus==='character'?'character':'head';
-  outfit.value=controls.outfit==='plain'?'plain':'coat';
-  view.value=Object.hasOwn(views,controls.view)?controls.view:'art_hero';
+  outfit.value=(controls.outfit ?? (barePreview?'plain':'coat'))==='plain'?'plain':'coat';
+  view.value=Object.hasOwn(views,controls.view)?controls.view:barePreview?'front':'art_hero';
   [yaw,pitch,roll=0]=views[view.value];
   distance=fittedDistance();
   if(Number.isFinite(playback.time))time=THREE.MathUtils.clamp(playback.time,0,duration);
@@ -582,7 +335,7 @@ renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.0
 renderer.domElement.onpointerup=()=>{drag=null;save();};renderer.domElement.onpointercancel=()=>{drag=null;};
 renderer.domElement.addEventListener('wheel',e=>{if(!reference.hidden)return;e.preventDefault();distance=THREE.MathUtils.clamp(distance+e.deltaY*.003,focus.value==='head'?1.3:4.1,focus.value==='head'?7.6:9);draw();save();},{passive:false});
 new ResizeObserver(resize).observe(stage);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
-restore(location.protocol==='file:'?null:JSON.parse(localStorage.getItem('blawby-mascot-viewer')));resize();theme();
+restore(location.protocol==='file:'?null:JSON.parse(localStorage.getItem(stateKey)));resize();theme();
 renderer.setAnimationLoop(now=>{if(running){const dt=Math.min((now-last)/1000,.1);time=Math.min(duration,time+dt*Number(speed.value));if(time>=duration){running=false;play.textContent='Wave again';save();}draw();}last=now;});
 // Expose the actual scene for inspection in the isolated study, never product code.
 root.rig={THREE,renderer,scene,camera,clerk,skeleton,bones,right,rleg,lleg,slots,equip,pose:draw,get parts(){const result={};clerk.traverse(o=>{if(o.isMesh)result[o.name]=o;});return result;},get time(){return time;}};

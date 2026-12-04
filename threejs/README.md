@@ -19,19 +19,17 @@ pinned CDN.
 
 ## Current model
 
-The coral cap is the [paper cap](../experiments/wide-head-2026-11-26/plane-cap/README.md):
-a folded paper tea hat whose band tilts from the brow down to eye height behind, with a
-straight back wall, a roof from a low peak that carries past the head to a point, and a tab
-beside the far temple. The face is flat folded cardstock. The 20-bone skeleton, separate
-coat and wave are unchanged, and the cap still comes off and goes back on mid-wave.
+The [approved canonical head](../experiments/canonical-head/README.md) is
+fixed to the existing neck bone. The coral origami cap attaches to the
+separate headwear socket. Choose **Hat off** to remove it during the wave.
+The 20-bone skeleton, animation and existing outfit options use the same
+rig. The viewer applies the ivory paper grain in object space.
 
-[Earlier public artwork comparison](renders/rebuilt-art-comparison.jpg) and
-[earlier orbit views](renders/rebuilt-orbit.jpg) preserve the public baseline.
-The [current comparison](../experiments/wide-head-2026-11-26/plane-cap/comparison.png)
-and [mid-wave views](../experiments/wide-head-2026-11-26/plane-cap/wave.png) are captured
-from this viewer. The [latest likeness pass](../experiments/wide-head-2026-11-26/likeness/README.md)
-captures the revised paper finish and the illustrated side with one eye visible.
-The original turnaround has no underside or opposite three-quarter view.
+The [matched cap review](../experiments/canonical-head/cap-review.png)
+shows the original turnaround beside the rig with the cap on and off. The
+original turnaround has no straight-on front or underside view. The
+[previous cap study](../experiments/wide-head-2026-11-26/plane-cap/README.md)
+documents the earlier head and cap.
 
 The earlier [candidate 43 comparison](comparison.html) and
 [recorded wave checks](headwear.html) document the recessed-face version.
